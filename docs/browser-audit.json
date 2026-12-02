@@ -1,0 +1,30 @@
+{
+  "hardware": "AMD Ryzen 5 7600 6-Core Processor",
+  "logicalProcessors": 12,
+  "browser": "159.0.8154.6",
+  "viewport": [
+    1366,
+    768
+  ],
+  "network": {
+    "latencyMs": 70,
+    "downloadMbps": 10,
+    "uploadMbps": 3
+  },
+  "coldInteractiveMs": [
+    1092.1,
+    994.9,
+    1105.5,
+    1082.7,
+    984.7
+  ],
+  "coldP95Ms": 1105.5,
+  "initialGzipBytes": 147113,
+  "edits": 100,
+  "openingEdits": 50,
+  "vetoAndUndoPairs": 50,
+  "firstFeasibleSamples": 100,
+  "feedbackP95Ms": 5.5,
+  "firstRepairP95Ms": 38.1,
+  "comparisonP95Ms": 44.4
+}

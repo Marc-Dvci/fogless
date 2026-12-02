@@ -1,0 +1,16 @@
+.cache
+.submission
+.git
+.idea
+.run
+.venv
+node_modules
+dist
+coverage
+playwright-report
+test-results
+research
+00_RULES.md
+01_PLAN.md
+02_REVISED_PLAN.md
+Overview.txt

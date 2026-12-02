@@ -1,0 +1,9 @@
+{
+  "name": "Flight Plan",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "postCreateCommand": "npm ci && npm run build",
+  "postStartCommand": "nohup npm run dev -- --host 0.0.0.0 > /tmp/flight-plan.log 2>&1 &",
+  "forwardPorts": [5173],
+  "portsAttributes": { "5173": { "label": "Flight Plan", "onAutoForward": "openBrowser" } },
+  "customizations": { "codespaces": { "openFiles": ["README.md"] } }
+}
