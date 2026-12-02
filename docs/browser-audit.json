@@ -12,19 +12,19 @@
     "uploadMbps": 3
   },
   "coldInteractiveMs": [
-    938.2,
-    948.8,
-    931.1,
-    483.2,
-    995.7
+    945.7,
+    949.7,
+    928.2,
+    927.3,
+    938.1
   ],
-  "coldP95Ms": 995.7,
-  "initialGzipBytes": 147429,
+  "coldP95Ms": 949.7,
+  "initialGzipBytes": 151644,
   "edits": 100,
   "openingEdits": 50,
   "vetoAndUndoPairs": 50,
   "firstFeasibleSamples": 100,
-  "feedbackP95Ms": 1.7,
-  "firstRepairP95Ms": 16.2,
-  "comparisonP95Ms": 16.6
+  "feedbackP95Ms": 1.5,
+  "firstRepairP95Ms": 16,
+  "comparisonP95Ms": 16.5
 }

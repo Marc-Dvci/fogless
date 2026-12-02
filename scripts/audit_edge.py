@@ -8,9 +8,23 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import brier_score_loss, log_loss
 
 from make_pack import BANS, FIRST_ACTORS, write
+from fit_policy import load_role_masks
 
 PREFIXES = (6, 9, 12, 16, 20)
 BIN_EDGES = (0, 0.34, 0.66, 1)
+CAPABILITIES = ("Engage", "Frontline", "Sustained damage", "Peel", "Poke", "Pick")
+
+
+def composition_terms(picks, role_masks, champion_tags):
+    role_counts = np.zeros(5)
+    tag_counts = np.zeros(len(CAPABILITIES))
+    for champion in picks:
+        possible = role_masks.get(champion, 31)
+        role_counts += [(possible >> i & 1) / possible.bit_count() for i in range(5)]
+        tag_counts += [tag in champion_tags.get(champion, ()) for tag in CAPABILITIES]
+    engage, frontline, sustained, peel, poke, pick = tag_counts
+    interactions = [min(engage, frontline), min(frontline, sustained), min(peel, sustained), min(poke, pick)]
+    return np.array([*role_counts, *tag_counts, *interactions])
 
 
 def build_rows(games, champions):
@@ -20,6 +34,8 @@ def build_rows(games, champions):
         by_series[game["series"]].append(game)
     ratings = defaultdict(lambda: 1500.0)
     pending = defaultdict(list)
+    role_masks = load_role_masks()
+    champion_tags = json.loads(Path("src/data/capabilities.json").read_text(encoding="utf-8"))
     rows = []
     ordered = sorted(by_series.values(), key=lambda series: min(game["date"] for game in series))
     for series in ordered:
@@ -39,14 +55,19 @@ def build_rows(games, champions):
             blue_won = int(game["winner"] == "blue")
             base = [(ratings[blue] - ratings[red]) / 400, float(game["first"] == "blue")]
             draft = np.zeros(2 * len(champions), dtype=float)
+            picks = {True: [], False: []}
             current = {}
             for slot, champion in enumerate(game["actions"]):
                 if champion is not None:
                     first = game["first"] == "blue"
                     blue_acted = first == (FIRST_ACTORS[slot] == 0)
                     draft[indices[champion] + len(champions) * (slot in BANS)] = 1 if blue_acted else -1
+                    if slot not in BANS:
+                        picks[blue_acted].append(champion)
                 if slot + 1 in PREFIXES:
-                    current[slot + 1] = draft.copy()
+                    interactions = (composition_terms(picks[True], role_masks, champion_tags) -
+                                    composition_terms(picks[False], role_masks, champion_tags))
+                    current[slot + 1] = np.concatenate((draft, interactions))
             rows.append((day, game["series"], base, current, blue_won))
             pending[finish].append((blue, red, blue_won))
     return rows
@@ -91,7 +112,11 @@ def paired(rows, baseline, candidate):
 def main():
     pack = json.loads(Path("src/data/scout.json").read_text(encoding="utf-8"))
     champions = json.loads(Path("src/data/catalog.json").read_text(encoding="utf-8"))
-    rows = build_rows(pack["games"], champions)
+    forward = json.loads(Path("tests/fixtures/lcs-forward.json").read_text(encoding="utf-8"))["games"]
+    later_series = {row["series"] for row in forward}
+    complete = build_rows([*pack["games"], *forward], champions)
+    rows = [row for row in complete if row[1] not in later_series]
+    later = [row for row in complete if row[1] in later_series]
     days = sorted({row[0] for row in rows})
     cal_day, val_day, test_day = (days[int(len(days) * ratio)] for ratio in (0.50, 0.65, 0.82))
     train = [row for row in rows if row[0] < cal_day]
@@ -100,11 +125,11 @@ def main():
     test = [row for row in rows if row[0] >= test_day]
     report = {"splits": {"calibrationStarts": cal_day, "validationStarts": val_day, "testStarts": test_day},
               "counts": {name: {"games": len(data), "series": len({row[1] for row in data})}
-                         for name, data in zip(("train", "calibration", "validation", "test"), (train, calibration, validation, test))},
+                         for name, data in zip(("train", "calibration", "validation", "test", "laterSeason"), (train, calibration, validation, test, later))},
               "prefixes": {}}
     for prefix in PREFIXES:
         results = {}
-        for name, split in (("validation", validation), ("test", test)):
+        for name, split in (("validation", validation), ("test", test), ("laterSeason", later)):
             base, candidate = [predict(train, calibration, split, features) for features in (None, prefix)]
             reference = measure(split, base)
             forecast = measure(split, candidate)
@@ -115,7 +140,7 @@ def main():
                 "baseline": reference, "draft": forecast, "deltaCI": delta_ci,
                 "passes": delta_ci[1] < 0 and forecast["brier"] <= reference["brier"] and supported,
             }
-        results["promoted"] = results["validation"]["passes"] and results["test"]["passes"]
+        results["promoted"] = all(metric["passes"] for metric in results.values())
         report["prefixes"][str(prefix)] = results
     write(Path("docs/edge-audit.json"), report)
     print("Promoted outcome prefixes:", [prefix for prefix, result in report["prefixes"].items() if result["promoted"]])

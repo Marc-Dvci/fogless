@@ -1,0 +1,65 @@
+{
+  "hardware": "AMD Ryzen 5 7600 6-Core Processor",
+  "sourceRevision": "447d68cd5b5e770aba90979be9efe6b0c398a724",
+  "startsAt": "2026-05-23",
+  "games": 54,
+  "series": 23,
+  "budgetMs": 350,
+  "veto": {
+    "cases": 54,
+    "inputReserveConflicts": 0,
+    "provenInfeasible": 0,
+    "exactTimeouts": 0,
+    "exact": {
+      "feasible": 54,
+      "totalEditsOnFeasible": 56,
+      "p95Ms": 7.242
+    },
+    "greedy": {
+      "feasible": 45,
+      "totalEditsOnFeasible": 45,
+      "p95Ms": 0.043
+    },
+    "pairedFeasible": 45,
+    "pairedExactEdits": 45,
+    "pairedGreedyEdits": 45
+  },
+  "unseenReply": {
+    "cases": 54,
+    "inputReserveConflicts": 0,
+    "provenInfeasible": 2,
+    "exactTimeouts": 0,
+    "exact": {
+      "feasible": 52,
+      "totalEditsOnFeasible": 109,
+      "p95Ms": 0.402
+    },
+    "greedy": {
+      "feasible": 37,
+      "totalEditsOnFeasible": 76,
+      "p95Ms": 0.035
+    },
+    "pairedFeasible": 37,
+    "pairedExactEdits": 74,
+    "pairedGreedyEdits": 76
+  },
+  "reserveContest": {
+    "cases": 53,
+    "inputReserveConflicts": 53,
+    "provenInfeasible": 53,
+    "exactTimeouts": 0,
+    "exact": {
+      "feasible": 0,
+      "totalEditsOnFeasible": 0,
+      "p95Ms": 0.225
+    },
+    "greedy": {
+      "feasible": 0,
+      "totalEditsOnFeasible": 0,
+      "p95Ms": 0.01
+    },
+    "pairedFeasible": 0,
+    "pairedExactEdits": 0,
+    "pairedGreedyEdits": 0
+  }
+}

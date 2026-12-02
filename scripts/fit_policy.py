@@ -9,8 +9,41 @@ from scipy.special import logsumexp
 
 from make_pack import BANS, FIRST_ACTORS, write
 
-LEAGUE = np.array([1.0, 0.0, 0.0, 0.0, 0.0])
-TEAM = np.array([1.0, 1.0, 0.0, 0.0, 0.0])
+LEAGUE = np.array([1.0, 0.0, 0.0, 0.0, 0.0, 0.0])
+TEAM = np.array([1.0, 1.0, 0.0, 0.0, 0.0, 0.0])
+PATCH_PHASE = np.array([1.0, 0.0, 1.0, 1.0, 0.0, 0.0])
+ROLE_LIST = ("Top", "Jungle", "Mid", "Bot", "Support")
+
+
+def role_fit(picks, role_masks, candidate_masks):
+    occupied = {0}
+    for champion in picks:
+        options = role_masks.get(champion, 31)
+        occupied = {mask | bit for mask in occupied for bit in (1, 2, 4, 8, 16) if options & bit and not mask & bit}
+    if not occupied:
+        return np.zeros(len(candidate_masks))
+    free = np.asarray(list(occupied)) ^ 31
+    ratio = (free[:, None] & candidate_masks != 0).mean(axis=0)
+    return np.where(candidate_masks != 0, np.log(0.1 + 0.9 * ratio), 0.0)
+
+
+def load_role_masks():
+    role_sheet = json.loads(Path("src/data/role-priors.json").read_text(encoding="utf-8"))["roles"]
+    return {champion: sum(1 << ROLE_LIST.index(role) for role in options) for champion, options in role_sheet.items()}
+
+
+def context_keys(game, slot, side):
+    return [(slot,), (slot, game[side]), (slot, game["patch"]), (slot, game["game"] >= 3), (slot, side)]
+
+
+def prior_terms(counts, keys):
+    eligible, chosen = counts[keys[0]]
+    base = (chosen + 0.5) / (eligible + 12)
+    features = [np.log(base)]
+    for key in keys[1:]:
+        eligible, chosen = counts[key]
+        features.append(np.log((chosen + 8 * base) / (eligible + 8) / base))
+    return features
 
 
 def forward_samples(games, catalog):
@@ -24,6 +57,8 @@ def forward_samples(games, catalog):
         finish = max(game["date"] for game in series)
         days[start].append((finish, sorted(series, key=lambda record: record["game"])))
     counts = defaultdict(lambda: np.zeros((2, len(catalog)), dtype=np.int32))
+    role_masks = load_role_masks()
+    candidate_masks = np.asarray([role_masks.get(champion, 0) for champion in catalog])
     samples = []
     pending = defaultdict(list)
     for day, groups in sorted(days.items()):
@@ -38,23 +73,23 @@ def forward_samples(games, catalog):
         for finish, game in rows:
             mask = np.ones(len(catalog), dtype=bool)
             mask[[indices[champion] for champion in game["lockouts"]]] = False
+            picks = {"blue": [], "red": []}
             for slot, champion in enumerate(game["actions"]):
                 side = game["first"]
                 if FIRST_ACTORS[slot]:
                     side = "blue" if side == "red" else "red"
-                keys = [(slot,), (slot, game[side]), (slot, game["patch"]), (slot, game["game"] >= 3), (slot, side)]
-                eligible, chosen = counts[keys[0]]
-                base = (chosen + 0.5) / (eligible + 12)
-                features = [np.log(base)]
-                for key in keys[1:]:
-                    eligible, chosen = counts[key]
-                    features.append(np.log((chosen + 8 * base) / (eligible + 8) / base))
+                other_side = "blue" if side == "red" else "red"
+                keys = context_keys(game, slot, side)
+                features = prior_terms(counts, keys)
+                features.append(role_fit(picks[other_side if slot in BANS else side], role_masks, candidate_masks))
                 index = indices[champion] if champion else None
                 if index is not None:
                     samples.append((day, game["series"], game["game"], slot in BANS, np.array(features).T, mask.copy(), index))
                 updates.append((finish, keys, mask.copy(), index))
                 if index is not None:
                     mask[index] = False
+                    if slot not in BANS:
+                        picks[side].append(champion)
         for finish, keys, mask, index in updates:
             pending[finish].append((keys, mask, index))
     return samples
@@ -71,7 +106,7 @@ def probabilities(matrix_, weights):
     return logp, y
 
 
-def fit(rows):
+def fit(rows, use_roles=True):
     encoded = matrix(rows)
     features = encoded[0]
 
@@ -84,7 +119,7 @@ def fit(rows):
         return loss, gradient
 
     result = minimize(objective, LEAGUE, jac=True, method="L-BFGS-B",
-                      bounds=[(0.1, 3.0)] + [(-3.0, 3.0)] * 4)
+                      bounds=[(0.1, 3.0)] + [(-3.0, 3.0)] * 4 + [(-3.0, 3.0) if use_roles else (0.0, 0.0)])
     if not result.success:
         raise RuntimeError(result.message)
     return result.x
@@ -151,6 +186,10 @@ def main():
     pack = json.loads(Path("src/data/scout.json").read_text(encoding="utf-8"))
     catalog = json.loads(Path("src/data/catalog.json").read_text(encoding="utf-8"))
     samples = forward_samples(pack["games"], catalog)
+    later_pack = json.loads(Path("tests/fixtures/lcs-forward.json").read_text(encoding="utf-8"))
+    later_series = {row["series"] for row in later_pack["games"]}
+    forward = [sample for sample in forward_samples([*pack["games"], *later_pack["games"]], catalog)
+               if sample[1] in later_series]
     days = sorted({row[0] for row in samples})
     val_day, test_day = days[int(len(days) * 0.60)], days[int(len(days) * 0.80)]
     report = {"split": {"trainBefore": val_day, "validationBefore": test_day, "testBefore": pack["cutoff"]}}
@@ -161,7 +200,7 @@ def main():
         validation = [row for row in rows if val_day <= row[0] < test_day]
         test = [row for row in rows if row[0] >= test_day]
         candidate = fit(train)
-        baselines = {"league": LEAGUE, "shrunkTeam": TEAM}
+        baselines = {"league": LEAGUE, "legalPatchPhase": PATCH_PHASE, "shrunkTeam": TEAM}
         best = min(baselines, key=lambda name: scores(validation, baselines[name])["logLoss"])
         baseline = baselines[best]
         validation_ci = interval(validation, candidate, baseline)
@@ -169,7 +208,13 @@ def main():
         confirmation = fit([*train, *validation])
         test_ci = interval(test, confirmation, baseline)
         promote = chosen and test_ci[1] < 0
-        policy[kind] = (fit(rows) if promote else baseline).tolist()
+        fitted = fit(rows)
+        without_roles = fit(rows, False)
+        later = [row for row in forward if row[3] == (kind == "ban")]
+        role_ci = interval(later, fitted, without_roles) if later else None
+        # A prospective later-season result can approve the fixed role feature, but never fits the showcase weights.
+        use_roles = promote and role_ci is not None and role_ci[1] < 0
+        policy[kind] = ((fitted if use_roles else without_roles) if promote else baseline).tolist()
         report[kind] = {
             "train": {"decisions": len(train), "series": len({row[1] for row in train})},
             "validation": {name: scores(validation, weights) for name, weights in {**baselines, "candidate": candidate}.items()},
@@ -179,7 +224,11 @@ def main():
                 "G3+": scores([row for row in test if row[2] >= 3], weights),
             } for name, weights in {**baselines, "candidate": confirmation}.items()},
             "validationDeltaCI": validation_ci, "testDeltaCI": test_ci,
-            "promoted": promote, "deployed": "conditional-choice" if promote else best,
+            "laterSeasonRoleAblation": {
+                "candidate": scores(later, fitted), "withoutRoles": scores(later, without_roles),
+                "deltaCI": role_ci, "promoted": use_roles,
+            },
+            "promoted": promote, "deployed": ("conditional-choice-with-role-fit" if use_roles else "conditional-choice") if promote else best,
         }
     write(Path("src/data/policy.json"), policy)
     write(Path("docs/policy-audit.json"), report)

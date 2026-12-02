@@ -71,6 +71,43 @@ async function screenshot(page, name) {
   await page.screenshot({ path: `${output}/${name}.png`, animations: 'disabled' })
 }
 
+async function handoffWalkthrough(browser) {
+  const expected = ['Renekton', 'Wukong', 'Aurora', 'Yunara', 'Braum']
+  const runs = []
+  for (let trial = 0; trial < 3; trial++) {
+    const coach = await browser.newContext({ viewport: { width: 1366, height: 768 } })
+    const page = await coach.newPage()
+    await load(page)
+    const started = performance.now()
+    await page.getByRole('textbox', { name: 'Search champions' }).fill('Karma')
+    await button(page, 'Commit ban').click()
+    await page.getByRole('button', { name: /Open Braum.*1 change/ }).waitFor()
+    await button(page, 'Pin this line').click()
+    await button(page, 'Open brief').click()
+    const transfer = page.waitForEvent('download')
+    await button(page, 'Export scenario').click()
+    const file = await (await transfer).path()
+    const elapsed = Number((performance.now() - started).toFixed(1))
+
+    const recipient = await browser.newContext({ viewport: { width: 390, height: 844 } })
+    const fresh = await recipient.newPage()
+    await load(fresh)
+    await fresh.getByLabel('Scenario JSON file').setInputFiles(file)
+    await fresh.getByText('Scenario imported.', { exact: true }).waitFor()
+    await button(fresh, 'Open brief').click()
+    await fresh.getByRole('heading', { name: 'Open Braum' }).waitFor()
+    const assignments = await fresh.locator('.brief-paper tbody tr td:first-of-type').allTextContents()
+    if (JSON.stringify(assignments) !== JSON.stringify(expected)) throw new Error('The receiving browser rebuilt different role assignments.')
+    await fresh.getByText(/If the series reaches Game 5.*Renata Glasc/).waitFor()
+    runs.push({ exportMs: elapsed, assignments: assignments.length, reserveRestored: true })
+    await recipient.close()
+    await coach.close()
+  }
+  await writeFile('docs/handoff-audit.json', JSON.stringify({
+    method: 'Playwright scripted local developer walkthrough', tasks: runs.length, results: runs,
+  }, null, 2) + '\n')
+}
+
 try {
   let listening = false
   for (let attempt = 0; attempt < 75; attempt++) {
@@ -128,6 +165,7 @@ try {
     }
     await writeFile('docs/browser-audit.json', JSON.stringify(result, null, 2) + '\n')
     console.log(JSON.stringify(result, null, 2))
+    await handoffWalkthrough(browser)
 
     await mkdir(output, { recursive: true })
     const gallery = await browser.newContext({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2 })

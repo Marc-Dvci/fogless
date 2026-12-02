@@ -6,6 +6,7 @@ import io
 import json
 import zipfile
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 REVISION = "447d68cd5b5e770aba90979be9efe6b0c398a724"
@@ -16,14 +17,24 @@ BANS = {*range(6), *range(12, 16)}
 PASS_TOKENS = {"", "None", "No Ban", "Unknown", "0"}
 
 
+def draft_slot(value):
+    try:
+        slot = Decimal(value)
+    except (InvalidOperation, TypeError):
+        return -1
+    if not slot.is_finite() or not 0 <= slot < 20 or slot != slot.to_integral_value():
+        return -1
+    return int(slot)
+
+
 def parse_games(archive, roster):
     root = f"LoL-Draft-{REVISION}/2026/"
     with archive.open(root + "games.csv") as handle:
         rows = list(csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8-sig")))
     lcs = [row for row in rows if row["tournament"].startswith("LCS/2026_Season/")]
-    matches = {row["match_id"] for row in lcs}
+    matches = {row["match_id"] for row in rows}
     actions = defaultdict(list)
-    aliases = set()
+    aliases = defaultdict(set)
     with archive.open(root + "all_patches/all_patches.inter") as handle:
         for row in csv.DictReader(io.TextIOWrapper(handle, encoding="utf-8"), delimiter="\t"):
             match = row["match_id:token"]
@@ -32,14 +43,50 @@ def parse_games(archive, roster):
             name = row["hero_name:token"]
             champion = roster.get(row["item_id:token"])
             if champion and champion != name:
-                aliases.add((name, champion))
+                aliases[match].add((name, champion))
             if not champion and name not in PASS_TOKENS:
                 champion = name
-            index = int(float(row["timestamp:float"]))
+            index = draft_slot(row["timestamp:float"])
             actions[match].append(
                 (index, row["user_id:token"].rsplit("_", 1)[-1], row["action_type:token"], champion)
             )
-    return rows, lcs, actions, sorted(aliases)
+    return rows, lcs, actions, aliases
+
+
+def audit_tournaments(rows, actions, aliases, legal):
+    tournaments = defaultdict(list)
+    for row in rows:
+        tournaments[row["tournament"]].append(row)
+    report = {}
+    for tournament, games in sorted(tournaments.items()):
+        formats = defaultdict(int)
+        series_games = defaultdict(list)
+        unknown = set()
+        named_aliases = set()
+        incomplete = 0
+        inconsistent_order = 0
+        for game in games:
+            match = game["match_id"]
+            series_games[game["series_id"]].append(int(game["game_number"]))
+            draft = sorted(actions[match], key=lambda action: action[0])
+            formats[str(len(draft))] += 1
+            named_aliases.update(aliases[match])
+            unknown.update(item[3] for item in draft if item[3] and item[3] not in legal)
+            if [entry[0] for entry in draft] != list(range(20)):
+                incomplete += 1
+                continue
+            first = "0" if game["first_side"] == "blue" else "1"
+            second = "1" if first == "0" else "0"
+            if any(side != (first, second)[FIRST_ACTORS[i]] or kind != ("ban" if i in BANS else "pick")
+                   for i, side, kind, _ in draft):
+                inconsistent_order += 1
+        report[tournament] = {
+            "games": len(games), "series": len(series_games), "actionsPerGame": dict(formats),
+            "seriesWithMissingEarlierGames": sum(sorted(values) != list(range(1, max(values) + 1)) for values in series_games.values()),
+            "incompleteSlots": incomplete, "inconsistentOrder": inconsistent_order,
+            "namesOutsideShowcaseCatalog": sorted(unknown), "aliases": sorted(named_aliases),
+        }
+    return report
 
 
 def replay_fixture(metadata):
@@ -72,7 +119,7 @@ def validated_rows(rows, actions, legal):
     for series, games in sorted(groups.items(), key=lambda item: min(g["start_time_utc"] for g in item[1])):
         locked = set()
         for expected, row in enumerate(sorted(games, key=lambda g: int(g["game_number"])), 1):
-            raw = sorted(actions[row["match_id"]])
+            raw = sorted(actions[row["match_id"]], key=lambda action: action[0])
             if int(row["game_number"]) != expected:
                 skipped["missing prefix"] += 1
                 break
@@ -108,7 +155,7 @@ def validated_rows(rows, actions, legal):
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
 
 
 def main():
@@ -121,8 +168,13 @@ def main():
     legal = set(roster.values())
     with zipfile.ZipFile(args.archive) as archive:
         all_rows, lcs, actions, aliases = parse_games(archive, roster)
-    pre = [row for row in lcs if row["start_time_utc"][:10] < CUTOFF]
+    days_by_series = defaultdict(set)
+    for row in lcs:
+        days_by_series[row["series_id"]].add(row["start_time_utc"][:10])
+    pre = [row for row in lcs if max(days_by_series[row["series_id"]]) < CUTOFF]
+    post = [row for row in lcs if min(days_by_series[row["series_id"]]) >= CUTOFF and row["series_id"] != DEMO]
     scouting, sampling_exclusions = validated_rows(pre, actions, legal)
+    forward, forward_exclusions = validated_rows(post, actions, legal)
     demo, demo_exclusions = validated_rows([row for row in lcs if row["series_id"] == DEMO], actions, legal)
     if len(demo) != 5 or demo_exclusions:
         raise ValueError(f"Expected a five-game showcase: {demo_exclusions}")
@@ -139,10 +191,14 @@ def main():
         {**fixture[3], "actions": fixture[3]["actions"][:5], "winner": None}
     ]})
     write(Path("src/data/scout.json"), {"cutoff": CUTOFF, "revision": REVISION, "games": scouting})
+    write(Path("tests/fixtures/lcs-forward.json"), {"cutoff": CUTOFF, "revision": REVISION, "games": forward})
+    write(Path("docs/tournament-audit.json"), audit_tournaments(all_rows, actions, aliases, legal))
     report = {
         "snapshotGames": len(all_rows), "primaryGames": sum(row["tier"] == "primary" for row in all_rows),
         "lcsGamesBeforeCutoff": len(pre), "scoutingGames": len(scouting), "prefixStops": sampling_exclusions,
-        "sourceAliases": aliases, "archiveSha256": hashlib.sha256(args.archive.read_bytes()).hexdigest(),
+        "forwardLcsGames": len(forward), "forwardPrefixStops": forward_exclusions,
+        "sourceAliases": sorted({alias for row in lcs for alias in aliases[row["match_id"]]}),
+        "archiveSha256": hashlib.sha256(args.archive.read_bytes()).hexdigest(),
         "catalogSha256": hashlib.sha256(args.champions.read_bytes()).hexdigest(),
     }
     write(Path("docs/data-audit.json"), report)

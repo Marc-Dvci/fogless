@@ -32,6 +32,8 @@
 
 The draft actions and scouting observations are from published LCS records. The plan, comfort tiers and counterfactual veto are coach inputs for the walkthrough.
 
+In Prepare, compare taking first pick or blue side against both opponent replies. Name a starter or file a substitute with a separate game-specific pool. Moving the plan to a reserved game carries the filed reserve into its role.
+
 ## How it works
 
 The rule engine replays the draft and locks both teams' earlier picks. The exact search assigns roles and future reserves in one optimization. A worker ranks a limited set of legal opponent replies from pre-showcase public data. A state revision ties the analysis, printable brief and local scenario export together. [Methodology](docs/METHODOLOGY.md) · [Data and attribution](docs/DATA.md)
@@ -51,15 +53,16 @@ The rule engine replays the draft and locks both teams' earlier picks. The exact
 | Check | Result |
 |---|---|
 | Independent CP-SAT | 43 feasible and 21 infeasible branch decisions matched |
-| Tests | 69 unit and 10 real-browser checks |
-| Decision core coverage | 98.97% lines and 89.66% branches |
-| Warm browser comparison | 16.6 ms p95 over 100 opening and late-game edits |
-| First playable line | 16.2 ms p95 |
-| Cold interactive board | 1.00 s worst of five on simulated fast 4G |
-| Initial compressed assets | 147 KB estimated with gzip |
+| Tests | 73 TypeScript unit, 3 data-import regressions and 13 real-browser checks |
+| Decision core coverage | 98.24% lines and 89.74% branches |
+| Held-out repair recovery | Exact search 54/54 versus greedy 45/54 after vetoes, and 52/54 versus 37/54 after unseen non-reserve replies |
+| Warm browser comparison | 16.5 ms p95 over 100 opening and late-game edits |
+| First playable line | 16.0 ms p95 |
+| Cold interactive board | 0.95 s worst of five on simulated fast 4G |
+| Initial compressed assets | 152 KB estimated with gzip |
 | Printed brief | One page each on A4 and US Letter |
 
-The browser runs used Chrome Headless Shell 159 on a Ryzen 5 7600. The throughput profile was 10 Mbps down, 3 Mbps up and 70 ms latency. The [timing samples](docs/browser-audit.json) come from [the reproducible browser audit](scripts/evidence.mjs).
+The browser runs used Chrome Headless Shell 159 on a Ryzen 5 7600. The throughput profile was 10 Mbps down, 3 Mbps up and 70 ms latency. See the [browser audit](docs/browser-audit.json), [held-out search results](docs/search-audit.json) and [independent browser handoff](docs/handoff-audit.json).
 
 ## Run locally
 

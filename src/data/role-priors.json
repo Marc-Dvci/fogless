@@ -1,0 +1,28 @@
+{
+  "version": "Analyst role priors v1",
+  "roles": {
+    "Aatrox": ["Top"], "Ahri": ["Mid"], "Akali": ["Top", "Mid"], "Alistar": ["Support"],
+    "Ambessa": ["Top", "Jungle"], "Anivia": ["Mid", "Top"], "Annie": ["Mid", "Support"], "Ashe": ["Bot", "Support"],
+    "Aurora": ["Top", "Mid"], "Azir": ["Mid"], "Bard": ["Support"], "Blitzcrank": ["Support"], "Braum": ["Support"],
+    "Caitlyn": ["Bot"], "Camille": ["Top", "Support"], "Cassiopeia": ["Top", "Mid"], "Corki": ["Mid", "Bot"],
+    "Dr. Mundo": ["Top", "Jungle"], "Draven": ["Bot"], "Ekko": ["Jungle", "Mid"], "Elise": ["Jungle", "Support"],
+    "Ezreal": ["Bot"], "Fiora": ["Top"], "Galio": ["Mid", "Support", "Top"], "Gnar": ["Top"], "Gragas": ["Top", "Jungle", "Mid", "Support"],
+    "Graves": ["Jungle"], "Gwen": ["Top", "Jungle"], "Hwei": ["Mid"], "Ivern": ["Jungle"], "Jarvan IV": ["Jungle", "Top"],
+    "Jax": ["Top", "Jungle"], "Jayce": ["Top", "Mid"], "Jhin": ["Bot"], "Jinx": ["Bot"], "K'Sante": ["Top"], "Kai'Sa": ["Bot"],
+    "Kalista": ["Bot"], "Karma": ["Support", "Mid", "Top"], "Kennen": ["Top", "Mid"], "Kindred": ["Jungle"],
+    "Kled": ["Top"], "Kog'Maw": ["Bot"], "LeBlanc": ["Mid"], "Lee Sin": ["Jungle"], "Leona": ["Support"], "Lillia": ["Jungle", "Top"],
+    "Lucian": ["Bot", "Mid"], "Lulu": ["Support"], "Malphite": ["Top"], "Maokai": ["Top", "Jungle", "Support"], "Milio": ["Support"],
+    "Miss Fortune": ["Bot"], "Mordekaiser": ["Top", "Jungle"], "Nami": ["Support"], "Nasus": ["Top", "Mid"], "Nautilus": ["Support", "Mid"],
+    "Neeko": ["Mid", "Jungle", "Support"], "Nidalee": ["Jungle", "Top"], "Nocturne": ["Jungle"], "Olaf": ["Top", "Jungle"],
+    "Orianna": ["Mid"], "Ornn": ["Top"], "Pantheon": ["Top", "Jungle", "Mid", "Support"], "Poppy": ["Top", "Jungle", "Support"],
+    "Pyke": ["Support"], "Qiyana": ["Mid", "Jungle"], "Rakan": ["Support"], "Rell": ["Support"], "Renata Glasc": ["Support"],
+    "Renekton": ["Top", "Mid"], "Rumble": ["Top", "Jungle", "Mid"], "Ryze": ["Top", "Mid"], "Samira": ["Bot"],
+    "Sejuani": ["Jungle", "Top"], "Senna": ["Bot", "Support"], "Seraphine": ["Bot", "Support", "Mid"], "Sett": ["Top", "Support"],
+    "Shen": ["Top", "Support", "Jungle"], "Sion": ["Top"], "Sivir": ["Bot"], "Skarner": ["Jungle", "Top"],
+    "Smolder": ["Bot", "Mid", "Top"], "Sylas": ["Mid", "Jungle"], "Syndra": ["Mid"], "Taliyah": ["Mid", "Jungle"],
+    "Tahm Kench": ["Top", "Support"], "Thresh": ["Support"], "Tristana": ["Bot", "Mid"], "Twisted Fate": ["Mid", "Top"],
+    "Varus": ["Bot", "Top", "Mid"], "Vayne": ["Bot", "Top"], "Veigar": ["Mid", "Bot"], "Vi": ["Jungle"], "Viego": ["Jungle"], "Viktor": ["Mid"],
+    "Volibear": ["Top", "Jungle"], "Wukong": ["Top", "Jungle"], "Xayah": ["Bot"], "Xin Zhao": ["Jungle"], "Yone": ["Top", "Mid"],
+    "Yorick": ["Top"], "Yunara": ["Bot"], "Zeri": ["Bot"], "Ziggs": ["Bot", "Mid"], "Zilean": ["Support", "Mid"], "Zoe": ["Mid"]
+  }
+}

@@ -1,4 +1,4 @@
-import { catalog, catalogSet, playableIn, roles, tags } from './plan'
+import { catalog, catalogSet, playableIn, rolePool, roles, tags } from './plan'
 import type { Plan, PoolEntry, Role, Tag } from './plan'
 import { activeGame, availability, isTerminal, lockouts, other, turn } from './rules'
 import type { Champion, Series } from './rules'
@@ -7,7 +7,9 @@ export type Branch = 'keep' | 'spend'
 export type Assignment = PoolEntry & { role: Role; changed: boolean }
 export type Reserve = Assignment & { game: number }
 export type Reply = { champions: Champion[]; mass: number; survives: boolean }
-export type ReplyCoverage = { replies: Reply[]; examined: number; covered: number; adverse: Reply | null; horizon: number }
+export type ReplyCoverage = {
+  replies: Reply[]; examined: number; covered: number; adverse: Reply | null; horizon: number; afterPicks: Champion[]
+}
 export type Repair = {
   branch: Branch
   lineup: Assignment[]
@@ -68,7 +70,7 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
   const assignedOpenerRole = roles.find(role => plan.filed[role] === plan.opener)
   const next = turn(game.selection.first, game.actions.length)
   const locked = bitsFor([...ownPicks, ...(spent ? [spent.champion] : [])])
-  const playable = (role: Role, game: number) => plan.pools[role].filter(item => playableIn(item, game) && catalogSet.has(item.champion))
+  const playable = (role: Role, game: number) => rolePool(plan, role, game).filter(item => playableIn(item, game) && catalogSet.has(item.champion))
 
   function solve(required: Tag[], relaxProtected?: Plan['reserves'][number], report = false): SearchResult {
     const slots: Slot[] = roles.map(role => ({
@@ -143,6 +145,7 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
       }
       const slot = slots[index]
       const filedComfort = slot.pool.find(item => item.champion === slot.filed)?.comfort ??
+        rolePool(plan, slot.role, slot.game).find(item => item.champion === slot.filed)?.comfort ??
         plan.pools[slot.role].find(item => item.champion === slot.filed)?.comfort ?? 0
       for (const item of slot.pool) {
         const bit = championBits.get(item.champion)!

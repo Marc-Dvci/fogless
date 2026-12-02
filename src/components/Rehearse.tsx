@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Ban, Check, ChevronDown, CircleAlert, CornerDownLeft, LockKeyhole, Search, ShieldCheck, Swords } from 'lucide-react'
-import { catalog, comfortLabels, playableIn, roles } from '../core/plan'
+import { catalog, comfortLabels, playableIn, rolePool, roles } from '../core/plan'
 import type { Role, Scenario } from '../core/plan'
 import { activeGame, availability, other, turn } from '../core/rules'
 import type { Champion } from '../core/rules'
@@ -21,13 +21,14 @@ export function ChampionPicker({ scenario, onAction, suggested, revision }: {
   const [hasCommitted, setHasCommitted] = useState(false)
   const search = useRef<HTMLInputElement>(null)
   const filed = Object.values(plan.filed).filter(value => value !== null)
-  const pool = role ? new Set(plan.pools[role].map(item => item.champion)) : null
+  const pool = role ? new Set(rolePool(plan, role, series.games.length).map(item => item.champion)) : null
   const clean = query.trim().toLowerCase()
   const priority = [...new Set([...(plan.opener ? [plan.opener] : []), ...suggested, ...filed, ...catalog])]
   const matches = priority.filter(champion => (!pool || pool.has(champion)) && champion.toLowerCase().includes(clean))
   const visible = matches.slice(0, showAll ? catalog.length : clean ? 12 : 7)
   const reason = selected ? unavailable.get(selected) : undefined
-  const outside = selected && !Object.values(plan.pools).some(items => items.some(item => item.champion === selected && playableIn(item, series.games.length)))
+  const outside = selected && !roles.some(role => rolePool(plan, role, series.games.length)
+    .some(item => item.champion === selected && playableIn(item, series.games.length)))
   const canCommit = !!selected && !reason
   const demoVeto = scenario.source === 'lcs-2026-spring' && series.games.length === 4 && game.actions.length === 5 && !unavailable.has('Karma')
 
@@ -173,7 +174,8 @@ export function RepairComparison({ scenario, lines, pending, failure, selected, 
           <p>Priorities are changed filed slots, lost comfort tiers, then reply coverage. A reserve is evaluated at the start of its future game.</p>
           {line.coverage ? <>
             <p><strong>{percent(line.coverage.covered)} covered</strong> · {percent(1 - line.coverage.examined)} unexamined · {line.coverage.horizon} opposing {line.coverage.horizon === 1 ? 'slot' : 'slots'}.</p>
-            <p>Reply probabilities use eligible LCS draft choices before 23 May 2026.</p>
+            <p>Reply probabilities use eligible LCS draft choices before 23 May 2026 and a shared analyst role sheet.
+              {line.coverage.afterPicks.length > 1 && ` Horizon starts after ${line.coverage.afterPicks.join(' + ')}.`}</p>
             <table><thead><tr><th>Modeled reply</th><th>Mass</th><th>Filed line</th></tr></thead><tbody>
               {line.coverage.replies.map(reply => <tr key={reply.champions.join('/')}><td>{reply.champions.join(' + ')}</td>
                 <td>{percent(reply.mass)}</td><td>{reply.survives ? 'Playable' : 'Replan'}</td></tr>)}

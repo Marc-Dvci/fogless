@@ -13,5 +13,5 @@
     "noEmit": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "tests/unit", "vite.config.ts"]
+  "include": ["src", "tests/unit", "tests/browser", "scripts/audit_search.ts", "playwright.config.ts", "vite.config.ts"]
 }

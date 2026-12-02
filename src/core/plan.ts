@@ -1,5 +1,6 @@
 import catalogData from '../data/catalog.json'
 import demoData from '../data/demo.json'
+import capabilities from '../data/capabilities.json'
 import { blankSeries } from './rules'
 import type { Champion, Series, Team } from './rules'
 
@@ -10,6 +11,7 @@ export type Tag = typeof tags[number]
 export type Comfort = 0 | 1 | 2
 export const comfortLabels = ['Practice', 'Playable', 'Comfortable'] as const
 export type PoolEntry = { champion: Champion; comfort: Comfort; tags: Tag[]; excluded: boolean; games?: number[] }
+export type Substitution = { game: number; role: Role; player: string; pool: PoolEntry[] }
 export type Plan = {
   team: Team
   targetGame: number
@@ -18,6 +20,8 @@ export type Plan = {
   pools: Record<Role, PoolEntry[]>
   needs: Tag[]
   reserves: { game: number; role: Role; champion: Champion; protected: boolean }[]
+  starters?: Partial<Record<Role, string>>
+  substitutions?: Substitution[]
 }
 export type Scenario = {
   version: 1
@@ -39,37 +43,21 @@ export const presets: Record<string, Tag[]> = {
 
 export const tagVersion = 'Coach tag sheet v1'
 
-export const tagsByChampion: Partial<Record<string, Tag[]>> = {
-  Aatrox: ['Frontline'], Ahri: ['Pick'], Alistar: ['Engage', 'Frontline', 'Peel'],
-  Ambessa: ['Engage', 'Frontline'], Anivia: ['Peel', 'Sustained damage'], Annie: ['Engage', 'Pick'],
-  Ashe: ['Engage', 'Pick', 'Sustained damage'], Aurora: ['Poke'], Azir: ['Peel', 'Sustained damage'],
-  Bard: ['Pick', 'Peel'], Braum: ['Frontline', 'Peel'], Camille: ['Engage', 'Pick'],
-  Caitlyn: ['Poke', 'Sustained damage'], Corki: ['Poke', 'Sustained damage'], Draven: ['Sustained damage'],
-  Ekko: ['Pick'], Ezreal: ['Poke', 'Sustained damage'], Galio: ['Engage', 'Frontline', 'Peel'],
-  Gnar: ['Engage', 'Frontline'], Gragas: ['Engage', 'Frontline', 'Peel'], Gwen: ['Sustained damage'],
-  'Jarvan IV': ['Engage', 'Frontline'], Jax: ['Frontline', 'Sustained damage'], Jayce: ['Poke'],
-  Jhin: ['Pick', 'Poke'], Jinx: ['Sustained damage'], Karma: ['Peel', 'Poke'],
-  "Kai'Sa": ['Sustained damage'], "K'Sante": ['Frontline', 'Peel'], Kennen: ['Engage'],
-  Leona: ['Engage', 'Frontline'], Lillia: ['Engage', 'Sustained damage'], Lucian: ['Sustained damage'],
-  Lulu: ['Peel'], Maokai: ['Engage', 'Frontline', 'Pick'], Milio: ['Peel'], MissFortune: ['Poke'],
-  'Miss Fortune': ['Poke'], Nautilus: ['Engage', 'Frontline', 'Pick'], Neeko: ['Engage', 'Pick'],
-  Nidalee: ['Poke'], Nocturne: ['Engage', 'Pick'], Olaf: ['Frontline', 'Sustained damage'],
-  Orianna: ['Peel', 'Poke'], Ornn: ['Engage', 'Frontline'], Poppy: ['Engage', 'Frontline', 'Peel'],
-  Rakan: ['Engage', 'Peel'], Rell: ['Engage', 'Frontline', 'Peel'], 'Renata Glasc': ['Peel'],
-  Renekton: ['Engage', 'Frontline'], Rumble: ['Engage', 'Poke'], Ryze: ['Sustained damage'],
-  Sejuani: ['Engage', 'Frontline'], Senna: ['Peel', 'Poke', 'Sustained damage'], Seraphine: ['Engage', 'Peel'],
-  Shen: ['Frontline', 'Peel'], Sion: ['Engage', 'Frontline'], Skarner: ['Engage', 'Frontline'],
-  Syndra: ['Pick', 'Poke'], Taliyah: ['Pick', 'Poke'], Thresh: ['Pick', 'Peel'], Tristana: ['Sustained damage'],
-  Varus: ['Pick', 'Poke', 'Sustained damage'], Vi: ['Engage', 'Pick'], Viego: ['Sustained damage'],
-  Xayah: ['Peel', 'Sustained damage'], XinZhao: ['Frontline', 'Engage'], 'Xin Zhao': ['Frontline', 'Engage'],
-  Wukong: ['Engage', 'Frontline'], Yunara: ['Sustained damage'], Ziggs: ['Poke', 'Sustained damage'],
-}
+export const tagsByChampion = capabilities as Partial<Record<string, Tag[]>>
 
 export function entry(champion: Champion, comfort: Comfort = 1, games?: number[]): PoolEntry {
   return { champion, comfort, tags: [...(tagsByChampion[champion] ?? [])], excluded: false, ...(games ? { games } : {}) }
 }
 
 export const playableIn = (item: PoolEntry, game: number) => !item.excluded && (!item.games || item.games.includes(game))
+
+export function rolePool(plan: Plan, role: Role, game: number) {
+  return plan.substitutions?.find(item => item.game === game && item.role === role)?.pool ?? plan.pools[role]
+}
+
+export function rolePlayer(plan: Plan, role: Role, game: number) {
+  return plan.substitutions?.find(item => item.game === game && item.role === role)?.player ?? plan.starters?.[role]
+}
 
 export function examplePlan(): Plan {
   return {

@@ -12,11 +12,11 @@ The champion catalog contains names and IDs from Riot's patch 16.10.1 Data Drago
 New-Item -ItemType Directory -Force .cache
 curl.exe -fsSL -o .cache/source.zip https://codeload.github.com/DeusExMachina1993/LoL-Draft/zip/447d68cd5b5e770aba90979be9efe6b0c398a724
 curl.exe -fsSL -o .cache/champions.json https://ddragon.leagueoflegends.com/cdn/16.10.1/data/en_US/champion.json
-python scripts/make_pack.py --archive .cache/source.zip --champions .cache/champions.json
 python -m pip install -r scripts/requirements-audit.txt
-python scripts/fit_policy.py
-python scripts/audit_edge.py
-python scripts/oracle.py --check
+python scripts/rebuild_data.py --archive .cache/source.zip --champions .cache/champions.json
+node scripts/audit_search.mjs
 ```
 
-Source ZIP and champion-catalog hashes, game counts, aliases and exclusion counts are in [data-audit.json](data-audit.json).
+Source ZIP and champion-catalog hashes, game counts, aliases and exclusion counts are in [data-audit.json](data-audit.json). The [data manifest](data-manifest.json) records LF-normalized SHA-256 hashes for the generated artifacts and role and capability sheets, along with the feature order.
+
+The [source structure audit](tournament-audit.json) covers all 8,848 indexed games across 190 tournament identifiers. It checks slot shape, recorded first drafter, earlier game index coverage and names outside the showcase catalog for each tournament. Full Hard Fearless replay validation is applied to the LCS pack. The later LCS evaluation retains 54 games from 23 series after applying the showcase catalog and prefix checks. The build records 14 invalid-replay or catalog prefix stops and one missing-prefix stop in that later sample.

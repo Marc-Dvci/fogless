@@ -82,6 +82,19 @@ export function resolveSelection(holder: Team, priority: SelectionChoice, respon
   }
 }
 
+export function selectionOptions(holder: Team) {
+  return [
+    { choice: 'Take first pick', replies: (['blue', 'red'] as const).map(value => ({
+      reply: value === 'blue' ? 'Opponent takes blue' : 'Opponent takes red',
+      selection: resolveSelection(holder, { dimension: 'order', value: 'first' }, { dimension: 'side', value }),
+    })) },
+    { choice: 'Take blue side', replies: (['first', 'second'] as const).map(value => ({
+      reply: value === 'first' ? 'Opponent drafts first' : 'Opponent drafts second',
+      selection: resolveSelection(holder, { dimension: 'side', value: 'blue' }, { dimension: 'order', value }),
+    })) },
+  ]
+}
+
 export function transition(series: Series, decision: Decision, catalog: ReadonlySet<Champion>): Series {
   if (decision.type === 'rewind') {
     const game = series.games[decision.game]

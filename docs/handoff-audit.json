@@ -1,0 +1,21 @@
+{
+  "method": "Playwright scripted local developer walkthrough",
+  "tasks": 3,
+  "results": [
+    {
+      "exportMs": 259,
+      "assignments": 5,
+      "reserveRestored": true
+    },
+    {
+      "exportMs": 247.7,
+      "assignments": 5,
+      "reserveRestored": true
+    },
+    {
+      "exportMs": 250,
+      "assignments": 5,
+      "reserveRestored": true
+    }
+  ]
+}

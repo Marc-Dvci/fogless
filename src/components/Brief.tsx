@@ -1,6 +1,6 @@
 import { Download, Printer } from 'lucide-react'
 import type { Scenario } from '../core/plan'
-import { comfortLabels, roles } from '../core/plan'
+import { comfortLabels, rolePlayer, roles } from '../core/plan'
 import type { Repair } from '../core/repair'
 import { activeGame, availability, other, score } from '../core/rules'
 import { scouting } from '../core/scouting'
@@ -18,6 +18,7 @@ export function Brief({ scenario, revision, line, alternate, onExport }: {
   const threat = line?.coverage?.adverse?.champions[0]
   const alternatePlayable = alternate && threat && !alternate.lineup.some(item => item.champion === threat) &&
     !alternate.reserves.some(item => item.champion === threat)
+  const differentOpening = line?.coverage?.afterPicks.join('/') !== alternate?.coverage?.afterPicks.join('/')
   const evidence = scouting(opponent, 'ban', 'Orianna', 'G3+').observed
   const alternateRoles = alternate?.lineup.filter(item =>
     line?.lineup.find(assigned => assigned.role === item.role)?.champion !== item.champion)
@@ -45,7 +46,9 @@ export function Brief({ scenario, revision, line, alternate, onExport }: {
         <div className="brief-section">
           <h3>Role assignments</h3>
           <table><thead><tr><th>Role</th><th>Champion</th><th>Comfort</th><th>Filed change</th></tr></thead>
-            <tbody>{line.lineup.map(item => <tr key={item.role}><th scope="row">{item.role}</th><td>{item.champion}</td>
+            <tbody>{line.lineup.map(item => <tr key={item.role}><th scope="row">{item.role}
+              {rolePlayer(plan, item.role, game) && <small className="muted player-name">{rolePlayer(plan, item.role, game)}</small>}
+            </th><td>{item.champion}</td>
               <td>{comfortLabels[item.comfort]}</td><td>{item.changed ? `From ${plan.filed[item.role]}` : '—'}</td></tr>)}</tbody>
           </table>
         </div>
@@ -53,13 +56,16 @@ export function Brief({ scenario, revision, line, alternate, onExport }: {
           <h3>Fallback and reserve</h3>
           {alternate && <p><strong>Alternate</strong> Open {alternate.opener} · {alternate.edits} changed slots
             {alternate.reserves.map(reserve => ` · G${reserve.game} ${reserve.champion}`).join('')}.
-            {alternatePlayable ? ` Check this line if ${opponent} replies with ${threat}.` : ''}</p>}
+            {alternatePlayable && (differentOpening
+              ? ` Choose this before locking your picks if you expect ${opponent} to take ${threat}.`
+              : ` Use this line if ${opponent} replies with ${threat}.`)}</p>}
           {!!alternateRoles?.length && <p><strong>Alternate assignments</strong> {alternateRoles.map(item =>
             `${item.role} · ${item.champion}`).join(', ')}.</p>}
           {threat && !alternatePlayable && <p>If {opponent} removes {threat}, enter the reply and review the updated repair.</p>}
           {reserveGames.map(number => <p key={number}><strong>If the series reaches Game {number}</strong>{' '}
             {line.reserves.filter(reserve => reserve.game === number).map(reserve =>
-              `${reserve.role} · ${reserve.champion}`).join(', ')}. Recheck after the opening bans.</p>)}
+              `${reserve.role} · ${reserve.champion}${rolePlayer(plan, reserve.role, number) ? ` (${rolePlayer(plan, reserve.role, number)})` : ''}`)
+              .join(', ')}. Recheck after the opening bans.</p>)}
           <p><strong>Role moves</strong> {roleMoves.join(', ') || 'None from the filed lineup'}.</p>
         </div>
         <div className="brief-section">

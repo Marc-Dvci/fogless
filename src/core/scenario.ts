@@ -33,21 +33,28 @@ const scenario = z.object({
     reserves: z.array(z.object({
       game: z.int().min(2).max(5), role: z.enum(roles), champion, protected: z.boolean(),
     })).max(20),
+    starters: z.partialRecord(z.enum(roles), z.string().trim().min(1).max(40)).optional(),
+    substitutions: z.array(z.object({
+      game: z.int().min(1).max(5), role: z.enum(roles), player: z.string().trim().min(1).max(40),
+      pool: z.array(poolEntry).max(catalog.length),
+    })).max(25).optional(),
   }),
   pinned: z.enum(['keep', 'spend']).nullable(),
 })
 
 export function parsePools(input: unknown) {
   const parsed = pools.parse(input)
-  for (const role of roles) {
-    if (new Set(parsed[role].map(item => item.champion)).size !== parsed[role].length) {
-      throw new Error(`${role} pool contains a duplicate champion.`)
-    }
-    if (parsed[role].some(item => item.games && new Set(item.games).size !== item.games.length)) {
-      throw new Error(`${role} pool contains a duplicate game.`)
-    }
-  }
+  for (const role of roles) validatePool(parsed[role], role)
   return parsed
+}
+
+function validatePool(pool: z.infer<typeof poolEntry>[], label: string) {
+  if (new Set(pool.map(item => item.champion)).size !== pool.length) {
+    throw new Error(`${label} pool contains a duplicate champion.`)
+  }
+  if (pool.some(item => item.games && new Set(item.games).size !== item.games.length)) {
+    throw new Error(`${label} pool contains a duplicate game.`)
+  }
 }
 
 export function parseScenario(input: unknown): Scenario {
@@ -62,6 +69,12 @@ export function parseScenario(input: unknown): Scenario {
       plan.reserves.some(item => item.game > series.format || item.game <= plan.targetGame)) {
     throw new Error('File at most one reserve per role and later game.')
   }
+  const substitutions = plan.substitutions ?? []
+  if (new Set(substitutions.map(item => `${item.game}/${item.role}`)).size !== substitutions.length ||
+      substitutions.some(item => item.game > series.format)) {
+    throw new Error('File at most one substitute per role in each series game.')
+  }
+  for (const { role, player, pool } of substitutions) validatePool(pool, `${role} substitute ${player}`)
   validateReplay(series, catalogSet)
   return parsed
 }

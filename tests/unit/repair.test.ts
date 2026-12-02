@@ -53,6 +53,20 @@ it('recommends spending the reserve on the next own pick after a different opene
   expect(spent.repair).toMatchObject({ opener: 'Wukong', move: 'Renata Glasc', proven: true })
 })
 
+it('uses the substitute pool only in the substituted game, including protected later roles', () => {
+  const { series, plan } = vetoed()
+  plan.substitutions = [
+    { role: 'Support', game: 4, player: 'First Sub', pool: [entry('Braum', 2)] },
+    { role: 'Support', game: 5, player: 'Second Sub', pool: [entry('Alistar', 2)] },
+  ]
+  const keep = repairSeries(series, plan, 'keep')
+  expect(keep.status).toBe('infeasible')
+  plan.reserves[0].protected = false
+  expect(repairSeries(series, plan, 'keep').repair).toMatchObject({
+    opener: 'Braum', worstComfort: 2, reserves: [{ champion: 'Alistar' }],
+  })
+})
+
 it('keeps a reserve when it is banned this game and becomes legal again next game', () => {
   const { series, plan } = demoScenario()
   const current = transition(series, { type: 'action', champion: 'Renata Glasc' }, catalogSet)

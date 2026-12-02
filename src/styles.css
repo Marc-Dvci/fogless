@@ -264,6 +264,17 @@ select { padding-right: 26px; font-size: .9rem; appearance: none; background-ima
 table { border-collapse: collapse; width: 100%; text-align: left; font-size: .84rem; }
 th, td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
 .brief-paper footer { margin-top: 12px; font-size: .76rem; color: var(--muted); }
+.player-name { display: block; font-weight: 400; overflow-wrap: anywhere; }
+.selection-options { margin: 10px 0; }
+.selection-options > summary { cursor: pointer; font-weight: 650; color: var(--navy); }
+.selection-options .form-grid { align-items: start; gap: 12px; margin-top: 8px; }
+.selection-options ul { margin: 5px 0; padding-left: 18px; font-size: .83rem; }
+.selection-options li + li { margin-top: 5px; }
+.selection-options li span { display: block; color: var(--muted); }
+.roster-settings { margin-bottom: 10px; }
+.roster-settings > form { margin: 0; }
+.cohort-comparison { border-top: 1px solid var(--line); padding-top: 8px; overflow-wrap: anywhere; }
+.cohort-comparison p { margin: 4px 0; }
 .about-dialog { width: min(520px, calc(100% - 32px)); padding: 20px; border-radius: 10px; border: 1px solid var(--line); color: var(--navy); }
 .about-dialog p { margin: 9px 0; color: var(--muted); line-height: 1.4; }
 .about-dialog::backdrop { background: #17253c88; }

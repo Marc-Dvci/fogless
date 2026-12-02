@@ -1,7 +1,8 @@
 import { expect, it } from 'vitest'
 import { catalogSet, demoScenario } from '../../src/core/plan'
 import { repairSeries } from '../../src/core/repair'
-import { nextDistribution, opponentCoverage, rankedTendencies, scouting, snapshot, wilson } from '../../src/core/scouting'
+import { matchedChange, nextDistribution, opponentCoverage, rankedTendencies, scouting, snapshot, wilson } from '../../src/core/scouting'
+import { plausibleFit } from '../../src/core/rolePriors'
 import type { Cohort } from '../../src/core/scouting'
 import { availability, transition } from '../../src/core/rules'
 import policy from '../../src/data/policy.json'
@@ -38,6 +39,25 @@ it('counts one eligible choice per game and filters the matched cohort', () => {
   expect(wilson(0, 0)).toBeNull()
 })
 
+it('decomposes change in unconditional use on matched series and splits earlier opponent pool observations', () => {
+  const change = matchedChange('FlyQuest', 'ban', 'Orianna', 'G3+', {})
+  expect(change.reached).toBe(3)
+  expect(change.availability! + change.choices!).toBeCloseTo(change.later.hits / change.later.total - change.early.hits / change.early.total)
+  const all = scouting('FlyQuest', 'ban', 'Orianna', 'G1').observed
+  const seen = scouting('FlyQuest', 'ban', 'Orianna', 'G1', { opponentPool: 'seen' }).observed
+  const unseen = scouting('FlyQuest', 'ban', 'Orianna', 'G1', { opponentPool: 'unseen' }).observed
+  expect(seen.total + unseen.total).toBe(all.total)
+  expect(seen.eligible + unseen.eligible).toBe(all.eligible)
+  const finals = scouting('FlyQuest', 'ban', 'Orianna', 'G1', { matchedThrough: 5 }).observed
+  expect(finals.total).toBeLessThanOrEqual(change.early.total)
+})
+
+it('reduces fit for roles already filled without assigning a flex champion prematurely', () => {
+  expect(plausibleFit(['Ezreal'])('Yunara')).toBeLessThan(plausibleFit([])('Yunara'))
+  expect(plausibleFit(['Karma'])('Orianna')).toBeLessThan(0)
+  expect(plausibleFit(['Karma'])('Ezreal')).toBe(0)
+})
+
 it('normalizes over legal champions and conditions the second pick on the first', () => {
   const scenario = demoScenario()
   const vetoed = transition(scenario.series, { type: 'action', champion: 'Karma' }, catalogSet)
@@ -55,4 +75,15 @@ it('normalizes over legal champions and conditions the second pick on the first'
   expect(measure.examined).toBeLessThan(1)
   expect(measure.covered).toBeLessThanOrEqual(measure.examined)
   expect(availability(opened).has(measure.adverse!.champions[0])).toBe(false)
+})
+
+it('projects both filed picks in a friendly rotation before evaluating the next opponent reply', () => {
+  const { series, names, patch, plan } = demoScenario()
+  const draft = ['Karma', 'Braum', 'Ezreal', 'Nocturne'].reduce((current, champion) =>
+    transition(current, { type: 'action', champion }, catalogSet), series)
+  const line = repairSeries(draft, plan, 'keep').repair!
+  const coverage = opponentCoverage(draft, plan.team, names, patch)(line)!
+  expect(coverage.afterPicks).toEqual(['Renekton', 'Wukong'])
+  expect(coverage.horizon).toBe(2)
+  expect(coverage.replies.every(reply => reply.champions.every(champion => !coverage.afterPicks.includes(champion)))).toBe(true)
 })

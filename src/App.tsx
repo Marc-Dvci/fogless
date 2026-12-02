@@ -153,7 +153,7 @@ export function App() {
           const file = input.files?.[0]
           if (!file) return
           try {
-            if (file.size > 300_000) throw new Error('Scenario file exceeds 300 KB.')
+            if (file.size > 3_000_000) throw new Error('Scenario file exceeds 3 MB.')
             load(parseScenario(JSON.parse(await file.text())), 'Rehearse')
             setStatus('Scenario imported.')
           } catch (issue) {
