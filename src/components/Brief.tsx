@@ -1,8 +1,8 @@
 import { Download, Printer } from 'lucide-react'
 import type { Scenario } from '../core/plan'
-import { comfortLabels, playableIn } from '../core/plan'
+import { comfortLabels, roles } from '../core/plan'
 import type { Repair } from '../core/repair'
-import { availability, other, score } from '../core/rules'
+import { activeGame, availability, other, score } from '../core/rules'
 import { scouting } from '../core/scouting'
 import { percent } from './Scouting'
 
@@ -14,10 +14,18 @@ export function Brief({ scenario, revision, line, alternate, onExport }: {
   const wins = score(series)
   const opponent = names[other(plan.team)]
   const trigger = plan.opener ? availability(series).get(plan.opener) : undefined
+  const blocker = plan.opener && activeGame(series).actions.find(action => action.champion === plan.opener)
   const threat = line?.coverage?.adverse?.champions[0]
   const alternatePlayable = alternate && threat && !alternate.lineup.some(item => item.champion === threat) &&
     !alternate.reserves.some(item => item.champion === threat)
   const evidence = scouting(opponent, 'ban', 'Orianna', 'G3+').observed
+  const alternateRoles = alternate?.lineup.filter(item =>
+    line?.lineup.find(assigned => assigned.role === item.role)?.champion !== item.champion)
+  const roleMoves = line?.lineup.flatMap(item => {
+    const filedRole = roles.find(role => plan.filed[role] === item.champion)
+    return filedRole && filedRole !== item.role ? [`${item.champion} from ${filedRole} to ${item.role}`] : []
+  }) ?? []
+  const reserveGames = [...new Set(line?.reserves.map(reserve => reserve.game))]
   return <div className="brief-view">
     <div className="view-title no-print"><div><h1>Coach brief</h1><p>One-page handoff for your selected line.</p></div>
       <div className="button-row"><button className="button secondary" onClick={onExport}><Download size={17} /> Export scenario</button>
@@ -28,7 +36,8 @@ export function Brief({ scenario, revision, line, alternate, onExport }: {
         <h2>{line ? `Open ${line.opener}` : 'Prepare a playable line'}</h2></div>
         <div><p>Game {game} · Bo{series.format}</p><p>Patch {scenario.patch} · Revision {revision}</p></div>
       </header>
-      <p className="brief-trigger"><strong>Trigger</strong> {trigger === 'Banned this game' ? `${opponent} vetoes ${plan.opener}.` :
+      <p className="brief-trigger"><strong>Trigger</strong> {blocker && blocker.kind === 'ban' ? `${names[blocker.team]} vetoes ${plan.opener}.` :
+        blocker && blocker.team !== plan.team ? `${names[blocker.team]} picks ${plan.opener}.` :
         trigger && trigger !== 'Picked this game' ? `${plan.opener} becomes unavailable. ${trigger}.` :
           threat ? `${opponent} can reply with ${threat}.` : 'Review the recorded draft prefix before applying this line.'}</p>
       <p className="muted text-sm">{names.home} {wins.home}–{wins.away} {names.away} · {scenario.source === 'lcs-2026-spring' ? 'LCS Spring Playoffs · Illustrative coach plan' : 'Manual rehearsal'}</p>
@@ -45,12 +54,13 @@ export function Brief({ scenario, revision, line, alternate, onExport }: {
           {alternate && <p><strong>Alternate</strong> Open {alternate.opener} · {alternate.edits} changed slots
             {alternate.reserves.map(reserve => ` · G${reserve.game} ${reserve.champion}`).join('')}.
             {alternatePlayable ? ` Check this line if ${opponent} replies with ${threat}.` : ''}</p>}
-          {threat && !alternatePlayable && <p>If {opponent} takes {threat}, enter the reply and review the updated repair before committing.</p>}
-          {line.reserves.map(reserve => <p key={`${reserve.game}/${reserve.role}`}><strong>If the series reaches Game {reserve.game}</strong> {reserve.role} · {reserve.champion}.
-            Recheck after the opening bans.</p>)}
-          <p>Flex roles: {line.lineup.filter(item =>
-            Object.values(plan.pools).filter(pool => pool.some(option => playableIn(option, game) && option.champion === item.champion)).length > 1)
-            .map(item => item.champion).join(', ') || 'None filed for these five assignments'}.</p>
+          {!!alternateRoles?.length && <p><strong>Alternate assignments</strong> {alternateRoles.map(item =>
+            `${item.role} · ${item.champion}`).join(', ')}.</p>}
+          {threat && !alternatePlayable && <p>If {opponent} removes {threat}, enter the reply and review the updated repair.</p>}
+          {reserveGames.map(number => <p key={number}><strong>If the series reaches Game {number}</strong>{' '}
+            {line.reserves.filter(reserve => reserve.game === number).map(reserve =>
+              `${reserve.role} · ${reserve.champion}`).join(', ')}. Recheck after the opening bans.</p>)}
+          <p><strong>Role moves</strong> {roleMoves.join(', ') || 'None from the filed lineup'}.</p>
         </div>
         <div className="brief-section">
           <h3>Scouting and scope</h3>

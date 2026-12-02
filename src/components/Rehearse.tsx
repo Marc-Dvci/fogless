@@ -56,7 +56,7 @@ export function ChampionPicker({ scenario, onAction, suggested, revision }: {
     }}>
       <div className="picker-fields">
         <label className="search-field"><Search size={17} aria-hidden="true" /><input ref={search} aria-label="Search champions"
-          placeholder="Search any champion" autoComplete="off" value={query} onChange={event => {
+          placeholder={next.team === plan.team ? 'Search any champion' : 'Enter any legal reply'} autoComplete="off" value={query} onChange={event => {
             const value = event.target.value
             setQuery(value); setShowAll(false)
             setSelected(catalog.find(champion => (!pool || pool.has(champion)) &&
@@ -94,9 +94,10 @@ export function ChampionPicker({ scenario, onAction, suggested, revision }: {
   </section>
 }
 
-export function RepairComparison({ scenario, lines, pending, failure, selected, onPreview, onPin, onPlay, onBrief }: {
+export function RepairComparison({ scenario, lines, pending, failure, selected, reserveFocus, onReserve, onPreview, onPin, onPlay, onBrief }: {
   scenario: Scenario; lines: Partial<Record<Branch, SearchResult>>; pending: boolean; failure: boolean;
-  selected: Branch; onPreview: (branch: Branch) => void; onPin: (branch: Branch) => void;
+  selected: Branch; reserveFocus: Champion | null; onReserve: (champion: Champion) => void;
+  onPreview: (branch: Branch) => void; onPin: (branch: Branch) => void;
   onPlay: (champion: Champion) => void; onBrief: () => void
 }) {
   const { plan, series } = scenario
@@ -114,7 +115,10 @@ export function RepairComparison({ scenario, lines, pending, failure, selected, 
     <div className="repair-header"><div><p className="overline">Filed plan · Game {plan.targetGame}</p>
       <h2>{trigger && !activeGame(series).actions.some(action => action.team === plan.team &&
         action.kind === 'pick' && action.champion === plan.opener) ? trigger : 'Compare repair lines'}</h2></div>
-      {held && <span className="reserve-flag"><LockKeyhole size={13} /> Game {held.game} reserve</span>}
+      {held && <button type="button" className="reserve-flag" aria-pressed={reserveFocus === held.champion}
+        aria-label={`Game ${held.game} reserve · ${held.champion}`} onClick={() => onReserve(held.champion)}>
+        <LockKeyhole size={13} /> Game {held.game} reserve
+      </button>}
     </div>
     {!resistance && plan.opener && <p className="filed-note">
       <span>Opener <strong>{plan.opener}</strong></span>
@@ -126,11 +130,13 @@ export function RepairComparison({ scenario, lines, pending, failure, selected, 
         const repair = value!
         const active = line?.branch === repair.branch
         const res = repair.reserves[0]
+        const reply = repair.coverage?.replies[0]
         return <button type="button" key={repair.branch} className={`branch ${active ? 'branch-active' : ''}`}
           onClick={() => onPreview(repair.branch)} aria-pressed={active}>
           <span className="branch-letter" aria-hidden="true">{repair.branch === 'keep' ? 'A' : 'B'}</span>
           <span className="branch-main"><strong>Open {repair.opener}</strong>
-            <span>{repair.branch === 'spend' ? 'Spend reserve now' : res ? 'Keep the reserve' : 'Repair filed roles'}</span></span>
+            <span>{repair.branch === 'spend' ? 'Spend reserve now' : res ? 'Keep the reserve' : 'Repair filed roles'}</span>
+            {reply && <span>Prepare for {reply.champions.join(' + ')}</span>}</span>
           <span className="branch-value"><strong>{repair.edits} {repair.edits === 1 ? 'change' : 'changes'}</strong>
             {res && <span>G{res.game} · {res.champion}</span>}</span>
           {scenario.pinned === repair.branch ? <><Check size={17} className="branch-icon" aria-hidden="true" /><span className="sr-only">Pinned</span></> :

@@ -114,8 +114,9 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
       const opener = ownPicks[0] ?? spent?.champion ??
         lineup.find(item => item.champion === plan.opener)?.champion ??
         lineup.find(item => item.role === assignedOpenerRole)?.champion ?? lineup[0].champion
+      const priority = spent && !ownSet.has(spent.champion) ? spent.champion : opener
       const move = next?.team === plan.team && next.kind === 'pick'
-        ? !ownSet.has(opener) ? opener : lineup.find(item => !ownSet.has(item.champion))?.champion ?? null
+        ? !ownSet.has(priority) ? priority : lineup.find(item => !ownSet.has(item.champion))?.champion ?? null
         : null
       const candidate: Repair = {
         branch, lineup, reserves: later, opener, move, edits, lostComfort,
@@ -167,8 +168,10 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
   for (const required of plan.needs) {
     if (solve(plan.needs.filter(tag => tag !== required)).repair) reasons.push(`A playable line exists if you relax ${required}.`)
   }
-  if (reserves.some(reserve => reserve.protected && reserve !== spent && solve(plan.needs, reserve).repair)) {
-    reasons.push('A playable line exists if you allow a protected reserve to change.')
+  for (const reserve of reserves) {
+    if (reserve.protected && reserve !== spent && solve(plan.needs, reserve).repair) {
+      reasons.push(`A playable line exists if you change the Game ${reserve.game} ${reserve.role.toLowerCase()} reserve (${reserve.champion}).`)
+    }
   }
   const outside = ownPicks.filter(champion => roles.every(role => !playable(role, gameNumber).some(item => item.champion === champion)))
   if (outside.length) reasons.push(`Locked picks outside the eligible player pools: ${outside.join(', ')}.`)

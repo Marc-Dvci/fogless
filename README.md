@@ -51,11 +51,11 @@ The rule engine replays the draft and locks both teams' earlier picks. The exact
 | Check | Result |
 |---|---|
 | Independent CP-SAT | 43 feasible and 21 infeasible branch decisions matched |
-| Tests | 64 unit and 7 real-browser checks |
-| Decision core coverage | 98.97% lines and 89.53% branches |
-| Warm browser comparison | 44.4 ms p95 over 100 opening and late-game edits |
-| First playable line | 38.1 ms p95 |
-| Cold interactive board | 1.11 s worst of five on simulated fast 4G |
+| Tests | 69 unit and 10 real-browser checks |
+| Decision core coverage | 98.97% lines and 89.66% branches |
+| Warm browser comparison | 16.6 ms p95 over 100 opening and late-game edits |
+| First playable line | 16.2 ms p95 |
+| Cold interactive board | 1.00 s worst of five on simulated fast 4G |
 | Initial compressed assets | 147 KB estimated with gzip |
 | Printed brief | One page each on A4 and US Letter |
 

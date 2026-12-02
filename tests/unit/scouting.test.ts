@@ -4,6 +4,18 @@ import { repairSeries } from '../../src/core/repair'
 import { nextDistribution, opponentCoverage, rankedTendencies, scouting, snapshot, wilson } from '../../src/core/scouting'
 import type { Cohort } from '../../src/core/scouting'
 import { availability, transition } from '../../src/core/rules'
+import policy from '../../src/data/policy.json'
+import cases from '../fixtures/policy-parity.json'
+import type { Policy } from '../../src/core/scouting'
+
+it.each(cases)('matches the Python policy for $label across the full legal set', ({ entered, distribution }) => {
+  const { series, names, patch } = demoScenario()
+  const draft = entered.reduce((current, champion) => transition(current, { type: 'action', champion }, catalogSet), series)
+  const expected = new Map(Object.entries(distribution))
+  const actual = nextDistribution(draft, names, patch, policy as Policy)
+  expect(actual).toHaveLength(expected.size)
+  for (const { champion, mass } of actual) expect(mass).toBeCloseTo(expected.get(champion)!, 12)
+})
 
 it.each<Cohort>(['G1', 'G2', 'G3+'])('reproduces the eligible FlyQuest Orianna opening bans in %s', cohort => {
   const expected = { G1: [3, 12], G2: [3, 8], 'G3+': [2, 5], G3: [], G4: [], G5: [] }

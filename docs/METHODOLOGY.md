@@ -18,6 +18,8 @@ The reply model masks current and earlier unavailability, then normalizes the ac
 
 The worker examines up to three options at the first opposing slot and two at the second when the opponent acts twice. Covered reply mass sums the enumerated sequences that preserve the exhibited five roles and future reserves. The legal adverse case is reported separately. An adversary can choose any legal reply. Reservation is checked at the start of the later game and should be reviewed after that game's bans.
 
+The browser and Python policy agree over the full legal champion distribution in four Game 4 positions, including the first opposing ban and both steps of the reply to Braum. The training script exports the [reference probabilities](../tests/fixtures/policy-parity.json) with the policy artifact.
+
 ## Outcome display gate
 
 The outcome audit compares regularized champion terms at slots 6, 9, 12, 16 and 20 with an Elo and side/order baseline. All game objectives use recorded winners and observed prefixes. Dedicated chronological calibration, validation and test splits preserve whole series. The display gate requires a paired 95% log-loss improvement, no Brier regression and populated reliability bins with at least ten games per bin. Zero prefixes passed. The rehearsal board displays legality, repairs and opponent behavior. See [policy-audit.json](policy-audit.json) and [edge-audit.json](edge-audit.json) for counts, metrics and intervals.

@@ -9,7 +9,7 @@ import { catalogSet, demoScenario, newScenario } from './core/plan'
 import type { Scenario } from './core/plan'
 import type { Branch } from './core/repair'
 import { activeGame, isTerminal, lockouts, other, score, transition, turn } from './core/rules'
-import type { Decision, Series, Team } from './core/rules'
+import type { Champion, Decision, Series, Team } from './core/rules'
 import { parseScenario } from './core/scenario'
 import { useRepairs, useWorkspace } from './useWorkspace'
 
@@ -25,7 +25,7 @@ export function App() {
   const [historical, setHistorical] = useState<Series | null>(null)
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
-  const [reserveFocus, setReserveFocus] = useState(false)
+  const [reserveFocus, setReserveFocus] = useState<Champion | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const about = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
@@ -41,7 +41,7 @@ export function App() {
   const active = selected === current && !historical
   const game = activeGame(series)
   const next = turn(game.selection.first, game.actions.length)
-  const wins = score({ ...boardSeries, games: boardSeries.games.slice(0, selected) })
+  const wins = score({ ...boardSeries, games: boardSeries.games.slice(0, selected + 1) })
   const currentTurn = turn(boardGame.selection.first, boardGame.actions.length)
   const canReveal = scenario.source === 'lcs-2026-spring' && names.home === 'Cloud9' && names.away === 'FlyQuest'
 
@@ -79,6 +79,10 @@ export function App() {
     setStatus('')
   }
 
+  function focusSearch() {
+    requestAnimationFrame(() => main.current?.querySelector<HTMLInputElement>('[aria-label="Search champions"]')?.focus())
+  }
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if ((!event.ctrlKey && !event.metaKey) || (event.target instanceof HTMLElement &&
@@ -94,8 +98,9 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [dispatch])
 
-  function exportFile() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(scenario, null, 2)], { type: 'application/json' }))
+  function exportFile(branch: Scenario['pinned']) {
+    const shared = { ...scenario, pinned: branch, revision: timeline.revision }
+    const url = URL.createObjectURL(new Blob([JSON.stringify(shared, null, 2)], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
     a.download = `flight-plan-g${series.games.length}-r${timeline.revision}.json`
@@ -106,7 +111,7 @@ export function App() {
 
   function load(nextScenario: Scenario, nextView: View) {
     change(nextScenario)
-    setHistorical(null); setGameView(null); setPreview(null); setStatus('')
+    setHistorical(null); setGameView(null); setPreview(null); setReserveFocus(null); setStatus('')
     navigate(nextView)
   }
 
@@ -142,7 +147,7 @@ export function App() {
           onClick={() => historyDirection('redo')}><Redo2 size={18} /></button>
         <span className="tool-rule" />
         <button className="icon-button" aria-label="Import scenario" title="Import scenario" onClick={() => fileInput.current?.click()}><FileUp size={18} /></button>
-        <button className="icon-button" aria-label="Download scenario" title="Download scenario" onClick={exportFile}><Download size={18} /></button>
+        <button className="icon-button" aria-label="Download scenario" title="Download scenario" onClick={() => exportFile(scenario.pinned)}><Download size={18} /></button>
         <input ref={fileInput} className="file-input" aria-label="Scenario JSON file" type="file" accept=".json,application/json" onChange={async event => {
           const input = event.currentTarget
           const file = input.files?.[0]
@@ -166,7 +171,8 @@ export function App() {
       {view === 'Prepare' && <Prepare key={`${scenario.source}/${series.format}`} scenario={scenario} onChange={change}
         onSelection={selection => decide({ type: 'selection', selection })}
         onNew={format => load(newScenario(format), 'Prepare')} onDemo={() => load(demoScenario(), 'Rehearse')} />}
-      {view === 'Brief' && <Brief scenario={scenario} revision={timeline.revision} line={line} alternate={alternate} onExport={exportFile} />}
+      {view === 'Brief' && <Brief scenario={scenario} revision={timeline.revision} line={line} alternate={alternate}
+        onExport={() => exportFile(line?.branch ?? scenario.pinned)} />}
       {view === 'Rehearse' && <>
         <header className="series-header">
           <div className="series-top"><div className="series-title">
@@ -180,7 +186,8 @@ export function App() {
             <div className="game-tabs" role="group" aria-label="Series games">
               {Array.from({ length: series.format }, (_, index) => {
                 const exists = boardSeries.games[index]
-                const isReserve = reserveFocus && plan.reserves.some(item => item.game === index + 1)
+                const isReserve = [...plan.reserves, ...(line?.reserves ?? [])].some(item =>
+                  item.champion === reserveFocus && item.game === index + 1)
                 return <button key={index} aria-pressed={selected === index} disabled={!exists}
                   className={isReserve ? 'reserve-game' : ''} onClick={() => setGameView(index)}>
                   Game {index + 1}{exists?.winner && index < selected && <span className="result-dot" title={`${names[exists.winner]} won`} />}
@@ -189,13 +196,10 @@ export function App() {
               })}
             </div>
             <div className="series-meta"><strong>{names[boardGame.selection.first]} · {boardGame.selection.first === boardGame.selection.blue ? 'Blue' : 'Red'} · First pick</strong>
-              <button className="quiet-button" aria-pressed={reserveFocus} onClick={() => setReserveFocus(value => !value)}
-                disabled={!plan.reserves.length}>{reserveFocus ? 'Hide reserve games' : plan.reserves.length ? 'Show reserve games' : `${lockouts(boardSeries, selected).size} series lockouts`}</button></div>
+              <span>{lockouts(boardSeries, selected).size} locked</span></div>
           </div>
         </header>
         <div className="rehearsal-grid">
-          <DraftBoard key={`${selected}/${historical ? 'history' : 'scenario'}`} series={boardSeries} selected={selected}
-            names={names} active={active} onFork={historical ? undefined : slot => decide({ type: 'rewind', game: selected, slots: slot })} />
           <div className="decision-column">
             {historical ? <section className="picker-section"><p className="overline">Recorded draft</p><h2>Historical Game {selected + 1}</h2>
               <p>{boardGame.winner ? `${names[boardGame.winner]} won.` : 'Select a game to review its recorded slots.'}</p>
@@ -219,15 +223,21 @@ export function App() {
                       <button key={team} className="button secondary" onClick={() => decide({ type: 'result', winner: team })}>{names[team]} won</button>)}</div>}
               </section>}
             {active && <RepairComparison scenario={scenario} lines={ready.lines} pending={ready.pending} failure={ready.error} selected={choice}
+              reserveFocus={reserveFocus} onReserve={champion => setReserveFocus(previous => previous === champion ? null : champion)}
               onPreview={setPreview}
               onPin={branch => change({ ...scenario, pinned: scenario.pinned === branch ? null : branch })}
               onPlay={champion => {
                 decide({ type: 'action', champion })
-                requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[aria-label="Search champions"]')?.focus())
+                focusSearch()
               }}
               onBrief={() => navigate('Brief')} />}
           </div>
           <Scouting key={names[other(plan.team)]} team={names[other(plan.team)]} />
+          <DraftBoard key={`${selected}/${historical ? 'history' : 'scenario'}`} series={boardSeries} selected={selected}
+            names={names} active={active} onFork={historical ? undefined : slot => {
+              decide({ type: 'rewind', game: selected, slots: slot })
+              focusSearch()
+            }} />
         </div>
       </>}
     </main>

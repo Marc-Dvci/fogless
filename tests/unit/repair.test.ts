@@ -40,9 +40,17 @@ it('explains a verified protected reserve conflict after an unexpected reply', (
   const reply = transition(opened, { type: 'action', champion: 'Renata Glasc' }, catalogSet)
   const keep = repairSeries(reply, plan, 'keep')
   expect(keep.status).toBe('infeasible')
-  expect(keep.reasons).toContain('A playable line exists if you allow a protected reserve to change.')
+  expect(keep.reasons).toContain('A playable line exists if you change the Game 5 support reserve (Renata Glasc).')
   const relaxed = { ...plan, reserves: plan.reserves.map(item => ({ ...item, protected: false })) }
   expect(repairSeries(reply, relaxed, 'keep').repair?.reserves[0].champion).toBe('Alistar')
+})
+
+it('recommends spending the reserve on the next own pick after a different opener', () => {
+  const { series, plan } = vetoed()
+  const prefix = ['Wukong', 'Ezreal', 'Nocturne'].reduce((draft, champion) =>
+    transition(draft, { type: 'action', champion }, catalogSet), series)
+  const spent = repairSeries(prefix, plan, 'spend')
+  expect(spent.repair).toMatchObject({ opener: 'Wukong', move: 'Renata Glasc', proven: true })
 })
 
 it('keeps a reserve when it is banned this game and becomes legal again next game', () => {

@@ -118,6 +118,35 @@ def interval(rows, candidate, baseline):
     return np.quantile(boot, [0.025, 0.975]).tolist()
 
 
+def export_parity_cases(pack, catalog, policy):
+    history = json.loads(Path("src/data/history.json").read_text(encoding="utf-8"))["games"]
+    opening = [action["champion"] for action in history[3]["actions"][:5]]
+    lockouts = [action["champion"] for game in history[:3] for action in game["actions"] if action["kind"] == "pick"]
+    cases = [
+        ("opening ban", [], "Ziggs"),
+        ("first reply to Braum", ["Karma", "Braum"], "Ezreal"),
+        ("second reply after Ezreal", ["Karma", "Braum", "Ezreal"], "Nocturne"),
+        ("first reply to Renata", ["Karma", "Renata Glasc"], "Ezreal"),
+    ]
+    rows = [
+        {
+            "series": label, "game": 4, "date": pack["cutoff"], "patch": "26.10",
+            "first": "red", "red": "Cloud9", "blue": "FlyQuest",
+            "lockouts": lockouts, "actions": [*opening, *entered, witness],
+        }
+        for label, entered, witness in cases
+    ]
+    samples = forward_samples([*pack["games"], *rows], catalog)
+    parity = []
+    for label, entered, _ in cases:
+        sample = [item for item in samples if item[1] == label][-1]
+        kind = "ban" if sample[3] else "pick"
+        logp, _ = probabilities(matrix([sample]), np.asarray(policy[kind]))
+        distribution = {champion: float(np.exp(value)) for champion, value in zip(catalog, logp[0]) if np.isfinite(value)}
+        parity.append({"label": label, "entered": entered, "distribution": distribution})
+    write(Path("tests/fixtures/policy-parity.json"), parity)
+
+
 def main():
     pack = json.loads(Path("src/data/scout.json").read_text(encoding="utf-8"))
     catalog = json.loads(Path("src/data/catalog.json").read_text(encoding="utf-8"))
@@ -154,6 +183,7 @@ def main():
         }
     write(Path("src/data/policy.json"), policy)
     write(Path("docs/policy-audit.json"), report)
+    export_parity_cases(pack, catalog, policy)
     for kind in ("ban", "pick"):
         print(kind, report[kind]["deployed"], "validation interval", report[kind]["validationDeltaCI"],
               "test interval", report[kind]["testDeltaCI"])

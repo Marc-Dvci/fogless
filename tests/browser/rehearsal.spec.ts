@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
@@ -47,7 +48,7 @@ test('unexpected opponent reply breaks a protected reserve and a coach can relax
   await expect(page.getByRole('heading', { name: 'FlyQuest to pick' })).toBeVisible()
   await page.getByRole('textbox', { name: 'Search champions' }).fill('Renata Glasc')
   await button(page, 'Commit pick').click()
-  await expect(page.getByText('A playable line exists if you allow a protected reserve to change.')).toBeVisible()
+  await expect(page.getByText('A playable line exists if you change the Game 5 support reserve (Renata Glasc).')).toBeVisible()
   await button(page, 'Prepare').click()
   await page.getByLabel('Protect this slot').uncheck()
   await button(page, 'Rehearse').click()
@@ -67,6 +68,7 @@ test('reveals recorded continuation without changing the branch and forks before
   await button(page, '6 Karma, FlyQuest ban').click()
   await button(page, 'Fork before slot 6').click()
   await expect(page.getByRole('heading', { name: 'FlyQuest to ban' })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Search champions' })).toBeFocused()
   await button(page, 'Undo').click()
   await expect(page.getByRole('heading', { name: 'Karma was banned' })).toBeVisible()
 })
@@ -88,6 +90,39 @@ test('scenario export round trips and malformed files leave the current revision
   })
   await expect(page.getByRole('alert')).toContainText('Import rejected.')
   await expect(button(page, 'Unpin line')).toBeVisible()
+})
+
+test('exports the displayed brief branch while preserving the original pin', async ({ page }) => {
+  await page.goto('/')
+  await veto(page)
+  await button(page, 'Pin this line').click()
+  await button(page, 'Game 5 reserve · Renata Glasc').click()
+  await expect(button(page, 'Game 5 depends on filed reserve')).toHaveClass('reserve-game')
+  await page.getByRole('button', { name: /Open Renata Glasc.*2 changes/ }).click()
+  await button(page, 'Open brief').click()
+  await expect(page.getByRole('heading', { name: 'Open Renata Glasc' })).toBeVisible()
+  const download = page.waitForEvent('download')
+  await button(page, 'Export scenario').click()
+  const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'))
+  expect(exported.pinned).toBe('spend')
+  await expect(page.locator('.brief-heading')).toContainText(`Revision ${exported.revision}`)
+  await button(page, 'Rehearse').click()
+  await expect(page.getByRole('button', { name: /Open Braum.*Pinned/ })).toBeVisible()
+})
+
+test('attributes the trigger to the team that actually banned the opener', async ({ page }) => {
+  await page.goto('/')
+  await veto(page)
+  const pending = page.waitForEvent('download')
+  await button(page, 'Download scenario').click()
+  const exported = JSON.parse(await readFile((await (await pending).path())!, 'utf8'))
+  exported.plan.team = 'away'
+  await page.getByLabel('Scenario JSON file').setInputFiles({
+    name: 'own-veto.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)),
+  })
+  await expect(page.getByText('Scenario imported.', { exact: true })).toBeVisible()
+  await button(page, 'Open brief').click()
+  await expect(page.getByText('Trigger FlyQuest vetoes Karma.')).toBeVisible()
 })
 
 test('pins a handoff, reloads offline, and renders A4 and Letter print files', async ({ page, context }, info) => {
@@ -118,6 +153,42 @@ test('checks accessibility on all three workflow views and a narrow brief', asyn
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(page.getByRole('heading', { name: 'Open Braum' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+})
+
+test('keeps the active decision first on a narrow board and discards results from rapid undo', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/?game=4')
+  const search = page.getByRole('textbox', { name: 'Search champions' })
+  const evidence = page.getByRole('complementary', { name: 'Opponent evidence' })
+  await expect(search).toBeVisible()
+  await expect(evidence.getByRole('button', { name: 'G3+', exact: true })).toBeHidden()
+  const ordered = await page.locator('#workspace').evaluate(workspace => {
+    const active = workspace.querySelector('.decision-column')!
+    const board = workspace.querySelector('.draft-board')!
+    return active.getBoundingClientRect().top < board.getBoundingClientRect().top &&
+      Boolean(active.compareDocumentPosition(board) & Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+  expect(ordered).toBe(true)
+
+  for (let edit = 0; edit < 3; edit++) {
+    await search.fill('Karma')
+    await page.evaluate(() => new Promise<void>(resolve => {
+      const workspace = document.querySelector<HTMLElement>('#workspace')!
+      const revision = workspace.dataset.revision
+      const undo = document.querySelector<HTMLButtonElement>('[aria-label="Undo"]')!
+      const observer = new MutationObserver(() => {
+        if (workspace.dataset.revision === revision || undo.disabled) return
+        observer.disconnect()
+        undo.click()
+        resolve()
+      })
+      observer.observe(workspace, { attributes: true, attributeFilter: ['data-revision'] })
+      workspace.querySelector<HTMLButtonElement>('.picker-section button[type="submit"]')!.click()
+    }))
+    await expect(page.getByRole('heading', { name: 'FlyQuest to ban' })).toBeVisible()
+    await expect(page.locator('#workspace')).toHaveAttribute('data-search-state', 'settled')
+    await expect(page.getByRole('heading', { name: 'Karma was banned' })).toHaveCount(0)
+  }
 })
 
 test('prepares a blank series and saves independent map and selection choices', async ({ page }) => {

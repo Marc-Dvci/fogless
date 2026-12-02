@@ -108,7 +108,10 @@ strong { font-weight: 670; }
 .game-tabs button.reserve-game { background: #f4edff; outline: 1px dashed #775ec3; outline-offset: -2px; }
 .result-dot { display: inline-block; margin-left: 6px; width: 5px; height: 5px; background: #718198; border-radius: 100%; vertical-align: middle; }
 
-.rehearsal-grid { margin-top: 16px; display: grid; grid-template-columns: minmax(205px, 236px) minmax(400px, 1fr) minmax(232px, 282px); gap: 15px; align-items: start; }
+.rehearsal-grid { margin-top: 16px; display: grid; grid-template-columns: minmax(205px, 236px) minmax(400px, 1fr) minmax(232px, 282px); grid-template-areas: "board decision evidence"; gap: 15px; align-items: start; }
+.draft-board { grid-area: board; }
+.decision-column { grid-area: decision; }
+.scouting { grid-area: evidence; }
 .draft-board, .decision-column, .scouting-panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
 .draft-board { padding: 12px; }
 .draft-board h2 { font-size: 1rem; display: flex; justify-content: space-between; align-items: center; }
@@ -169,7 +172,8 @@ select { padding-right: 26px; font-size: .9rem; appearance: none; background-ima
 .repair-section { padding: 13px 16px 12px; }
 .repair-header, .section-heading { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
 .repair-header h2 { margin-top: 3px; }
-.reserve-flag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; font-size: .73rem; font-weight: 670; white-space: nowrap; color: var(--accent-dark); background: var(--accent-light); border-radius: 4px; }
+.reserve-flag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; font-size: .73rem; font-weight: 670; white-space: nowrap; color: var(--accent-dark); background: var(--accent-light); border: 1px solid transparent; border-radius: 4px; }
+.reserve-flag:hover, .reserve-flag[aria-pressed=true] { border-color: var(--accent); }
 .filed-note { display: flex; gap: 6px 13px; flex-wrap: wrap; margin-top: 7px; font-size: .82rem; }
 .branch-list { margin-top: 8px; display: grid; gap: 5px; }
 .branch {
@@ -269,8 +273,7 @@ th, td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
   .workspace, .topbar { padding-right: 18px; padding-left: 18px; }
 }
 @media (max-width: 850px) {
-  .rehearsal-grid { grid-template-columns: minmax(200px, .75fr) minmax(0, 1.4fr); }
-  .scouting { grid-column: 1 / -1; }
+  .rehearsal-grid { grid-template-columns: minmax(200px, .75fr) minmax(0, 1.4fr); grid-template-areas: "board decision" "evidence evidence"; }
   .scouting-panel { margin-bottom: 0; }
   .scouting-body { max-width: 460px; }
   .series-meta { display: none; }
@@ -290,7 +293,6 @@ th, td { padding: 4px 6px; border-bottom: 1px solid var(--line); }
   .game-tabs button { padding-inline: 8px; font-size: .78rem; }
   .rehearsal-grid { display: flex; flex-direction: column; margin-top: 9px; }
   .decision-column, .draft-board, .scouting { width: 100%; }
-  .decision-column { order: -1; }
   .scouting { order: 0; }
   .draft-board { order: 1; }
   .picker-section, .repair-section { padding-right: 10px; padding-left: 10px; }
