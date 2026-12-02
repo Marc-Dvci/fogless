@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
-import { catalogSet, demoScenario } from '../../src/core/plan'
+import { catalogSet, demoScenario, newScenario } from '../../src/core/plan'
 import { repairSeries } from '../../src/core/repair'
-import { matchedChange, nextDistribution, opponentCoverage, rankedTendencies, scouting, snapshot, wilson } from '../../src/core/scouting'
+import { hasScoutingHistory, matchedChange, nextDistribution, opponentCoverage, rankedTendencies, scouting, scoutingCutoff, snapshot, wilson } from '../../src/core/scouting'
 import { plausibleFit } from '../../src/core/rolePriors'
 import type { Cohort } from '../../src/core/scouting'
 import { availability, transition } from '../../src/core/rules'
@@ -37,6 +37,22 @@ it('counts one eligible choice per game and filters the matched cohort', () => {
   expect(snapshot.games.every(game => game.date < snapshot.cutoff)).toBe(true)
   expect(snapshot.games.some(game => game.series === '410270001492237495')).toBe(false)
   expect(wilson(0, 0)).toBeNull()
+})
+
+it('uses an exclusive scouting date and excludes future patch records from a historical rehearsal', () => {
+  const firstDay = snapshot.games.map(game => game.date).sort()[0]
+  const { series, names } = newScenario(3)
+  const cutoff = scoutingCutoff('25.13')
+  expect(cutoff).toBe(firstDay)
+  expect(hasScoutingHistory(firstDay)).toBe(false)
+  expect(nextDistribution(series, names, '25.13')).toEqual([])
+  expect(scoutingCutoff('26.03', '2025-01-01')).toBe('2025-01-01')
+  expect(scoutingCutoff('26.10', '2027-01-01')).toBe(snapshot.cutoff)
+  expect(scouting('FlyQuest', 'ban', 'Orianna', 'G1', { asOf: firstDay }).observed.total).toBe(0)
+  expect(hasScoutingHistory(snapshot.cutoff)).toBe(true)
+  const historical = nextDistribution(series, names, '26.10', policy as Policy, '2026-05-01')
+  expect(historical.length).toBeGreaterThan(0)
+  expect(historical).toEqual(nextDistribution(series, names, '26.10', undefined, '2026-05-01'))
 })
 
 it('decomposes change in unconditional use on matched series and splits earlier opponent pool observations', () => {

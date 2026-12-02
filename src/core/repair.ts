@@ -25,7 +25,10 @@ export type Repair = {
 export type SearchResult = { repair: Repair | null; status: 'complete' | 'timeout' | 'infeasible' | 'unavailable'; reasons: string[] }
 export type Coverage = (candidate: Repair) => ReplyCoverage | null
 type Slot = { role: Role; game: number; filed: Champion | null; pool: PoolEntry[]; current: boolean }
-type SearchOptions = { duration?: number; budget?: number; coverage?: Coverage; incumbent?: (repair: Repair) => void }
+type SearchOptions = {
+  duration?: number; budget?: number; coverage?: Coverage; incumbent?: (repair: Repair) => void
+  eligible?: ReadonlySet<Champion>
+}
 
 const championBits = new Map(catalog.map((champion, index) => [champion, 1n << BigInt(index)]))
 const tagBits = new Map(tags.map((tag, index) => [tag, 1 << index]))
@@ -70,7 +73,8 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
   const assignedOpenerRole = roles.find(role => plan.filed[role] === plan.opener)
   const next = turn(game.selection.first, game.actions.length)
   const locked = bitsFor([...ownPicks, ...(spent ? [spent.champion] : [])])
-  const playable = (role: Role, game: number) => rolePool(plan, role, game).filter(item => playableIn(item, game) && catalogSet.has(item.champion))
+  const eligible = options.eligible ?? catalogSet
+  const playable = (role: Role, game: number) => rolePool(plan, role, game).filter(item => playableIn(item, game) && eligible.has(item.champion))
 
   function solve(required: Tag[], relaxProtected?: Plan['reserves'][number], report = false): SearchResult {
     const slots: Slot[] = roles.map(role => ({
@@ -100,7 +104,20 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
     }
     let best: Repair | null = null
     let incomplete = false
+    let optimum = false
     const chosen: PoolEntry[] = []
+    const candidates = slots.map(slot => ({
+      ...slot,
+      filedComfort: rolePool(plan, slot.role, slot.game).find(item => item.champion === slot.filed)?.comfort ??
+        plan.pools[slot.role].find(item => item.champion === slot.filed)?.comfort ?? 0,
+    }))
+    const editFloor = Array<number>(slots.length + 1).fill(0)
+    const comfortFloor = Array<number>(slots.length + 1).fill(0)
+    for (let index = slots.length - 1; index >= 0; index--) {
+      const { filed, filedComfort, pool } = candidates[index]
+      editFloor[index] = editFloor[index + 1] + Number(filed !== null && !pool.some(item => item.champion === filed))
+      comfortFloor[index] = comfortFloor[index + 1] + Math.max(0, filedComfort - Math.max(...pool.map(item => item.comfort)))
+    }
 
     function consider(edits: number, lostComfort: number) {
       const lineup: Assignment[] = []
@@ -128,6 +145,7 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
       if (best && edits === best.edits && lostComfort === best.lostComfort &&
           (candidate.coverage?.covered ?? 0) <= (best.coverage?.covered ?? 0)) return
       best = candidate
+      optimum = (!report || !options.coverage) && edits === editFloor[0] && lostComfort === comfortFloor[0]
       if (report) options.incumbent?.(candidate)
     }
 
@@ -136,26 +154,25 @@ export function repairSeries(series: Series, plan: Plan, branch: Branch, options
         incomplete = true
         return
       }
-      if (best && (edits > best.edits || (edits === best.edits && lostComfort > best.lostComfort))) return
+      const editBound = edits + editFloor[index]
+      if (best && (editBound > best.edits ||
+          (editBound === best.edits && lostComfort + comfortFloor[index] > best.lostComfort))) return
       if (((capabilities | possibleTags[index]) & requirements) !== requirements) return
       if (((current | possibleCurrent[index]) & locked) !== locked) return
       if (index === slots.length) {
         consider(edits, lostComfort)
         return
       }
-      const slot = slots[index]
-      const filedComfort = slot.pool.find(item => item.champion === slot.filed)?.comfort ??
-        rolePool(plan, slot.role, slot.game).find(item => item.champion === slot.filed)?.comfort ??
-        plan.pools[slot.role].find(item => item.champion === slot.filed)?.comfort ?? 0
-      for (const item of slot.pool) {
+      const { pool, filed, filedComfort, current: inCurrentGame } = candidates[index]
+      for (const item of pool) {
         const bit = championBits.get(item.champion)!
         if ((used & bit) !== 0n) continue
         chosen[index] = item
-        visit(index + 1, used | bit, slot.current ? current | bit : current,
-          slot.current ? capabilities | tagMask(item.tags) : capabilities,
-          edits + Number(slot.filed !== null && slot.filed !== item.champion),
+        visit(index + 1, used | bit, inCurrentGame ? current | bit : current,
+          inCurrentGame ? capabilities | tagMask(item.tags) : capabilities,
+          edits + Number(filed !== null && filed !== item.champion),
           lostComfort + Math.max(0, filedComfort - item.comfort))
-        if (incomplete) return
+        if (incomplete || optimum) return
       }
     }
     visit(0, 0n, 0n, 0, 0, 0)

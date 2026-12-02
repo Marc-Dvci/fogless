@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
+import type { Plan, PoolEntry, Scenario } from '../../src/core/plan'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 async function veto(page: Page) {
@@ -85,6 +86,13 @@ test('scenario export round trips and malformed files leave the current revision
   await page.getByLabel('Scenario JSON file').setInputFiles((await recorded.path())!)
   await expect(page.getByText('Scenario imported.', { exact: true })).toBeVisible()
   await expect(button(page, 'Unpin line')).toBeVisible()
+  const old = JSON.parse(await readFile((await recorded.path())!, 'utf8'))
+  old.handoff.build.scouting = '0'.repeat(64)
+  await page.getByLabel('Scenario JSON file').setInputFiles({
+    name: 'other-build.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(old)),
+  })
+  await expect(page.getByText(/used a different build/)).toBeVisible()
+  await expect(button(page, 'Unpin line')).toBeVisible()
   await page.getByLabel('Scenario JSON file').setInputFiles({
     name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{"version":99}'),
   })
@@ -106,6 +114,8 @@ test('exports the displayed brief branch while preserving the original pin', asy
   await button(page, 'Export scenario').click()
   const exported = JSON.parse(await readFile((await (await download).path())!, 'utf8'))
   expect(exported.pinned).toBe('spend')
+  expect(exported.version).toBe(2)
+  expect(exported.handoff.result.line).toMatchObject({ branch: 'spend', opener: 'Renata Glasc', proven: true })
   await expect(page.locator('.brief-heading')).toContainText(`Revision ${exported.revision}`)
   await button(page, 'Rehearse').click()
   await expect(page.getByRole('button', { name: /Open Braum.*Pinned/ })).toBeVisible()
@@ -141,6 +151,47 @@ test('pins a handoff, reloads offline, and renders A4 and Letter print files', a
   await expect(page.getByText(/Game 5.*Renata Glasc/)).toBeVisible()
   await page.pdf({ path: info.outputPath('brief-a4.pdf'), format: 'A4', printBackground: true })
   await page.pdf({ path: info.outputPath('brief-letter.pdf'), format: 'Letter', printBackground: true })
+})
+
+test('prints a long Bo5 with twenty named reserves and an alternate in each paper size', async ({ page }, info) => {
+  await page.goto('/')
+  const roles = ['Top', 'Jungle', 'Mid', 'Bot', 'Support'] as const
+  const catalog: string[] = JSON.parse(await readFile('src/data/catalog.json', 'utf8'))
+  const champions = catalog.filter(name => name.length >= 8).slice(0, 30)
+  const entry = (champion: string): PoolEntry => ({ champion, comfort: 2, tags: [], excluded: false })
+  const reserves = Array.from({ length: 20 }, (_, index) => ({
+    game: 2 + Math.floor(index / 5), role: roles[index % 5], champion: champions[index + 5], protected: true,
+  }))
+  const draft: Scenario = {
+    version: 1, source: 'manual', patch: '26.10', pinned: null,
+    names: { home: 'Training Group Championship Starter', away: 'Other Regional Championship Team' },
+    series: {
+      format: 5, ruleset: 'hard-fearless-2026-v1', disabled: [], allowPass: true, entitlement: 'explicit',
+      games: [{ selection: { holder: 'home', dimension: 'order', blue: 'home', first: 'home' }, actions: [], winner: null }],
+    },
+    plan: {
+      team: 'home', targetGame: 1, opener: champions[0], needs: [], reserves,
+      filed: Object.fromEntries(roles.map((role, index) => [role, champions[index]])) as Plan['filed'],
+      pools: Object.fromEntries(roles.map((role, index) => [role,
+        Array.from({ length: 6 }, (_, candidate) => entry(champions[index + candidate * 5])),
+      ])) as Plan['pools'],
+      starters: Object.fromEntries(roles.map(role => [role, `Representative Competition ${role}`])),
+      substitutions: reserves.map((reserve, index) => ({
+        game: reserve.game, role: reserve.role, player: `Championship Reserve Competitor ${String(index + 1).padStart(2, '0')}`,
+        pool: [entry(reserve.champion), entry(champions[25 + index % 5])],
+      })),
+    },
+  }
+  await page.getByLabel('Scenario JSON file').setInputFiles({
+    name: 'long-brief.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(draft)),
+  })
+  await expect(page.getByText('Scenario imported.', { exact: true })).toBeVisible()
+  await expect(page.locator('#workspace')).toHaveAttribute('data-search-state', 'settled')
+  await button(page, 'Open brief').click()
+  await expect(page.getByText('Alternate', { exact: true })).toBeVisible()
+  for (const format of ['A4', 'Letter'] as const) {
+    await page.pdf({ path: info.outputPath(`brief-stress-${format.toLowerCase()}.pdf`), format, printBackground: true })
+  }
 })
 
 test('checks accessibility on all three workflow views and a narrow brief', async ({ page }) => {
@@ -243,6 +294,60 @@ test('carries a later reserve into its game’s filed assignment', async ({ page
   await expect(page.getByLabel('Filed Support', { exact: true })).toHaveValue('Renata Glasc')
   await expect(page.getByLabel('Intended opener')).toHaveValue('Renata Glasc')
   await expect(page.getByText('Game 5 filed with its reserved support assignment.')).toBeVisible()
+  await page.getByLabel('Plan game').selectOption('4')
+  await expect(page.getByLabel('Filed Support', { exact: true })).toHaveValue('Karma')
+  await expect(page.getByLabel('Intended opener')).toHaveValue('Karma')
+  await expect(page.getByRole('button', { name: 'Remove Renata Glasc reserve' })).toBeVisible()
+  await button(page, 'Undo').click()
+  await expect(page.getByLabel('Filed Support', { exact: true })).toHaveValue('Renata Glasc')
+  await button(page, 'Redo').click()
+  await expect(page.getByLabel('Filed Support', { exact: true })).toHaveValue('Karma')
+})
+
+test('preserves the first saved edit when two tabs edit the same revision', async ({ page, context }) => {
+  await page.goto('/?game=4')
+  const other = await context.newPage()
+  await other.goto('/?game=4')
+  await expect(button(other, 'Commit ban')).toBeVisible()
+  await veto(page)
+  await expect(other.getByText('Another tab saved a newer draft.')).toBeVisible()
+  await other.getByRole('textbox', { name: 'Search champions' }).fill('Ziggs')
+  await button(other, 'Commit ban').click()
+  await expect(other.getByText(/Another tab saved first/)).toBeVisible()
+  await expect(button(other, '6 Ziggs, FlyQuest ban')).toBeVisible()
+  const copy = other.waitForEvent('download')
+  await button(other, 'Download this draft').click()
+  const exported = JSON.parse(await readFile((await (await copy).path())!, 'utf8'))
+  expect(exported.series.games[3].actions[5].champion).toBe('Ziggs')
+  await button(other, 'Load saved draft').click()
+  await expect(button(other, '6 Karma, FlyQuest ban')).toBeVisible()
+})
+
+test('checks patch eligibility for draft actions and imported files', async ({ page }) => {
+  await page.goto('/')
+  await button(page, 'Prepare').click()
+  await button(page, 'Blank Bo3').click()
+  await page.getByLabel('Patch', { exact: true }).fill('25.13')
+  await button(page, 'Save series details').click()
+  await button(page, 'Rehearse').click()
+  const search = page.getByRole('textbox', { name: 'Search champions' })
+  await search.fill('Yunara')
+  await expect(button(page, 'Commit ban')).toBeDisabled()
+  await expect(page.getByText('No champion matches this search.')).toBeVisible()
+  await button(page, 'Prepare').click()
+  await page.getByLabel('Patch', { exact: true }).fill('25.14')
+  await button(page, 'Save series details').click()
+  await button(page, 'Rehearse').click()
+  await search.fill('Yunara')
+  await button(page, 'Commit ban').click()
+  const pending = page.waitForEvent('download')
+  await button(page, 'Download scenario').click()
+  const exported = JSON.parse(await readFile((await (await pending).path())!, 'utf8'))
+  exported.patch = '25.13'
+  await page.getByLabel('Scenario JSON file').setInputFiles({
+    name: 'older-patch.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)),
+  })
+  await expect(page.getByRole('alert')).toContainText('Yunara is unavailable on patch 25.13')
 })
 
 test('scouting exposes paired series and earlier opponent pools', async ({ page }) => {

@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: '3.10'
       - run: pip install -r scripts/requirements-audit.txt
+      - run: python scripts/rebuild_data.py --check-manifest
       - run: python scripts/check_links.py
       - run: python scripts/check_placeholders.py --strict
       - run: python -m unittest discover -s tests -p test_draft_data.py

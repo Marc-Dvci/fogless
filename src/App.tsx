@@ -5,19 +5,22 @@ import { DraftBoard } from './components/DraftBoard'
 import { Prepare, SelectionEditor } from './components/Prepare'
 import { ChampionPicker, RepairComparison } from './components/Rehearse'
 import { Scouting } from './components/Scouting'
-import { catalogSet, demoScenario, newScenario } from './core/plan'
+import { demoScenario, newScenario } from './core/plan'
+import { patchCatalog, patchProfile } from './core/patch'
+import { exportHandoff, matchesHandoffBuild } from './core/handoff'
 import type { Scenario } from './core/plan'
 import type { Branch } from './core/repair'
 import { activeGame, isTerminal, lockouts, other, score, transition, turn } from './core/rules'
 import type { Champion, Decision, Series, Team } from './core/rules'
-import { parseScenario } from './core/scenario'
+import { importHandoff, parseScenario } from './core/scenario'
+import { scoutingCutoff } from './core/scouting'
 import { useRepairs, useWorkspace } from './useWorkspace'
 
 type View = 'Prepare' | 'Rehearse' | 'Brief'
 const screens = [{ name: 'Prepare', icon: ClipboardList }, { name: 'Rehearse', icon: Swords }, { name: 'Brief', icon: BookOpen }] as const
 
 export function App() {
-  const { timeline, dispatch, storageError, hydrated } = useWorkspace()
+  const { timeline, dispatch, storageStatus, hydrated } = useWorkspace()
   const scenario = timeline.current
   const [view, setView] = useState<View>('Rehearse')
   const [preview, setPreview] = useState<Branch | null>(null)
@@ -54,14 +57,16 @@ export function App() {
     try {
       dispatch({ type: 'update', next: parseScenario(nextScenario) })
       setError('')
+      return true
     } catch (issue) {
       setError(issue instanceof Error ? issue.message : 'This change could not be recorded.')
+      return false
     }
   }
 
   function decide(decision: Decision) {
     try {
-      const nextSeries = transition(series, decision, catalogSet)
+      const nextSeries = transition(series, decision, patchCatalog(scenario.patch))
       change({ ...scenario, series: nextSeries, pinned: null })
       setStatus(decision.type === 'rewind' ? 'Continuation forked. Undo restores the previous branch.' : '')
       setGameView(null)
@@ -99,7 +104,8 @@ export function App() {
   }, [dispatch])
 
   function exportFile(branch: Scenario['pinned']) {
-    const shared = { ...scenario, pinned: branch, revision: timeline.revision }
+    const shared = exportHandoff(scenario, timeline.revision, branch,
+      !ready.pending && !ready.error ? ready.lines[branch ?? line?.branch ?? choice] : undefined)
     const url = URL.createObjectURL(new Blob([JSON.stringify(shared, null, 2)], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
@@ -131,6 +137,8 @@ export function App() {
     }
   }
 
+  if (!hydrated) return <main className="workspace"><p role="status">Restoring the local workspace…</p></main>
+
   const tag = scenario.source === 'lcs-2026-spring' ? 'LCS Spring Playoffs' : 'Manual scenario'
   return <>
     <a className="skip" href="#workspace">Skip to workspace</a>
@@ -154,7 +162,7 @@ export function App() {
           if (!file) return
           try {
             if (file.size > 3_000_000) throw new Error('Scenario file exceeds 3 MB.')
-            load(parseScenario(JSON.parse(await file.text())), 'Rehearse')
+            load(importHandoff(JSON.parse(await file.text())), 'Rehearse')
             setStatus('Scenario imported.')
           } catch (issue) {
             setError(issue instanceof Error ? `Import rejected. ${issue.message}` : 'Import rejected.')
@@ -164,10 +172,20 @@ export function App() {
     </header>
     <main ref={main} id="workspace" tabIndex={-1} className={`workspace ${view.toLowerCase()}-view`}
       data-revision={timeline.revision} data-search-state={ready.pending ? 'working' : 'settled'}>
-      {!hydrated && <p className="sr-only" role="status">Restoring the local workspace.</p>}
-      {storageError && <p className="app-alert" role="status">Local storage is unavailable. Download your scenario to keep a copy.</p>}
+      {storageStatus === 'error' && <p className="app-alert" role="status">Local storage is unavailable. Download your scenario to keep a copy.</p>}
+      {(storageStatus === 'newer' || storageStatus === 'conflict') && <div className="app-alert">
+        <p role="status">{storageStatus === 'conflict'
+          ? 'Another tab saved first. Your edits are still open here. Download a copy before loading the saved draft.'
+          : 'Another tab saved a newer draft.'}</p>
+        <div className="button-row">
+          <button className="button secondary" onClick={() => exportFile(scenario.pinned)}>Download this draft</button>
+          <button className="button secondary" onClick={() => location.reload()}>Load saved draft</button>
+        </div>
+      </div>}
       {error && <p className="app-alert" role="alert">{error}</p>}
       {status && <p className="app-status" role="status">{status}</p>}
+      {scenario.importedHandoff && !matchesHandoffBuild(scenario.importedHandoff) &&
+        <p className="app-alert" role="status">Saved handoff revision {scenario.importedHandoff.revision} used a different build. Search results are recalculated with this build.</p>}
       {view === 'Prepare' && <Prepare key={`${scenario.source}/${series.format}`} scenario={scenario} onChange={change}
         onSelection={selection => decide({ type: 'selection', selection })}
         onNew={format => load(newScenario(format), 'Prepare')} onDemo={() => load(demoScenario(), 'Rehearse')} />}
@@ -176,7 +194,7 @@ export function App() {
       {view === 'Rehearse' && <>
         <header className="series-header">
           <div className="series-top"><div className="series-title">
-            <p className="overline">{tag} <span>·</span> Patch {scenario.patch} <span>·</span> Best of {series.format}</p>
+            <p className="overline">{tag} <span>·</span> Patch {scenario.patch}{!patchProfile(scenario.patch) && ' (eligibility unchecked)'} <span>·</span> Best of {series.format}</p>
             <h1><span>{names.home}</span><b className="scoreline">{wins.home}<span>–</span>{wins.away}</b><span>{names.away}</span></h1>
           </div>
           {canReveal && <button className="button secondary history-button" onClick={() => void reveal()}>
@@ -232,7 +250,7 @@ export function App() {
               }}
               onBrief={() => navigate('Brief')} />}
           </div>
-          <Scouting key={names[other(plan.team)]} team={names[other(plan.team)]} />
+          <Scouting key={names[other(plan.team)]} team={names[other(plan.team)]} asOf={scoutingCutoff(scenario.patch, scenario.scoutingAsOf)} />
           <DraftBoard key={`${selected}/${historical ? 'history' : 'scenario'}`} series={boardSeries} selected={selected}
             names={names} active={active} onFork={historical ? undefined : slot => {
               decide({ type: 'rewind', game: selected, slots: slot })
@@ -244,7 +262,7 @@ export function App() {
     <footer className="app-footer">
       <span>Flight Plan · Hard Fearless 2026</span>
       <button className="quiet-button" onClick={() => about.current?.showModal()}><Info size={15} /> About and attribution</button>
-      <span className="local-revision">{storageError ? 'Local export' : 'Local workspace'} · r{timeline.revision}</span>
+      <span className="local-revision">{storageStatus === 'error' || storageStatus === 'conflict' ? 'Local export' : 'Local workspace'} · r{timeline.revision}</span>
     </footer>
     <dialog ref={about} className="about-dialog">
       <h2>About Flight Plan</h2>

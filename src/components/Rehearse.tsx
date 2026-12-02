@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Ban, Check, ChevronDown, CircleAlert, CornerDownLeft, LockKeyhole, Search, ShieldCheck, Swords } from 'lucide-react'
-import { catalog, comfortLabels, playableIn, rolePool, roles } from '../core/plan'
+import { comfortLabels, playableIn, rolePool, roles } from '../core/plan'
+import { patchCatalog } from '../core/patch'
 import type { Role, Scenario } from '../core/plan'
 import { activeGame, availability, other, turn } from '../core/rules'
 import type { Champion } from '../core/rules'
@@ -11,6 +12,7 @@ export function ChampionPicker({ scenario, onAction, suggested, revision }: {
   scenario: Scenario; onAction: (champion: Champion | null) => void; suggested: Champion[]; revision: number
 }) {
   const { series, names, plan } = scenario
+  const catalog = patchCatalog(scenario.patch)
   const game = activeGame(series)
   const next = turn(game.selection.first, game.actions.length)!
   const unavailable = useMemo(() => availability(series), [series])
@@ -24,12 +26,12 @@ export function ChampionPicker({ scenario, onAction, suggested, revision }: {
   const pool = role ? new Set(rolePool(plan, role, series.games.length).map(item => item.champion)) : null
   const clean = query.trim().toLowerCase()
   const priority = [...new Set([...(plan.opener ? [plan.opener] : []), ...suggested, ...filed, ...catalog])]
-  const matches = priority.filter(champion => (!pool || pool.has(champion)) && champion.toLowerCase().includes(clean))
-  const visible = matches.slice(0, showAll ? catalog.length : clean ? 12 : 7)
+  const matches = priority.filter(champion => catalog.has(champion) && (!pool || pool.has(champion)) && champion.toLowerCase().includes(clean))
+  const visible = matches.slice(0, showAll ? catalog.size : clean ? 12 : 7)
   const reason = selected ? unavailable.get(selected) : undefined
   const outside = selected && !roles.some(role => rolePool(plan, role, series.games.length)
     .some(item => item.champion === selected && playableIn(item, series.games.length)))
-  const canCommit = !!selected && !reason
+  const canCommit = !!selected && catalog.has(selected) && !reason
   const demoVeto = scenario.source === 'lcs-2026-spring' && series.games.length === 4 && game.actions.length === 5 && !unavailable.has('Karma')
 
   function commit(champion: Champion | null) {
@@ -60,7 +62,7 @@ export function ChampionPicker({ scenario, onAction, suggested, revision }: {
           placeholder={next.team === plan.team ? 'Search any champion' : 'Enter any legal reply'} autoComplete="off" value={query} onChange={event => {
             const value = event.target.value
             setQuery(value); setShowAll(false)
-            setSelected(catalog.find(champion => (!pool || pool.has(champion)) &&
+            setSelected([...catalog].find(champion => (!pool || pool.has(champion)) &&
               champion.toLowerCase() === value.trim().toLowerCase()) ?? null)
           }} /></label>
         <label className="role-filter"><span className="sr-only">Filter champion role</span>

@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import { catalog, catalogSet, roles, tags } from './plan'
 import type { Scenario } from './plan'
+import { patchCatalog } from './patch'
+import { referenceSchema } from './handoff'
 import { validateReplay } from './rules'
 
 const champion = z.string().refine(value => catalogSet.has(value), 'Unknown champion')
@@ -17,10 +19,15 @@ const poolEntry = z.object({
   excluded: z.boolean(), tags: z.array(z.enum(tags)).max(tags.length), games: z.array(z.int().min(1).max(5)).max(5).optional(),
 })
 const pools = z.record(z.enum(roles), z.array(poolEntry).max(catalog.length))
+const filed = z.record(z.enum(roles), champion.nullable())
+class PatchEligibilityError extends Error {}
 const scenario = z.object({
   version: z.literal(1), source: z.enum(['lcs-2026-spring', 'manual']),
   names: z.object({ home: z.string().trim().min(1).max(40), away: z.string().trim().min(1).max(40) }),
   patch: z.string().trim().min(1).max(24),
+  scoutingAsOf: z.iso.date().optional(),
+  importedHandoff: referenceSchema.optional(),
+  handoffOrigin: referenceSchema.optional(),
   series: z.object({
     ruleset: z.literal('hard-fearless-2026-v1'), format: z.union([z.literal(3), z.literal(5)]),
     games: z.array(game).min(1).max(5), disabled: z.array(champion).max(catalog.length), allowPass: z.boolean(),
@@ -28,7 +35,8 @@ const scenario = z.object({
   }),
   plan: z.object({
     team, targetGame: z.int().min(1).max(5), opener: champion.nullable(),
-    filed: z.record(z.enum(roles), champion.nullable()), pools,
+    filed, pools,
+    otherGames: z.partialRecord(z.enum(['1', '2', '3', '4', '5']), z.object({ opener: champion.nullable(), filed })).optional(),
     needs: z.array(z.enum(tags)).max(tags.length),
     reserves: z.array(z.object({
       game: z.int().min(2).max(5), role: z.enum(roles), champion, protected: z.boolean(),
@@ -65,9 +73,11 @@ export function parseScenario(input: unknown): Scenario {
     throw new Error('Review the team names and game numbers.')
   }
   const reserveKeys = plan.reserves.map(item => `${item.game}/${item.role}`)
-  if (new Set(reserveKeys).size !== reserveKeys.length ||
-      plan.reserves.some(item => item.game > series.format || item.game <= plan.targetGame)) {
-    throw new Error('File at most one reserve per role and later game.')
+  if (new Set(reserveKeys).size !== reserveKeys.length || plan.reserves.some(item => item.game > series.format)) {
+    throw new Error('File at most one reserve per role and series game.')
+  }
+  if (Object.keys(plan.otherGames ?? {}).some(game => Number(game) === plan.targetGame || Number(game) > series.format)) {
+    throw new Error('Review the filed lineups for the other games.')
   }
   const substitutions = plan.substitutions ?? []
   if (new Set(substitutions.map(item => `${item.game}/${item.role}`)).size !== substitutions.length ||
@@ -75,8 +85,24 @@ export function parseScenario(input: unknown): Scenario {
     throw new Error('File at most one substitute per role in each series game.')
   }
   for (const { role, player, pool } of substitutions) validatePool(pool, `${role} substitute ${player}`)
-  validateReplay(series, catalogSet)
+  const eligible = patchCatalog(parsed.patch)
+  const unreleased = [...series.disabled, ...series.games.flatMap(item => item.actions.flatMap(action =>
+    action.champion === null ? [] : [action.champion]))].find(champion => !eligible.has(champion))
+  if (unreleased) throw new PatchEligibilityError(`${unreleased} is unavailable on patch ${parsed.patch}.`)
+  validateReplay(series, eligible)
   return parsed
+}
+
+export function importHandoff(input: unknown): Scenario {
+  const version = z.object({ version: z.literal([1, 2]) }).parse(input).version
+  if (version === 1) return parseScenario(input)
+  const envelope = scenario.omit({ version: true }).extend({
+    version: z.literal(2),
+    revision: z.int().min(1),
+    handoff: referenceSchema,
+  }).parse(input)
+  if (envelope.revision !== envelope.handoff.revision) throw new Error('The saved handoff revision does not match.')
+  return parseScenario({ ...envelope, version: 1, importedHandoff: envelope.handoff, handoffOrigin: envelope.handoffOrigin })
 }
 
 export type Timeline = { past: Scenario[]; current: Scenario; future: Scenario[]; revision: number }
@@ -106,8 +132,18 @@ export function decodeTimeline(input: unknown): Timeline {
   const value = z.object({
     current: z.unknown(), past: z.array(z.unknown()).max(50), future: z.array(z.unknown()).max(50), revision: z.int().min(1),
   }).parse(input)
-  return { current: parseScenario(value.current), past: value.past.map(parseScenario),
-    future: value.future.map(parseScenario), revision: value.revision }
+  function restoreScenario(input: unknown) {
+    try {
+      return parseScenario(input)
+    } catch (issue) {
+      if (!(issue instanceof PatchEligibilityError)) throw issue
+      // Older local saves treated the patch as a label. Keep the replay accessible.
+      const legacy = scenario.parse(input)
+      return parseScenario({ ...legacy, patch: `${legacy.patch} (legacy)` })
+    }
+  }
+  return { current: restoreScenario(value.current), past: value.past.map(restoreScenario),
+    future: value.future.map(restoreScenario), revision: value.revision }
 }
 
 const storage = new Promise<IDBDatabase>((resolve, reject) => {
@@ -134,18 +170,25 @@ export async function restore() {
   })
 }
 
-export async function save(timeline: Timeline) {
+export async function save(timeline: Timeline, expectedRevision: number | undefined) {
   const db = await storage
   const transaction = db.transaction('session', 'readwrite')
-  const complete = new Promise<void>((resolve, reject) => {
-    transaction.oncomplete = () => resolve()
+  const store = transaction.objectStore('session')
+  const key = storageKey()
+  let saved = false
+  return new Promise<boolean>((resolve, reject) => {
+    transaction.oncomplete = () => resolve(saved)
     transaction.onabort = () => reject(transaction.error)
     transaction.onerror = () => reject(transaction.error)
+    const request = store.get(key)
+    request.onsuccess = () => {
+      if (request.result?.revision !== expectedRevision) return
+      store.put(timeline, key)
+      saved = true
+    }
   })
-  transaction.objectStore('session').put(timeline, storageKey())
-  return complete
 }
 
-function storageKey() {
+export function storageKey() {
   return new URLSearchParams(location.search).get('game') === '4' ? 'showcase-game-4' : 'draft'
 }

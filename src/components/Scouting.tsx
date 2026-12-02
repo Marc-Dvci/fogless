@@ -22,10 +22,11 @@ function EvidenceRow({ name, label, observed, reference, shrink }: {
   </div>
 }
 
-export function Scouting({ team }: { team: string }) {
+export function Scouting({ team, asOf }: { team: string; asOf: string }) {
   const [cohort, setCohort] = useState<Cohort>('G3+')
   const [evidenceOpen] = useState(() => !window.matchMedia('(max-width: 610px)').matches)
-  const [filters, setFilters] = useState<Filters>({})
+  const [choices, setFilters] = useState<Filters>({})
+  const filters = useMemo(() => ({ ...choices, asOf }), [choices, asOf])
   const [rowName, setRowName] = useState('')
   const [pickedName, setPickedName] = useState('')
   const recognized = opponents.includes(team)
@@ -41,7 +42,7 @@ export function Scouting({ team }: { team: string }) {
     <details className="scouting-panel" open={evidenceOpen}>
       <summary><span><BarChart3 size={17} /> Opponent evidence</span><ChevronDown size={16} /></summary>
       <div className="scouting-body">
-        <p className="scouting-context"><strong>{team}</strong><span>LCS · Before 23 May 2026</span></p>
+        <p className="scouting-context"><strong>{team}</strong><span>LCS · Before {asOf}</span></p>
         {recognized ? <>
           <div className="segments" role="group" aria-label="Scouting game cohort">
             {cohorts.map(value => <button key={value} aria-pressed={cohort === value} onClick={() => setCohort(value)}>{value}</button>)}

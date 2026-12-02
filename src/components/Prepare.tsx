@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
 import type { FormEvent } from 'react'
 import { BookOpen, Check, Plus, Trash2, Upload } from 'lucide-react'
-import { catalog, comfortLabels, entry, playableIn, presets, rolePlayer, rolePool, roles, tags, tagVersion } from '../core/plan'
+import { catalog, comfortLabels, entry, playableIn, presets, rolePlayer, rolePool, roles, selectPlanGame, tags, tagVersion } from '../core/plan'
+import { patchCatalog, patchProfile } from '../core/patch'
 import type { Comfort, Plan, PoolEntry, Role, Scenario, Tag } from '../core/plan'
 import { parsePools } from '../core/scenario'
 import { activeGame, other, resolveSelection, selectionOptions } from '../core/rules'
@@ -59,7 +60,7 @@ export function SelectionEditor({ selection, names, expectedHolder, onApply, lab
 }
 
 export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
-  scenario: Scenario; onChange: (scenario: Scenario) => void; onSelection: (selection: Selection) => void;
+  scenario: Scenario; onChange: (scenario: Scenario) => boolean; onSelection: (selection: Selection) => void;
   onNew: (format: 3 | 5) => void; onDemo: () => void
 }) {
   const rosterFile = useId()
@@ -72,6 +73,7 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
   const [status, setStatus] = useState('')
   const [rosterGame, setRosterGame] = useState(0)
   const { plan, series } = scenario
+  const eligible = patchCatalog(scenario.patch)
   const update = (patch: Partial<Plan>) => onChange({ ...scenario, plan: { ...plan, ...patch }, pinned: null })
   const substitutions = plan.substitutions ?? []
   const selectedSubstitute = substitutions.find(item => item.game === rosterGame && item.role === role)
@@ -83,19 +85,13 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
   const previous = series.games.at(-2)?.winner
 
   function fileGame(targetGame: number) {
-    const arriving = plan.reserves.filter(item => item.game === targetGame)
-    if (!arriving.length) {
-      update({ targetGame, reserves: plan.reserves.filter(item => item.game > targetGame) })
-      return
-    }
-    const filed = { ...plan.filed }
-    let opener = plan.opener
-    for (const reserve of arriving) {
-      if (opener === filed[reserve.role]) opener = reserve.champion
-      filed[reserve.role] = reserve.champion
-    }
-    update({ targetGame, filed, opener, reserves: plan.reserves.filter(item => item.game > targetGame) })
-    setStatus(`Game ${targetGame} filed with its reserved ${arriving.map(item => item.role.toLowerCase()).join(', ')} assignment${arriving.length > 1 ? 's' : ''}.`)
+    const arriving = plan.otherGames?.[targetGame] ? [] : plan.reserves.filter(item => item.game === targetGame)
+    update(selectPlanGame(plan, targetGame))
+    setReserveGame('')
+    setReserveChampion('')
+    setStatus(arriving.length
+      ? `Game ${targetGame} filed with its reserved ${arriving.map(item => item.role.toLowerCase()).join(', ')} assignment${arriving.length > 1 ? 's' : ''}.`
+      : `Game ${targetGame} lineup selected.`)
   }
 
   function settings(event: FormEvent<HTMLFormElement>) {
@@ -103,11 +99,15 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
     const form = new FormData(event.currentTarget)
     const names = { home: String(form.get('home')).trim(), away: String(form.get('away')).trim() }
     const patch = String(form.get('patch')).trim()
+    const scoutingAsOf = String(form.get('scoutingAsOf') ?? '') || undefined
     if (!names.home || !names.away || !patch || names.home === names.away) {
       setStatus('Enter two distinct team names and a patch.')
       return
     }
-    onChange({ ...scenario, names, patch })
+    if (!onChange({ ...scenario, names, patch, scoutingAsOf, pinned: null })) return
+    setDisabled('')
+    setAdd('')
+    setReserveChampion('')
     setStatus('Series details saved.')
   }
 
@@ -120,12 +120,14 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
     <div className="prepare-grid">
       <section className="sheet-block">
         <h2>Series settings</h2>
-        <form className="form-grid" onSubmit={settings} key={`${scenario.names.home}/${scenario.names.away}/${scenario.patch}`}>
+        <form className="form-grid" onSubmit={settings} key={`${scenario.names.home}/${scenario.names.away}/${scenario.patch}/${scenario.scoutingAsOf}`}>
           <label>Home team<input name="home" defaultValue={scenario.names.home} maxLength={40} required /></label>
           <label>Away team<input name="away" defaultValue={scenario.names.away} maxLength={40} required /></label>
           <label>Patch<input name="patch" defaultValue={scenario.patch} maxLength={24} required /></label>
+          <label>Scouting before (UTC)<input name="scoutingAsOf" type="date" defaultValue={scenario.scoutingAsOf ?? ''} /></label>
           <button type="submit" className="button secondary"><Check size={16} /> Save series details</button>
         </form>
+        {!patchProfile(scenario.patch) && <p className="muted text-sm">Patch eligibility is unchecked. Verified rosters cover 25.1–25.24 and 26.1–26.10.</p>}
         <SelectionEditor key={series.games.length} names={scenario.names} selection={game.selection}
           onApply={game.actions.length ? undefined : onSelection}
           expectedHolder={previous && series.entitlement === 'previous-loser' ? other(previous) : undefined} label="Apply First Selection" />
@@ -133,7 +135,7 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
         {series.games.some(item => item.actions.length) ? <p className="muted text-sm">Configure tournament exclusions before the first slot.</p> :
           <div className="inline-form">
             <label>Champion<select value={disabled} onChange={event => setDisabled(event.target.value)}>
-              <option value="">Select a champion</option>{catalog.filter(name => !series.disabled.includes(name)).map(name => <option key={name}>{name}</option>)}
+              <option value="">Select a champion</option>{catalog.filter(name => eligible.has(name) && !series.disabled.includes(name)).map(name => <option key={name}>{name}</option>)}
             </select></label>
             <button type="button" className="button secondary" disabled={!disabled} onClick={() => {
               onChange({ ...scenario, series: { ...series, disabled: [...series.disabled, disabled] }, pinned: null })
@@ -162,7 +164,7 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
           }}><option value="">Open assignment</option>
             {plan.filed[item] && !rolePool(plan, item, plan.targetGame).some(option => option.champion === plan.filed[item]) &&
               <option value={plan.filed[item]}>{plan.filed[item]} · outside active pool</option>}
-            {rolePool(plan, item, plan.targetGame).map(option => <option key={option.champion}>{option.champion}</option>)}</select></label>)}
+            {rolePool(plan, item, plan.targetGame).map(option => <option key={option.champion} disabled={!eligible.has(option.champion)}>{option.champion}</option>)}</select></label>)}
           <label>Intended opener<select value={plan.opener ?? ''} onChange={event => update({ opener: event.target.value || null })}>
             <option value="">Any filed role</option>{[...new Set(Object.values(plan.filed).filter(Boolean))].map(name => <option key={name}>{name}</option>)}
           </select></label>
@@ -273,14 +275,14 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
         </div>
         <div className="inline-form">
           <label>Add champion<select value={add} onChange={event => setAdd(event.target.value)}><option value="">Select a champion</option>
-            {catalog.filter(champion => !pool.some(item => item.champion === champion)).map(champion => <option key={champion}>{champion}</option>)}
+            {catalog.filter(champion => eligible.has(champion) && !pool.some(item => item.champion === champion)).map(champion => <option key={champion}>{champion}</option>)}
           </select></label>
           <button type="button" className="button secondary" disabled={!add} onClick={() => { setPool([...pool, entry(add)]); setAdd('') }}><Plus size={16} /> Add to {role}</button>
         </div>
       </section>
       <section className="sheet-block wide">
         <h2>Later-game reserves</h2>
-        {plan.reserves.map(reserve => <div key={`${reserve.game}/${reserve.role}`} className="reserve-edit">
+        {plan.reserves.filter(reserve => reserve.game > plan.targetGame).map(reserve => <div key={`${reserve.game}/${reserve.role}`} className="reserve-edit">
           <strong>Game {reserve.game} · {reserve.role} · {reserve.champion}
             {rolePlayer(plan, reserve.role, reserve.game) && ` · ${rolePlayer(plan, reserve.role, reserve.game)}`}</strong>
           <label className="check"><input type="checkbox" checked={reserve.protected} onChange={event =>
@@ -300,7 +302,8 @@ export function Prepare({ scenario, onChange, onSelection, onNew, onDemo }: {
             {roles.map(item => <option key={item}>{item}</option>)}
           </select></label>
           <label>Reserve champion<select value={reserveChampion} onChange={event => setReserveChampion(event.target.value)}>
-            <option value="">Select champion</option>{rolePool(plan, reserveRole, Number(reserveGame)).filter(item => playableIn(item, Number(reserveGame))).map(item =>
+            <option value="">Select champion</option>{rolePool(plan, reserveRole, Number(reserveGame)).filter(item =>
+              eligible.has(item.champion) && playableIn(item, Number(reserveGame))).map(item =>
               <option key={item.champion}>{item.champion}</option>)}
           </select></label>
           <button type="button" className="button secondary" disabled={!reserveChampion || Number(reserveGame) <= plan.targetGame}

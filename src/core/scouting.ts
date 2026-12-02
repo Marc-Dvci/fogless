@@ -1,5 +1,6 @@
 import scoutData from '../data/scout.json'
 import { catalog } from './plan'
+import { patchCatalog, patchProfile } from './patch'
 import { activeGame, availability, other, transition, turn } from './rules'
 import { plausibleFit } from './rolePriors'
 import type { Champion, Series, Side, Team } from './rules'
@@ -8,7 +9,7 @@ import type { Repair, Reply, ReplyCoverage } from './repair'
 export type Cohort = 'G1' | 'G2' | 'G3+' | 'G3' | 'G4' | 'G5'
 export type Filters = {
   patch?: string; side?: Side; order?: 'first' | 'second'; opponent?: string
-  matched?: boolean; matchedThrough?: 3 | 4 | 5; opponentPool?: 'seen' | 'unseen'
+  matched?: boolean; matchedThrough?: 3 | 4 | 5; opponentPool?: 'seen' | 'unseen'; asOf?: string
 }
 export type ScoutingRow = { hits: number; eligible: number; total: number; rate: number | null; interval: [number, number] | null }
 export type ScoutGame = {
@@ -16,7 +17,6 @@ export type ScoutGame = {
   first: Side; winner: Side; lockouts: string[]; actions: (string | null)[]
 }
 export const snapshot = scoutData as { games: ScoutGame[]; cutoff: string; revision: string }
-const catalogSet = new Set(catalog)
 const decisionSlot = (rotation: 'ban' | 'pick', first: boolean) => (rotation === 'ban' ? 0 : 6) + Number(!first)
 const onGame = (row: ScoutGame, cohort: Cohort) => cohort === 'G3+' ? row.game >= 3 : row.game === Number(cohort[1])
 const teamOn = (row: ScoutGame, side: Side) => row[side]
@@ -30,6 +30,31 @@ for (const row of snapshot.games) {
   })
 }
 const earlierPools = new Map<string, Set<Champion>>()
+
+export function scoutingCutoff(patch: string, before?: string) {
+  const profile = patchProfile(patch)
+  let cutoff = snapshot.cutoff
+  if (profile && profile.version !== '16.10.1') {
+    const [year, minor] = profile.version.split('.').map(Number)
+    for (const row of snapshot.games) {
+      const version = patchProfile(row.patch)?.version
+      if (!version) continue
+      const [rowYear, rowMinor] = version.split('.').map(Number)
+      if (rowYear > year || (year === rowYear && (rowMinor > minor || (!before && rowMinor === minor)))) {
+        cutoff = row.date < cutoff ? row.date : cutoff
+      }
+    }
+  }
+  return before && before < cutoff ? before : cutoff
+}
+
+function eligibleHistory(row: ScoutGame, asOf: string) {
+  return seriesDates.get(row.series)!.last < asOf
+}
+
+export function hasScoutingHistory(asOf: string) {
+  return snapshot.games.some(row => eligibleHistory(row, asOf))
+}
 
 function priorOpponentPool(series: string, team: string) {
   const key = `${series}/${team}`
@@ -53,6 +78,7 @@ export function scouting(team: string, rotation: 'ban' | 'pick', champion: Champ
   const reached = filters.matchedThrough ?? (filters.matched ? 3 : 1)
   const teams = snapshot.games.flatMap(row =>
     onGame(row, cohort) && (!filters.patch || filters.patch === row.patch) &&
+    eligibleHistory(row, filters.asOf ?? snapshot.cutoff) &&
     seriesDates.get(row.series)!.reached >= reached
       ? ([{ row, side: 'blue' as const }, { row, side: 'red' as const }]).filter(({ side }) => {
         const opponent = teamOn(row, side === 'blue' ? 'red' : 'blue')
@@ -69,7 +95,7 @@ export function scouting(team: string, rotation: 'ban' | 'pick', champion: Champ
     let eligible = 0
     for (const { row, side } of rows) {
       const slot = decisionSlot(rotation, row.first === side)
-      if (row.lockouts.includes(champion) || row.actions.slice(0, slot).includes(champion)) continue
+      if (!patchCatalog(row.patch).has(champion) || row.lockouts.includes(champion) || row.actions.slice(0, slot).includes(champion)) continue
       eligible++
       if (row.actions[slot] === champion) hits++
     }
@@ -114,7 +140,7 @@ export function rankedTendencies(team: string, rotation: 'ban' | 'pick', cohort:
 }
 
 type Counts = { eligible: number; chosen: number }
-type PolicyContext = { slot: number; team: string; side: Side; patch: string; late: boolean }
+type PolicyContext = { slot: number; team: string; side: Side; patch: string; late: boolean; asOf: string }
 type Features = { league: number; team: number; patch: number; stage: number; side: number }
 const cache = new Map<string, Map<Champion, Features>>()
 
@@ -125,11 +151,12 @@ function priorFeatures(context: PolicyContext) {
   const groups = [new Map<Champion, Counts>(), new Map<Champion, Counts>(), new Map<Champion, Counts>(),
     new Map<Champion, Counts>(), new Map<Champion, Counts>()]
   for (const row of snapshot.games) {
+    if (!eligibleHistory(row, context.asOf)) continue
     const actingSide = turn('home', context.slot)?.team === 'home' ? row.first : row.first === 'blue' ? 'red' : 'blue'
     const qualifies = [true, row[actingSide] === context.team, row.patch === context.patch,
       (row.game >= 3) === context.late, actingSide === context.side]
     const barred = new Set([...row.lockouts, ...row.actions.slice(0, context.slot)])
-    for (const champion of catalog) {
+    for (const champion of patchCatalog(row.patch)) {
       if (barred.has(champion)) continue
       for (const [index, counts] of groups.entries()) {
         if (!qualifies[index]) continue
@@ -157,19 +184,19 @@ function priorFeatures(context: PolicyContext) {
 export type PolicyWeights = [number, number, number, number, number, number]
 const fallback: PolicyWeights = [1, 0, 0, 0, 0, 0]
 export type Policy = { pick: PolicyWeights; ban: PolicyWeights }
-export function nextDistribution(series: Series, names: Record<Team, string>, patch: string, policy?: Policy) {
+export function nextDistribution(series: Series, names: Record<Team, string>, patch: string, policy?: Policy, asOf = scoutingCutoff(patch)) {
   const game = activeGame(series)
   const slot = game.actions.length
   const action = turn(game.selection.first, slot)
-  if (!action) return []
+  if (!action || !hasScoutingHistory(asOf)) return []
   const side = action.team === game.selection.blue ? 'blue' : 'red'
-  const prior = priorFeatures({ slot, team: names[action.team], side, patch, late: series.games.length >= 3 })
+  const prior = priorFeatures({ slot, team: names[action.team], side, patch, late: series.games.length >= 3, asOf })
   const unavailable = availability(series)
-  const weights = policy?.[action.kind] ?? fallback
+  const weights = (asOf >= snapshot.cutoff ? policy?.[action.kind] : undefined) ?? fallback
   const team = action.kind === 'pick' ? action.team : other(action.team)
   const roleFit = plausibleFit(game.actions.flatMap(action =>
     action.team === team && action.kind === 'pick' && action.champion ? [action.champion] : []))
-  const scores = catalog.filter(champion => !unavailable.has(champion)).map(champion => {
+  const scores = [...patchCatalog(patch)].filter(champion => !unavailable.has(champion)).map(champion => {
     const f = prior.get(champion)!
     const score = Math.exp(f.league * weights[0] + f.team * weights[1] + f.patch * weights[2] +
       f.stage * weights[3] + f.side * weights[4] + roleFit(champion) * weights[5])
@@ -180,7 +207,9 @@ export function nextDistribution(series: Series, names: Record<Team, string>, pa
     .map(({ champion, score }) => ({ champion, mass: score / total }))
 }
 
-export function opponentCoverage(series: Series, team: Team, names: Record<Team, string>, patch: string, policy?: Policy) {
+export function opponentCoverage(series: Series, team: Team, names: Record<Team, string>, patch: string, policy?: Policy, before?: string) {
+  const asOf = scoutingCutoff(patch, before)
+  const eligible = patchCatalog(patch)
   const sequences = new Map<string, { state: Series; replies: Omit<Reply, 'survives'>[]; horizon: number }>()
   function ownRotation(candidate: Repair) {
     if (!candidate.move) return []
@@ -200,15 +229,15 @@ export function opponentCoverage(series: Series, team: Team, names: Record<Team,
     const key = afterPicks.join('/')
     let entry = sequences.get(key)
     if (!entry) {
-      const state = afterPicks.reduce((draft, champion) => transition(draft, { type: 'action', champion }, catalogSet), series)
+      const state = afterPicks.reduce((draft, champion) => transition(draft, { type: 'action', champion }, eligible), series)
       const game = activeGame(state)
       if (turn(game.selection.first, game.actions.length)?.team !== other(team)) return null
       const horizon = turn(game.selection.first, game.actions.length + 1)?.team === other(team) ? 2 : 1
-      const firstReplies = nextDistribution(state, names, patch, policy).slice(0, 3)
+      const firstReplies = nextDistribution(state, names, patch, policy, asOf).slice(0, 3)
       const replies = firstReplies.flatMap(({ champion, mass }) => {
         if (horizon === 1) return [{ champions: [champion], mass }]
-        const prefix = transition(state, { type: 'action', champion }, catalogSet)
-        return nextDistribution(prefix, names, patch, policy).slice(0, 2).map(second =>
+        const prefix = transition(state, { type: 'action', champion }, eligible)
+        return nextDistribution(prefix, names, patch, policy, asOf).slice(0, 2).map(second =>
           ({ champions: [champion, second.champion], mass: mass * second.mass }))
       }).sort((a, b) => b.mass - a.mass)
       entry = { state, replies, horizon }

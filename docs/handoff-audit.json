@@ -3,17 +3,17 @@
   "tasks": 3,
   "results": [
     {
-      "exportMs": 259,
+      "exportMs": 279.7,
       "assignments": 5,
       "reserveRestored": true
     },
     {
-      "exportMs": 247.7,
+      "exportMs": 273.7,
       "assignments": 5,
       "reserveRestored": true
     },
     {
-      "exportMs": 250,
+      "exportMs": 255.8,
       "assignments": 5,
       "reserveRestored": true
     }

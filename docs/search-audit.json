@@ -13,12 +13,12 @@
     "exact": {
       "feasible": 54,
       "totalEditsOnFeasible": 56,
-      "p95Ms": 7.242
+      "p95Ms": 13.108
     },
     "greedy": {
       "feasible": 45,
       "totalEditsOnFeasible": 45,
-      "p95Ms": 0.043
+      "p95Ms": 0.05
     },
     "pairedFeasible": 45,
     "pairedExactEdits": 45,
@@ -32,12 +32,12 @@
     "exact": {
       "feasible": 52,
       "totalEditsOnFeasible": 109,
-      "p95Ms": 0.402
+      "p95Ms": 0.467
     },
     "greedy": {
       "feasible": 37,
       "totalEditsOnFeasible": 76,
-      "p95Ms": 0.035
+      "p95Ms": 0.07
     },
     "pairedFeasible": 37,
     "pairedExactEdits": 74,
@@ -51,15 +51,41 @@
     "exact": {
       "feasible": 0,
       "totalEditsOnFeasible": 0,
-      "p95Ms": 0.225
+      "p95Ms": 0.265
     },
     "greedy": {
       "feasible": 0,
       "totalEditsOnFeasible": 0,
-      "p95Ms": 0.01
+      "p95Ms": 0.021
     },
     "pairedFeasible": 0,
     "pairedExactEdits": 0,
     "pairedGreedyEdits": 0
+  },
+  "independentResponse": {
+    "seed": 20260523,
+    "cases": 54,
+    "differentReplies": 4,
+    "recovered": {
+      "exact": 54,
+      "greedy": 33
+    },
+    "reserveConflicts": {
+      "exact": 0,
+      "greedy": 0
+    },
+    "proofs": {
+      "feasible": 54,
+      "infeasible": 0,
+      "timeouts": 0
+    },
+    "pairedRecoveryDeltaCI": [
+      0.2727272727272727,
+      0.5185185185185185
+    ],
+    "timingP95Ms": {
+      "exact": 1.099,
+      "greedy": 0.099
+    }
   }
 }

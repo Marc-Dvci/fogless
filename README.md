@@ -53,14 +53,14 @@ The rule engine replays the draft and locks both teams' earlier picks. The exact
 | Check | Result |
 |---|---|
 | Independent CP-SAT | 43 feasible and 21 infeasible branch decisions matched |
-| Tests | 73 TypeScript unit, 3 data-import regressions and 13 real-browser checks |
-| Decision core coverage | 98.24% lines and 89.74% branches |
+| Tests | 80 TypeScript unit, 3 data-import regressions and 17 real-browser checks |
+| Decision core coverage | 98.36% lines and 90.67% branches |
 | Held-out repair recovery | Exact search 54/54 versus greedy 45/54 after vetoes, and 52/54 versus 37/54 after unseen non-reserve replies |
-| Warm browser comparison | 16.5 ms p95 over 100 opening and late-game edits |
-| First playable line | 16.0 ms p95 |
+| Warm browser comparison | 4.3 ms p95 over 100 opening and late-game edits |
+| First playable line | 4.1 ms p95 |
 | Cold interactive board | 0.95 s worst of five on simulated fast 4G |
-| Initial compressed assets | 152 KB estimated with gzip |
-| Printed brief | One page each on A4 and US Letter |
+| Initial compressed assets | 155 KB estimated with gzip |
+| Printed brief | One page on A4 and US Letter, including the 20-reserve stress case |
 
 The browser runs used Chrome Headless Shell 159 on a Ryzen 5 7600. The throughput profile was 10 Mbps down, 3 Mbps up and 70 ms latency. See the [browser audit](docs/browser-audit.json), [held-out search results](docs/search-audit.json) and [independent browser handoff](docs/handoff-audit.json).
 

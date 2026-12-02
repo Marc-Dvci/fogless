@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import historical from '../../src/data/history.json'
-import { catalogSet, demoScenario, entry, newScenario, roles } from '../../src/core/plan'
+import { catalog, catalogSet, demoScenario, entry, newScenario, roles } from '../../src/core/plan'
 import type { Plan } from '../../src/core/plan'
 import { repairSeries } from '../../src/core/repair'
 import { activeGame, transition } from '../../src/core/rules'
@@ -31,7 +31,16 @@ it.each([
 it('retains the lower bound while refusing to certify an interrupted search', () => {
   const { series, plan } = vetoed()
   expect(repairSeries(series, plan, 'keep', { budget: 0 })).toEqual({ status: 'timeout', repair: null, reasons: [] })
-  expect(repairSeries(series, plan, 'keep', { budget: 7 }).repair).toMatchObject({ opener: 'Braum', proven: false })
+  expect(repairSeries(series, plan, 'keep', { budget: 7, coverage: () => null }).repair)
+    .toMatchObject({ opener: 'Braum', proven: false })
+})
+
+it.each([20, 40, 100])('proves a zero-cost result in a tied pool of %i champions', size => {
+  const { series, plan } = newScenario(3)
+  for (const role of roles) plan.pools[role] = catalog.slice(0, size).map(champion => entry(champion, 2))
+  const result = repairSeries(series, plan, 'keep', { budget: 10 })
+  expect(result).toMatchObject({ status: 'complete', repair: { proven: true, edits: 0, lostComfort: 0 } })
+  expect(new Set(result.repair?.lineup.map(item => item.champion)).size).toBe(5)
 })
 
 it('explains a verified protected reserve conflict after an unexpected reply', () => {

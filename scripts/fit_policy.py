@@ -1,5 +1,7 @@
 """Fit and gate a masked next-action model with daily, whole-series forward splits."""
 import json
+import argparse
+import hashlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -46,8 +48,10 @@ def prior_terms(counts, keys):
     return features
 
 
-def forward_samples(games, catalog):
+def forward_samples(games, catalog, read_only_series=frozenset()):
     indices = {champion: index for index, champion in enumerate(catalog)}
+    profiles = json.loads(Path("src/data/patches.json").read_text(encoding="utf-8"))
+    unreleased = {patch: [indices[name] for name in profile["unreleased"]] for patch, profile in profiles.items()}
     by_series = defaultdict(list)
     for game in games:
         by_series[game["series"]].append(game)
@@ -72,6 +76,9 @@ def forward_samples(games, catalog):
         updates = []
         for finish, game in rows:
             mask = np.ones(len(catalog), dtype=bool)
+            year, dot, minor = game["patch"].partition(".")
+            patch = f"{year}.{int(minor)}" if dot and minor.isdecimal() else game["patch"]
+            mask[unreleased.get(patch, [])] = False
             mask[[indices[champion] for champion in game["lockouts"]]] = False
             picks = {"blue": [], "red": []}
             for slot, champion in enumerate(game["actions"]):
@@ -84,8 +91,11 @@ def forward_samples(games, catalog):
                 features.append(role_fit(picks[other_side if slot in BANS else side], role_masks, candidate_masks))
                 index = indices[champion] if champion else None
                 if index is not None:
+                    if not mask[index]:
+                        raise ValueError(f"{champion} is outside the eligible pool in {game['series']} game {game['game']}")
                     samples.append((day, game["series"], game["game"], slot in BANS, np.array(features).T, mask.copy(), index))
-                updates.append((finish, keys, mask.copy(), index))
+                if game["series"] not in read_only_series:
+                    updates.append((finish, keys, mask.copy(), index))
                 if index is not None:
                     mask[index] = False
                     if slot not in BANS:
@@ -130,12 +140,18 @@ def scores(rows, weights):
         return {"decisions": 0}
     logp, y = probabilities(matrix(rows), weights)
     order = np.argsort(-logp, axis=1, kind="stable")
+    confidence = np.exp(logp[np.arange(len(y)), order[:, 0]])
+    hits = order[:, 0] == y
+    bins = np.minimum((confidence * 10).astype(int), 9)
+    calibration_error = sum(abs(float((hits[bins == index] - confidence[bins == index]).sum()))
+                            for index in range(10)) / len(y)
     return {
         "decisions": len(y),
         "series": len({row[1] for row in rows}),
         "logLoss": float(-logp[np.arange(len(y)), y].mean()),
         "top3": float((order[:, :3] == y[:, None]).any(axis=1).mean()),
         "top5": float((order[:, :5] == y[:, None]).any(axis=1).mean()),
+        "top1CalibrationError10Bins": calibration_error,
     }
 
 
@@ -182,39 +198,76 @@ def export_parity_cases(pack, catalog, policy):
     write(Path("tests/fixtures/policy-parity.json"), parity)
 
 
+def evaluate_fresh(pack, catalog, path):
+    imported = json.loads(path.read_text(encoding="utf-8"))["games"]
+    fresh_series = {row["series"] for row in imported}
+    known_forward = json.loads(Path("tests/fixtures/lcs-forward.json").read_text(encoding="utf-8"))["games"]
+    known_series = {row["series"] for row in [*pack["games"], *known_forward]}
+    if not fresh_series or fresh_series & known_series or any(row["date"] < pack["cutoff"] for row in imported):
+        raise ValueError("Provide new series played on or after the showcase cutoff.")
+    policy = json.loads(Path("src/data/policy.json").read_text(encoding="utf-8"))
+    samples = [row for row in forward_samples([*pack["games"], *imported], catalog, fresh_series)
+               if row[1] in fresh_series]
+    evidence = {}
+    for kind in ("ban", "pick"):
+        rows = [row for row in samples if row[3] == (kind == "ban")]
+        weights = np.array(policy[kind])
+        evidence[kind] = {"deployed": scores(rows, weights), "league": scores(rows, LEAGUE),
+                          "deltaCI": interval(rows, weights, LEAGUE) if rows else None}
+    print(json.dumps(evidence, indent=2))
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evaluate-forward", type=Path, help="score a new cohort with the frozen policy and priors")
+    args = parser.parse_args()
     pack = json.loads(Path("src/data/scout.json").read_text(encoding="utf-8"))
     catalog = json.loads(Path("src/data/catalog.json").read_text(encoding="utf-8"))
+    if args.evaluate_forward:
+        evaluate_fresh(pack, catalog, args.evaluate_forward)
+        return
     samples = forward_samples(pack["games"], catalog)
     later_pack = json.loads(Path("tests/fixtures/lcs-forward.json").read_text(encoding="utf-8"))
     later_series = {row["series"] for row in later_pack["games"]}
-    forward = [sample for sample in forward_samples([*pack["games"], *later_pack["games"]], catalog)
+    if later_series & {row["series"] for row in pack["games"]}:
+        raise ValueError("The forward and development cohorts share series.")
+    forward = [sample for sample in forward_samples([*pack["games"], *later_pack["games"]], catalog, later_series)
                if sample[1] in later_series]
     days = sorted({row[0] for row in samples})
     val_day, test_day = days[int(len(days) * 0.60)], days[int(len(days) * 0.80)]
-    report = {"split": {"trainBefore": val_day, "validationBefore": test_day, "testBefore": pack["cutoff"]}}
+    cohorts = {
+        "train": {row[1] for row in samples if row[0] < val_day},
+        "validation": {row[1] for row in samples if val_day <= row[0] < test_day},
+        "confirmation": {row[1] for row in samples if row[0] >= test_day},
+        "forward": later_series,
+    }
+    report = {"split": {
+        "trainBefore": val_day, "validationBefore": test_day, "testBefore": pack["cutoff"],
+        "forwardUse": "Evaluation only under this selection rule. This historical cohort informed an earlier release.",
+        "seriesSHA256": {name: hashlib.sha256("\n".join(sorted(ids)).encode()).hexdigest() for name, ids in cohorts.items()},
+    }}
     policy = {}
     for kind in ("ban", "pick"):
         rows = [row for row in samples if row[3] == (kind == "ban")]
         train = [row for row in rows if row[0] < val_day]
         validation = [row for row in rows if val_day <= row[0] < test_day]
         test = [row for row in rows if row[0] >= test_day]
-        candidate = fit(train)
+        candidate_roles = fit(train)
+        candidate_plain = fit(train, False)
+        role_ci = interval(validation, candidate_roles, candidate_plain)
+        use_roles = role_ci[1] < 0
+        candidate = candidate_roles if use_roles else candidate_plain
         baselines = {"league": LEAGUE, "legalPatchPhase": PATCH_PHASE, "shrunkTeam": TEAM}
         best = min(baselines, key=lambda name: scores(validation, baselines[name])["logLoss"])
         baseline = baselines[best]
         validation_ci = interval(validation, candidate, baseline)
         chosen = validation_ci[1] < 0
-        confirmation = fit([*train, *validation])
+        confirmation = fit([*train, *validation], use_roles)
         test_ci = interval(test, confirmation, baseline)
         promote = chosen and test_ci[1] < 0
-        fitted = fit(rows)
-        without_roles = fit(rows, False)
+        deployed = fit(rows, use_roles) if promote else baseline
         later = [row for row in forward if row[3] == (kind == "ban")]
-        role_ci = interval(later, fitted, without_roles) if later else None
-        # A prospective later-season result can approve the fixed role feature, but never fits the showcase weights.
-        use_roles = promote and role_ci is not None and role_ci[1] < 0
-        policy[kind] = ((fitted if use_roles else without_roles) if promote else baseline).tolist()
+        policy[kind] = deployed.tolist()
         report[kind] = {
             "train": {"decisions": len(train), "series": len({row[1] for row in train})},
             "validation": {name: scores(validation, weights) for name, weights in {**baselines, "candidate": candidate}.items()},
@@ -224,9 +277,13 @@ def main():
                 "G3+": scores([row for row in test if row[2] >= 3], weights),
             } for name, weights in {**baselines, "candidate": confirmation}.items()},
             "validationDeltaCI": validation_ci, "testDeltaCI": test_ci,
-            "laterSeasonRoleAblation": {
-                "candidate": scores(later, fitted), "withoutRoles": scores(later, without_roles),
-                "deltaCI": role_ci, "promoted": use_roles,
+            "validationRoleAblation": {
+                "candidate": scores(validation, candidate_roles), "withoutRoles": scores(validation, candidate_plain),
+                "deltaCI": role_ci, "selected": use_roles,
+            },
+            "forwardEvaluation": {
+                "deployed": scores(later, deployed), "reference": scores(later, baseline),
+                "deltaCI": interval(later, deployed, baseline) if later else None,
             },
             "promoted": promote, "deployed": ("conditional-choice-with-role-fit" if use_roles else "conditional-choice") if promote else best,
         }
