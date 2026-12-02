@@ -1,0 +1,46 @@
+import { expect, it } from 'vitest'
+import { catalogSet, demoScenario } from '../../src/core/plan'
+import { repairSeries } from '../../src/core/repair'
+import { nextDistribution, opponentCoverage, rankedTendencies, scouting, snapshot, wilson } from '../../src/core/scouting'
+import type { Cohort } from '../../src/core/scouting'
+import { availability, transition } from '../../src/core/rules'
+
+it.each<Cohort>(['G1', 'G2', 'G3+'])('reproduces the eligible FlyQuest Orianna opening bans in %s', cohort => {
+  const expected = { G1: [3, 12], G2: [3, 8], 'G3+': [2, 5], G3: [], G4: [], G5: [] }
+  const { observed, league, shrunk } = scouting('FlyQuest', 'ban', 'Orianna', cohort)
+  expect([observed.hits, observed.eligible]).toEqual(expected[cohort])
+  expect(observed.interval?.[0]).toBeLessThan(observed.rate!)
+  expect(observed.interval?.[1]).toBeGreaterThan(observed.rate!)
+  expect(shrunk).toBeCloseTo((observed.hits + 8 * league.rate!) / (observed.eligible + 8))
+})
+
+it('counts one eligible choice per game and filters the matched cohort', () => {
+  const all = scouting('FlyQuest', 'ban', 'Orianna', 'G1').observed.total
+  const matched = scouting('FlyQuest', 'ban', 'Orianna', 'G1', { matched: true }).observed.total
+  expect(matched).toBeLessThan(all)
+  const none = scouting('FlyQuest', 'pick', 'Yunara', 'G5', { patch: '00.00', side: 'red', order: 'first' })
+  expect(none.observed).toEqual({ hits: 0, eligible: 0, total: 0, rate: null, interval: null })
+  expect(rankedTendencies('FlyQuest', 'pick', 'G3+')[0].observed.hits).toBeGreaterThan(0)
+  expect(snapshot.games.every(game => game.date < snapshot.cutoff)).toBe(true)
+  expect(snapshot.games.some(game => game.series === '410270001492237495')).toBe(false)
+  expect(wilson(0, 0)).toBeNull()
+})
+
+it('normalizes over legal champions and conditions the second pick on the first', () => {
+  const scenario = demoScenario()
+  const vetoed = transition(scenario.series, { type: 'action', champion: 'Karma' }, catalogSet)
+  const line = repairSeries(vetoed, scenario.plan, 'keep').repair!
+  const opened = transition(vetoed, { type: 'action', champion: line.opener }, catalogSet)
+  const scores = nextDistribution(opened, scenario.names, scenario.patch)
+  expect(scores.reduce((sum, item) => sum + item.mass, 0)).toBeCloseTo(1)
+  expect(scores.every(item => !availability(opened).has(item.champion))).toBe(true)
+  const reply = transition(opened, { type: 'action', champion: scores[0].champion }, catalogSet)
+  const next = nextDistribution(reply, scenario.names, scenario.patch)
+  expect(next.some(item => item.champion === scores[0].champion)).toBe(false)
+  const measure = opponentCoverage(vetoed, 'home', scenario.names, scenario.patch)(line)!
+  expect(measure.horizon).toBe(2)
+  expect(measure.replies).toHaveLength(6)
+  expect(measure.examined).toBeLessThan(1)
+  expect(measure.covered).toBeLessThanOrEqual(measure.examined)
+  expect(availability(opened).has(measure.adverse!.champions[0])).toBe(false)
+})

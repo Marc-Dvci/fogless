@@ -1,0 +1,4 @@
+* text=auto
+*.sh text eol=lf
+src/data/*.json linguist-generated
+tests/fixtures/*.json linguist-generated

@@ -9,6 +9,10 @@ __pycache__/
 .env*
 !.env.example
 /.cache-games.csv
+*.tsbuildinfo
+/.submission/
+/outputs/
+/output/
 /00_RULES.md
 /01_PLAN.md
 /02_REVISED_PLAN.md
