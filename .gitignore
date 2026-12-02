@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.cache/
+.venv/
+__pycache__/
+.env*
+!.env.example
+/.cache-games.csv
+/00_RULES.md
+/01_PLAN.md
+/02_REVISED_PLAN.md
+/Overview.txt
+/research/
