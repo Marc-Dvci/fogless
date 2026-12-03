@@ -1,0 +1,9974 @@
+{
+"asOf": "2026-05-23",
+"cases": [
+{
+"kind": "ban",
+"index": 0,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Varus",
+"top": [
+[
+"Orianna",
+0.143723824392
+],
+[
+"Varus",
+0.09093234734
+],
+[
+"Karma",
+0.080252472206
+],
+[
+"Jarvan IV",
+0.06561731861
+],
+[
+"Pantheon",
+0.06295486144
+],
+[
+"Nautilus",
+0.05902539367
+],
+[
+"Rumble",
+0.052619988298
+],
+[
+"Bard",
+0.045342668681
+],
+[
+"Nocturne",
+0.038746670414
+],
+[
+"Ryze",
+0.035726281799
+]
+],
+"actualP": 0.09093234734,
+"actualRank": 1
+},
+{
+"kind": "ban",
+"index": 1,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Orianna",
+"top": [
+[
+"Orianna",
+0.124971350509
+],
+[
+"Jarvan IV",
+0.085591523234
+],
+[
+"Nautilus",
+0.082499585481
+],
+[
+"Karma",
+0.061830581432
+],
+[
+"Bard",
+0.060120897617
+],
+[
+"Nocturne",
+0.05813070826
+],
+[
+"Pantheon",
+0.054600260395
+],
+[
+"Seraphine",
+0.046365930368
+],
+[
+"Rumble",
+0.031998247439
+],
+[
+"Xin Zhao",
+0.030716793841
+]
+],
+"actualP": 0.124971350509,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 2,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Orianna",
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Ambessa",
+"top": [
+[
+"Karma",
+0.104858064104
+],
+[
+"Jarvan IV",
+0.085735738875
+],
+[
+"Pantheon",
+0.082256966236
+],
+[
+"Nautilus",
+0.077122714641
+],
+[
+"Rumble",
+0.068753397303
+],
+[
+"Bard",
+0.059244834813
+],
+[
+"Nocturne",
+0.050626488361
+],
+[
+"Ryze",
+0.046680041675
+],
+[
+"Seraphine",
+0.032112833843
+],
+[
+"Azir",
+0.031960232033
+]
+],
+"actualP": 0.017053424182,
+"actualRank": 18
+},
+{
+"kind": "ban",
+"index": 3,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Orianna",
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Nautilus",
+"top": [
+[
+"Jarvan IV",
+0.099246680306
+],
+[
+"Nautilus",
+0.095661458942
+],
+[
+"Karma",
+0.071694949648
+],
+[
+"Bard",
+0.069712505165
+],
+[
+"Nocturne",
+0.067404803661
+],
+[
+"Pantheon",
+0.063311112869
+],
+[
+"Seraphine",
+0.053763088848
+],
+[
+"Rumble",
+0.037103205013
+],
+[
+"Xin Zhao",
+0.035617310023
+],
+[
+"Azir",
+0.033326013819
+]
+],
+"actualP": 0.095661458942,
+"actualRank": 1
+},
+{
+"kind": "ban",
+"index": 4,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Karma",
+"top": [
+[
+"Karma",
+0.115759882907
+],
+[
+"Jarvan IV",
+0.094649459514
+],
+[
+"Pantheon",
+0.090809007977
+],
+[
+"Rumble",
+0.075901508284
+],
+[
+"Bard",
+0.06540436541
+],
+[
+"Nocturne",
+0.055889992007
+],
+[
+"Ryze",
+0.051533243576
+],
+[
+"Seraphine",
+0.035451521228
+],
+[
+"Azir",
+0.035283053806
+],
+[
+"Xin Zhao",
+0.026616120972
+]
+],
+"actualP": 0.115759882907,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 5,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Karma",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Jarvan IV",
+"top": [
+[
+"Jarvan IV",
+0.119194672642
+],
+[
+"Bard",
+0.083724303993
+],
+[
+"Nocturne",
+0.080952768215
+],
+[
+"Pantheon",
+0.076036269926
+],
+[
+"Seraphine",
+0.064569149878
+],
+[
+"Rumble",
+0.044560728499
+],
+[
+"Xin Zhao",
+0.042776177455
+],
+[
+"Azir",
+0.040024344345
+],
+[
+"Vi",
+0.038277645578
+],
+[
+"Ryze",
+0.037443177028
+]
+],
+"actualP": 0.119194672642,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 6,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Jarvan IV",
+"Karma",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {},
+"actual": "Cassiopeia",
+"top": [
+[
+"Corki",
+0.06423649737
+],
+[
+"Seraphine",
+0.060099275515
+],
+[
+"Nami",
+0.058937848402
+],
+[
+"Ezreal",
+0.057148458935
+],
+[
+"Ashe",
+0.052456916647
+],
+[
+"Xin Zhao",
+0.047512557288
+],
+[
+"Bard",
+0.046283057901
+],
+[
+"Pantheon",
+0.036725446363
+],
+[
+"Vi",
+0.036068924688
+],
+[
+"Rumble",
+0.035865900767
+]
+],
+"actualP": 0.007260915011,
+"actualRank": 33
+},
+{
+"kind": "pick",
+"index": 7,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Cassiopeia",
+"Jarvan IV",
+"Karma",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [],
+"enemyPicks": [
+"Cassiopeia"
+],
+"seriesBans": {},
+"actual": "Lucian",
+"top": [
+[
+"Ezreal",
+0.070426487914
+],
+[
+"Rumble",
+0.05868724547
+],
+[
+"Ashe",
+0.053151977994
+],
+[
+"Nami",
+0.051085774535
+],
+[
+"Corki",
+0.050922350154
+],
+[
+"Pantheon",
+0.048255943942
+],
+[
+"Bard",
+0.048064812875
+],
+[
+"Seraphine",
+0.046565275269
+],
+[
+"Xin Zhao",
+0.040140418946
+],
+[
+"Ryze",
+0.036572250356
+]
+],
+"actualP": 0.027035253391,
+"actualRank": 11
+},
+{
+"kind": "pick",
+"index": 8,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Cassiopeia",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [
+"Lucian"
+],
+"enemyPicks": [
+"Cassiopeia"
+],
+"seriesBans": {},
+"actual": "Milio",
+"top": [
+[
+"Milio",
+0.251406893719
+],
+[
+"Nami",
+0.057425827442
+],
+[
+"Pantheon",
+0.054766646505
+],
+[
+"Bard",
+0.054592651832
+],
+[
+"Seraphine",
+0.050309199994
+],
+[
+"Xin Zhao",
+0.045592020125
+],
+[
+"Rumble",
+0.04357301043
+],
+[
+"Ryze",
+0.040967546278
+],
+[
+"Lulu",
+0.038624543175
+],
+[
+"Vi",
+0.029233934604
+]
+],
+"actualP": 0.251406893719,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 9,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Cassiopeia",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [
+"Cassiopeia"
+],
+"enemyPicks": [
+"Lucian",
+"Milio"
+],
+"seriesBans": {},
+"actual": "Corki",
+"top": [
+[
+"Seraphine",
+0.073123320283
+],
+[
+"Nami",
+0.071710201638
+],
+[
+"Ezreal",
+0.069023222131
+],
+[
+"Ashe",
+0.063824794628
+],
+[
+"Xin Zhao",
+0.057808948848
+],
+[
+"Bard",
+0.056313006065
+],
+[
+"Corki",
+0.055692289223
+],
+[
+"Pantheon",
+0.044016947772
+],
+[
+"Vi",
+0.043885379809
+],
+[
+"Rumble",
+0.04350022826
+]
+],
+"actualP": 0.055692289223,
+"actualRank": 6
+},
+{
+"kind": "pick",
+"index": 10,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [
+"Cassiopeia",
+"Corki"
+],
+"enemyPicks": [
+"Lucian",
+"Milio"
+],
+"seriesBans": {},
+"actual": "Nami",
+"top": [
+[
+"Nami",
+0.268019195969
+],
+[
+"Seraphine",
+0.087078503878
+],
+[
+"Xin Zhao",
+0.072435630718
+],
+[
+"Bard",
+0.070561188073
+],
+[
+"Pantheon",
+0.055114288964
+],
+[
+"Vi",
+0.054955543869
+],
+[
+"Lulu",
+0.044933435216
+],
+[
+"Neeko",
+0.044654657395
+],
+[
+"Nocturne",
+0.040040755812
+],
+[
+"Rumble",
+0.03712380652
+]
+],
+"actualP": 0.268019195969,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 11,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Orianna",
+"Varus"
+],
+"ownPicks": [
+"Lucian",
+"Milio"
+],
+"enemyPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"seriesBans": {},
+"actual": "Rumble",
+"top": [
+[
+"Pantheon",
+0.102462797783
+],
+[
+"Xin Zhao",
+0.093869935592
+],
+[
+"Ryze",
+0.084283161913
+],
+[
+"Rumble",
+0.083719080125
+],
+[
+"Vi",
+0.060184615105
+],
+[
+"Azir",
+0.049926994808
+],
+[
+"Nocturne",
+0.044763080238
+],
+[
+"Annie",
+0.043463664957
+],
+[
+"Sion",
+0.035955613038
+],
+[
+"Aurora",
+0.033601081375
+]
+],
+"actualP": 0.083719080125,
+"actualRank": 3
+},
+{
+"kind": "ban",
+"index": 12,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Varus"
+],
+"ownPicks": [
+"Lucian",
+"Milio",
+"Rumble"
+],
+"enemyPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"seriesBans": {},
+"actual": "Aurora",
+"top": [
+[
+"Nocturne",
+0.146327351488
+],
+[
+"Xin Zhao",
+0.105867313974
+],
+[
+"Wukong",
+0.092032274589
+],
+[
+"Vi",
+0.07928294331
+],
+[
+"Gnar",
+0.074715978912
+],
+[
+"Pantheon",
+0.063953651743
+],
+[
+"Renekton",
+0.059956627563
+],
+[
+"Gwen",
+0.045565184401
+],
+[
+"Sion",
+0.034288830166
+],
+[
+"Ornn",
+0.028634332201
+]
+],
+"actualP": 0.009589301207,
+"actualRank": 17
+},
+{
+"kind": "ban",
+"index": 13,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Varus"
+],
+"ownPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"enemyPicks": [
+"Lucian",
+"Milio",
+"Rumble"
+],
+"seriesBans": {},
+"actual": "Shen",
+"top": [
+[
+"Nocturne",
+0.096020657029
+],
+[
+"Ryze",
+0.095162130318
+],
+[
+"Annie",
+0.092592436214
+],
+[
+"Pantheon",
+0.073274190015
+],
+[
+"Viktor",
+0.063158525077
+],
+[
+"Xin Zhao",
+0.062609682517
+],
+[
+"Wukong",
+0.058331464206
+],
+[
+"Azir",
+0.057128708174
+],
+[
+"Taliyah",
+0.053283424098
+],
+[
+"Akali",
+0.048349654977
+]
+],
+"actualP": 0.003390901878,
+"actualRank": 30
+},
+{
+"kind": "ban",
+"index": 14,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Shen",
+"Varus"
+],
+"ownPicks": [
+"Lucian",
+"Milio",
+"Rumble"
+],
+"enemyPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"seriesBans": {},
+"actual": "Vi",
+"top": [
+[
+"Nocturne",
+0.14825564914
+],
+[
+"Xin Zhao",
+0.10726243041
+],
+[
+"Wukong",
+0.093245073271
+],
+[
+"Vi",
+0.08032773167
+],
+[
+"Gnar",
+0.075700583945
+],
+[
+"Pantheon",
+0.064796431136
+],
+[
+"Renekton",
+0.060746734286
+],
+[
+"Gwen",
+0.046165641098
+],
+[
+"Sion",
+0.034740687389
+],
+[
+"Ornn",
+0.029011674612
+]
+],
+"actualP": 0.08032773167,
+"actualRank": 3
+},
+{
+"kind": "ban",
+"index": 15,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Shen",
+"Varus",
+"Vi"
+],
+"ownPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"enemyPicks": [
+"Lucian",
+"Milio",
+"Rumble"
+],
+"seriesBans": {},
+"actual": "Nocturne",
+"top": [
+[
+"Nocturne",
+0.100899159516
+],
+[
+"Ryze",
+0.099997013808
+],
+[
+"Annie",
+0.097296761765
+],
+[
+"Pantheon",
+0.076997017261
+],
+[
+"Viktor",
+0.06636740774
+],
+[
+"Xin Zhao",
+0.065790680245
+],
+[
+"Wukong",
+0.061295099344
+],
+[
+"Azir",
+0.060031235125
+],
+[
+"Taliyah",
+0.055990584463
+],
+[
+"Akali",
+0.050806146312
+]
+],
+"actualP": 0.100899159516,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 16,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Shen",
+"Varus",
+"Vi"
+],
+"ownPicks": [
+"Lucian",
+"Milio",
+"Rumble"
+],
+"enemyPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"seriesBans": {},
+"actual": "Viktor",
+"top": [
+[
+"Annie",
+0.120008554066
+],
+[
+"Viktor",
+0.111508780912
+],
+[
+"Hwei",
+0.059198463522
+],
+[
+"Ryze",
+0.057676245733
+],
+[
+"Xin Zhao",
+0.057440503528
+],
+[
+"Ahri",
+0.056845929432
+],
+[
+"Dr. Mundo",
+0.046783377017
+],
+[
+"Wukong",
+0.046539179248
+],
+[
+"Taliyah",
+0.041922856474
+],
+[
+"Pantheon",
+0.040872239972
+]
+],
+"actualP": 0.111508780912,
+"actualRank": 1
+},
+{
+"kind": "pick",
+"index": 17,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Shen",
+"Varus",
+"Vi",
+"Viktor"
+],
+"ownPicks": [
+"Cassiopeia",
+"Corki",
+"Nami"
+],
+"enemyPicks": [
+"Lucian",
+"Milio",
+"Rumble",
+"Viktor"
+],
+"seriesBans": {},
+"actual": "Sion",
+"top": [
+[
+"Gnar",
+0.117246645746
+],
+[
+"Renekton",
+0.107480081507
+],
+[
+"Sejuani",
+0.106009323387
+],
+[
+"K'Sante",
+0.097782026038
+],
+[
+"Sion",
+0.090124395356
+],
+[
+"Xin Zhao",
+0.068558223039
+],
+[
+"Wukong",
+0.061175372522
+],
+[
+"Ornn",
+0.04511275275
+],
+[
+"Skarner",
+0.03987368403
+],
+[
+"Pantheon",
+0.031009152567
+]
+],
+"actualP": 0.090124395356,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 18,
+"team": "47351",
+"enemy": "340",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Shen",
+"Sion",
+"Varus",
+"Vi",
+"Viktor"
+],
+"ownPicks": [
+"Cassiopeia",
+"Corki",
+"Nami",
+"Sion"
+],
+"enemyPicks": [
+"Lucian",
+"Milio",
+"Rumble",
+"Viktor"
+],
+"seriesBans": {},
+"actual": "Lee Sin",
+"top": [
+[
+"Sejuani",
+0.264437804541
+],
+[
+"Xin Zhao",
+0.171016901198
+],
+[
+"Wukong",
+0.15141315532
+],
+[
+"Skarner",
+0.099463982291
+],
+[
+"Pantheon",
+0.076990929298
+],
+[
+"Dr. Mundo",
+0.040413301024
+],
+[
+"Zaahen",
+0.025183676222
+],
+[
+"Trundle",
+0.023135496408
+],
+[
+"Lee Sin",
+0.015948129451
+],
+[
+"Naafiri",
+0.014952871446
+]
+],
+"actualP": 0.015948129451,
+"actualRank": 8
+},
+{
+"kind": "pick",
+"index": 19,
+"team": "340",
+"enemy": "47351",
+"number": 1,
+"unavailable": [
+"Ambessa",
+"Aurora",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Shen",
+"Sion",
+"Varus",
+"Vi",
+"Viktor"
+],
+"ownPicks": [
+"Lucian",
+"Milio",
+"Rumble",
+"Viktor"
+],
+"enemyPicks": [
+"Cassiopeia",
+"Corki",
+"Nami",
+"Sion",
+"Lee Sin"
+],
+"seriesBans": {},
+"actual": "Xin Zhao",
+"top": [
+[
+"Xin Zhao",
+0.166043266067
+],
+[
+"Dr. Mundo",
+0.135236709993
+],
+[
+"Wukong",
+0.134530807492
+],
+[
+"Pantheon",
+0.116260459204
+],
+[
+"Skarner",
+0.098642826072
+],
+[
+"Sejuani",
+0.07049864376
+],
+[
+"Trundle",
+0.061440726036
+],
+[
+"Olaf",
+0.047658094118
+],
+[
+"Zaahen",
+0.032519674343
+],
+[
+"Naafiri",
+0.016237925697
+]
+],
+"actualP": 0.166043266067,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 0,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Cassiopeia",
+"Corki",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Rumble",
+"Sion",
+"Viktor",
+"Xin Zhao"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Ziggs",
+"top": [
+[
+"Orianna",
+0.200784331993
+],
+[
+"Jarvan IV",
+0.137515012415
+],
+[
+"Nautilus",
+0.132547372603
+],
+[
+"Varus",
+0.097577968561
+],
+[
+"Vi",
+0.044160957786
+],
+[
+"Karma",
+0.041889907592
+],
+[
+"Bard",
+0.040731605416
+],
+[
+"Nocturne",
+0.039383262148
+],
+[
+"Pantheon",
+0.036991401496
+],
+[
+"Seraphine",
+0.031412684363
+]
+],
+"actualP": 0.010286187405,
+"actualRank": 13
+},
+{
+"kind": "ban",
+"index": 1,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Cassiopeia",
+"Corki",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Rumble",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Orianna",
+"top": [
+[
+"Varus",
+0.183436556081
+],
+[
+"Karma",
+0.161892192923
+],
+[
+"Orianna",
+0.122259598669
+],
+[
+"Nocturne",
+0.078163117837
+],
+[
+"Jarvan IV",
+0.055817795504
+],
+[
+"Pantheon",
+0.053552959132
+],
+[
+"Nautilus",
+0.050210332016
+],
+[
+"Bard",
+0.03857103371
+],
+[
+"Ryze",
+0.030390792154
+],
+[
+"Ambessa",
+0.026329078849
+]
+],
+"actualP": 0.122259598669,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 2,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Cassiopeia",
+"Corki",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Varus",
+"top": [
+[
+"Jarvan IV",
+0.174305835688
+],
+[
+"Nautilus",
+0.168009151467
+],
+[
+"Varus",
+0.123684018611
+],
+[
+"Vi",
+0.055975798689
+],
+[
+"Karma",
+0.053097150788
+],
+[
+"Bard",
+0.051628955968
+],
+[
+"Nocturne",
+0.049919876385
+],
+[
+"Pantheon",
+0.046888096345
+],
+[
+"Seraphine",
+0.039816846925
+],
+[
+"Azir",
+0.024681185908
+]
+],
+"actualP": 0.123684018611,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 3,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Cassiopeia",
+"Corki",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Karma",
+"top": [
+[
+"Karma",
+0.233171966468
+],
+[
+"Nocturne",
+0.112577682483
+],
+[
+"Jarvan IV",
+0.080393902304
+],
+[
+"Pantheon",
+0.077131877489
+],
+[
+"Nautilus",
+0.072317519713
+],
+[
+"Bard",
+0.055553536069
+],
+[
+"Ryze",
+0.043771602825
+],
+[
+"Ambessa",
+0.037921551247
+],
+[
+"Seraphine",
+0.030112017002
+],
+[
+"Azir",
+0.029968923174
+]
+],
+"actualP": 0.233171966468,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 4,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Cassiopeia",
+"Corki",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Anivia",
+"top": [
+[
+"Jarvan IV",
+0.211736939449
+],
+[
+"Nautilus",
+0.204088081105
+],
+[
+"Vi",
+0.067996256413
+],
+[
+"Bard",
+0.062715956012
+],
+[
+"Nocturne",
+0.060639862123
+],
+[
+"Pantheon",
+0.056957026008
+],
+[
+"Seraphine",
+0.048367269363
+],
+[
+"Azir",
+0.029981318442
+],
+[
+"Ryze",
+0.028047825201
+],
+[
+"Anivia",
+0.016419533441
+]
+],
+"actualP": 0.016419533441,
+"actualRank": 9
+},
+{
+"kind": "ban",
+"index": 5,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Anivia",
+"Cassiopeia",
+"Corki",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Ambessa",
+"top": [
+[
+"Nocturne",
+0.150371305815
+],
+[
+"Jarvan IV",
+0.107383060322
+],
+[
+"Pantheon",
+0.103025936244
+],
+[
+"Nautilus",
+0.096595343169
+],
+[
+"Bard",
+0.074203497328
+],
+[
+"Ryze",
+0.058466233531
+],
+[
+"Ambessa",
+0.050652252328
+],
+[
+"Seraphine",
+0.04022096758
+],
+[
+"Azir",
+0.040029835507
+],
+[
+"Jayce",
+0.026535387327
+]
+],
+"actualP": 0.050652252328,
+"actualRank": 6
+},
+{
+"kind": "pick",
+"index": 6,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Cassiopeia",
+"Corki",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Jarvan IV",
+"top": [
+[
+"Ezreal",
+0.09252280052
+],
+[
+"Ashe",
+0.069828412617
+],
+[
+"Jarvan IV",
+0.064423092289
+],
+[
+"Pantheon",
+0.06339624774
+],
+[
+"Bard",
+0.063145149296
+],
+[
+"Seraphine",
+0.061175131722
+],
+[
+"Lulu",
+0.046101557321
+],
+[
+"Ryze",
+0.041670859568
+],
+[
+"Jhin",
+0.035042516976
+],
+[
+"Vi",
+0.033836533596
+]
+],
+"actualP": 0.064423092289,
+"actualRank": 2
+},
+{
+"kind": "pick",
+"index": 7,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [
+"Jarvan IV"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Ashe",
+"top": [
+[
+"Seraphine",
+0.081472956687
+],
+[
+"Ezreal",
+0.077472712935
+],
+[
+"Ashe",
+0.071112672512
+],
+[
+"Bard",
+0.062743145228
+],
+[
+"Pantheon",
+0.049786468725
+],
+[
+"Vi",
+0.048896461956
+],
+[
+"Yunara",
+0.04709851153
+],
+[
+"Neeko",
+0.041788143538
+],
+[
+"Lulu",
+0.041252849881
+],
+[
+"Nocturne",
+0.035604317692
+]
+],
+"actualP": 0.071112672512,
+"actualRank": 2
+},
+{
+"kind": "pick",
+"index": 8,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Ashe",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Ashe"
+],
+"enemyPicks": [
+"Jarvan IV"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Seraphine",
+"top": [
+[
+"Seraphine",
+0.544898792564
+],
+[
+"Bard",
+0.044576838365
+],
+[
+"Pantheon",
+0.036791571505
+],
+[
+"Vi",
+0.036217053888
+],
+[
+"Neeko",
+0.029400149965
+],
+[
+"Lulu",
+0.028471592296
+],
+[
+"Nocturne",
+0.02638939775
+],
+[
+"Azir",
+0.025245870248
+],
+[
+"Ryze",
+0.022733813865
+],
+[
+"Annie",
+0.021615631994
+]
+],
+"actualP": 0.544898792564,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 9,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Ashe",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Jarvan IV"
+],
+"enemyPicks": [
+"Ashe",
+"Seraphine"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Caitlyn",
+"top": [
+[
+"Ezreal",
+0.145091499626
+],
+[
+"Bard",
+0.099022342102
+],
+[
+"Lulu",
+0.072295088877
+],
+[
+"Ryze",
+0.065347000646
+],
+[
+"Jhin",
+0.054952631244
+],
+[
+"Caitlyn",
+0.0520039361
+],
+[
+"Neeko",
+0.046226999983
+],
+[
+"Azir",
+0.044118736553
+],
+[
+"Yunara",
+0.039199065715
+],
+[
+"Annie",
+0.038706669399
+]
+],
+"actualP": 0.0520039361,
+"actualRank": 5
+},
+{
+"kind": "pick",
+"index": 10,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Ashe",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Jarvan IV",
+"Caitlyn"
+],
+"enemyPicks": [
+"Ashe",
+"Seraphine"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Bard",
+"top": [
+[
+"Bard",
+0.295287448377
+],
+[
+"Lulu",
+0.093051822115
+],
+[
+"Ryze",
+0.085772923155
+],
+[
+"Neeko",
+0.060784637225
+],
+[
+"Azir",
+0.058484937814
+],
+[
+"Annie",
+0.051413234936
+],
+[
+"Nautilus",
+0.04349146215
+],
+[
+"Aurora",
+0.041254908627
+],
+[
+"Taliyah",
+0.028677486877
+],
+[
+"Jayce",
+0.025393162468
+]
+],
+"actualP": 0.295287448377,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 11,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Ashe",
+"Seraphine"
+],
+"enemyPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Annie",
+"top": [
+[
+"Vi",
+0.116456514692
+],
+[
+"Pantheon",
+0.107548042634
+],
+[
+"Nocturne",
+0.084858863429
+],
+[
+"Azir",
+0.081175669972
+],
+[
+"Ryze",
+0.073065486763
+],
+[
+"Annie",
+0.068871521163
+],
+[
+"Wukong",
+0.052275815704
+],
+[
+"Taliyah",
+0.042709806382
+],
+[
+"Aurora",
+0.040521914635
+],
+[
+"Skarner",
+0.029992740426
+]
+],
+"actualP": 0.068871521163,
+"actualRank": 5
+},
+{
+"kind": "ban",
+"index": 12,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Ashe",
+"Seraphine",
+"Annie"
+],
+"enemyPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Twisted Fate",
+"top": [
+[
+"Ryze",
+0.140332476167
+],
+[
+"Jayce",
+0.096250393773
+],
+[
+"Azir",
+0.093410129095
+],
+[
+"Akali",
+0.087167822665
+],
+[
+"Taliyah",
+0.086816046205
+],
+[
+"Aurora",
+0.060189248112
+],
+[
+"Gnar",
+0.060039604141
+],
+[
+"Yorick",
+0.038569941809
+],
+[
+"Gwen",
+0.031394604476
+],
+[
+"LeBlanc",
+0.028649544391
+]
+],
+"actualP": 0.011841527539,
+"actualRank": 19
+},
+{
+"kind": "ban",
+"index": 13,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"enemyPicks": [
+"Ashe",
+"Seraphine",
+"Annie"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Wukong",
+"top": [
+[
+"Vi",
+0.197712540254
+],
+[
+"Nocturne",
+0.153886800202
+],
+[
+"Wukong",
+0.09677053163
+],
+[
+"Gnar",
+0.075284321855
+],
+[
+"Pantheon",
+0.067288116982
+],
+[
+"Renekton",
+0.060648986881
+],
+[
+"Gwen",
+0.046297384638
+],
+[
+"Naafiri",
+0.03235946813
+],
+[
+"Jayce",
+0.02909299882
+],
+[
+"Skarner",
+0.028573869529
+]
+],
+"actualP": 0.09677053163,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 14,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Ashe",
+"Seraphine",
+"Annie"
+],
+"enemyPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Hwei",
+"top": [
+[
+"Ryze",
+0.142192571135
+],
+[
+"Jayce",
+0.09752618451
+],
+[
+"Azir",
+0.094648272366
+],
+[
+"Akali",
+0.088323224699
+],
+[
+"Taliyah",
+0.087966785472
+],
+[
+"Aurora",
+0.060987051448
+],
+[
+"Gnar",
+0.060835423958
+],
+[
+"Yorick",
+0.039081183088
+],
+[
+"Gwen",
+0.031810737273
+],
+[
+"LeBlanc",
+0.029029291651
+]
+],
+"actualP": 0.000635392724,
+"actualRank": 49
+},
+{
+"kind": "ban",
+"index": 15,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"enemyPicks": [
+"Ashe",
+"Seraphine",
+"Annie"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Nocturne",
+"top": [
+[
+"Vi",
+0.218896172398
+],
+[
+"Nocturne",
+0.170374785046
+],
+[
+"Gnar",
+0.083350554671
+],
+[
+"Pantheon",
+0.074497607669
+],
+[
+"Renekton",
+0.067147137308
+],
+[
+"Gwen",
+0.051257852821
+],
+[
+"Naafiri",
+0.035826577845
+],
+[
+"Jayce",
+0.032210127274
+],
+[
+"Skarner",
+0.031635376605
+],
+[
+"Aurora",
+0.025624180883
+]
+],
+"actualP": 0.170374785046,
+"actualRank": 1
+},
+{
+"kind": "pick",
+"index": 16,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Ashe",
+"Seraphine",
+"Annie"
+],
+"enemyPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Naafiri",
+"top": [
+[
+"Gnar",
+0.144249854735
+],
+[
+"Renekton",
+0.132854316654
+],
+[
+"K'Sante",
+0.120884993921
+],
+[
+"Sejuani",
+0.073155248581
+],
+[
+"Vi",
+0.069107477827
+],
+[
+"Skarner",
+0.051277211916
+],
+[
+"Ornn",
+0.045110703539
+],
+[
+"Pantheon",
+0.039899773792
+],
+[
+"Jayce",
+0.028922408165
+],
+[
+"Dr. Mundo",
+0.023143382514
+]
+],
+"actualP": 0.011318586857,
+"actualRank": 18
+},
+{
+"kind": "pick",
+"index": 17,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard"
+],
+"enemyPicks": [
+"Ashe",
+"Seraphine",
+"Annie",
+"Naafiri"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Jayce",
+"top": [
+[
+"Aurora",
+0.12728536056
+],
+[
+"K'Sante",
+0.100730858564
+],
+[
+"Gnar",
+0.084198417283
+],
+[
+"Ahri",
+0.07068838848
+],
+[
+"Jayce",
+0.068681117264
+],
+[
+"Ryze",
+0.064197876022
+],
+[
+"Renekton",
+0.054315639513
+],
+[
+"Taliyah",
+0.051893705446
+],
+[
+"Azir",
+0.038671794628
+],
+[
+"Yone",
+0.03029968612
+]
+],
+"actualP": 0.068681117264,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 18,
+"team": "340",
+"enemy": "47351",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard",
+"Jayce"
+],
+"enemyPicks": [
+"Ashe",
+"Seraphine",
+"Annie",
+"Naafiri"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1
+},
+"actual": "Ryze",
+"top": [
+[
+"Aurora",
+0.160291698538
+],
+[
+"Ahri",
+0.127847100867
+],
+[
+"Ryze",
+0.112559058796
+],
+[
+"Taliyah",
+0.092407045358
+],
+[
+"Azir",
+0.069918927862
+],
+[
+"Yone",
+0.0546237662
+],
+[
+"Akali",
+0.050745340896
+],
+[
+"Sylas",
+0.048189244299
+],
+[
+"Galio",
+0.038754748842
+],
+[
+"Syndra",
+0.028170313231
+]
+],
+"actualP": 0.112559058796,
+"actualRank": 2
+},
+{
+"kind": "pick",
+"index": 19,
+"team": "47351",
+"enemy": "340",
+"number": 2,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Ziggs"
+],
+"ownPicks": [
+"Ashe",
+"Seraphine",
+"Annie",
+"Naafiri"
+],
+"enemyPicks": [
+"Jarvan IV",
+"Caitlyn",
+"Bard",
+"Jayce",
+"Ryze"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 1,
+"Karma": 1,
+"Shen": 1,
+"Nocturne": 1
+},
+"actual": "Yorick",
+"top": [
+[
+"Gnar",
+0.230516447763
+],
+[
+"Renekton",
+0.212305968704
+],
+[
+"K'Sante",
+0.193178561169
+],
+[
+"Ornn",
+0.079479473602
+],
+[
+"Aurora",
+0.034765208863
+],
+[
+"Vayne",
+0.023140008087
+],
+[
+"Gwen",
+0.020373693676
+],
+[
+"Gragas",
+0.018868704423
+],
+[
+"Jax",
+0.017038186258
+],
+[
+"Olaf",
+0.015760976446
+]
+],
+"actualP": 0.014313970473,
+"actualRank": 10
+},
+{
+"kind": "ban",
+"index": 0,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Ziggs",
+"top": [
+[
+"Varus",
+0.228256524335
+],
+[
+"Orianna",
+0.206167843927
+],
+[
+"Nautilus",
+0.130798532584
+],
+[
+"Nocturne",
+0.09322342988
+],
+[
+"Karma",
+0.048561472964
+],
+[
+"Vi",
+0.044098031962
+],
+[
+"Pantheon",
+0.039861023763
+],
+[
+"Anivia",
+0.032061353279
+],
+[
+"Ziggs",
+0.028577703099
+],
+[
+"Azir",
+0.020450540916
+]
+],
+"actualP": 0.028577703099,
+"actualRank": 8
+},
+{
+"kind": "ban",
+"index": 1,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Orianna",
+"top": [
+[
+"Karma",
+0.30714960071
+],
+[
+"Orianna",
+0.211563842898
+],
+[
+"Varus",
+0.153907929579
+],
+[
+"Nocturne",
+0.06743954485
+],
+[
+"Ambessa",
+0.054575252983
+],
+[
+"Pantheon",
+0.04046851452
+],
+[
+"Nautilus",
+0.039492480988
+],
+[
+"Azir",
+0.017717843498
+],
+[
+"Anivia",
+0.011999650591
+],
+[
+"Vi",
+0.011912729069
+]
+],
+"actualP": 0.211563842898,
+"actualRank": 1
+},
+{
+"kind": "ban",
+"index": 2,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Nocturne",
+"top": [
+[
+"Varus",
+0.298275329792
+],
+[
+"Nautilus",
+0.170921622312
+],
+[
+"Nocturne",
+0.121820173039
+],
+[
+"Karma",
+0.063457942356
+],
+[
+"Vi",
+0.057625318991
+],
+[
+"Pantheon",
+0.0520885878
+],
+[
+"Anivia",
+0.041896330239
+],
+[
+"Azir",
+0.026723844384
+],
+[
+"Akali",
+0.012824056937
+],
+[
+"Ezreal",
+0.012588838674
+]
+],
+"actualP": 0.121820173039,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 3,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Karma",
+"top": [
+[
+"Karma",
+0.42600699572
+],
+[
+"Varus",
+0.21346553779
+],
+[
+"Ambessa",
+0.075694187817
+],
+[
+"Pantheon",
+0.056128577904
+],
+[
+"Nautilus",
+0.054774849586
+],
+[
+"Azir",
+0.0245741009
+],
+[
+"Anivia",
+0.016643144208
+],
+[
+"Vi",
+0.016522586745
+],
+[
+"Akali",
+0.013113646888
+],
+[
+"Ezreal",
+0.012591477112
+]
+],
+"actualP": 0.42600699572,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 4,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Varus",
+"top": [
+[
+"Varus",
+0.366106932228
+],
+[
+"Nautilus",
+0.20979137242
+],
+[
+"Vi",
+0.070730049211
+],
+[
+"Pantheon",
+0.06393419495
+],
+[
+"Anivia",
+0.051424088429
+],
+[
+"Azir",
+0.032801186379
+],
+[
+"Akali",
+0.015740410536
+],
+[
+"Ezreal",
+0.01545170065
+],
+[
+"Ambessa",
+0.015339664506
+],
+[
+"Taliyah",
+0.014587871856
+]
+],
+"actualP": 0.366106932228,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 5,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Anivia",
+"top": [
+[
+"Ambessa",
+0.209954011422
+],
+[
+"Pantheon",
+0.155684609694
+],
+[
+"Nautilus",
+0.151929754809
+],
+[
+"Azir",
+0.068161522169
+],
+[
+"Anivia",
+0.046163318345
+],
+[
+"Vi",
+0.045828926451
+],
+[
+"Akali",
+0.036373503011
+],
+[
+"Ezreal",
+0.03492515351
+],
+[
+"Neeko",
+0.021186753011
+],
+[
+"Taliyah",
+0.020193704792
+]
+],
+"actualP": 0.046163318345,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 6,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Lulu",
+"top": [
+[
+"Ezreal",
+0.14874113545
+],
+[
+"Pantheon",
+0.102529277166
+],
+[
+"Lulu",
+0.075027047682
+],
+[
+"Jhin",
+0.056262285111
+],
+[
+"Vi",
+0.05576293972
+],
+[
+"Neeko",
+0.048371842579
+],
+[
+"Azir",
+0.046167449165
+],
+[
+"Yunara",
+0.041424255903
+],
+[
+"Aurora",
+0.036240793059
+],
+[
+"Nautilus",
+0.033976854718
+]
+],
+"actualP": 0.075027047682,
+"actualRank": 2
+},
+{
+"kind": "pick",
+"index": 7,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [
+"Lulu"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Twisted Fate",
+"top": [
+[
+"Ezreal",
+0.124331041317
+],
+[
+"Pantheon",
+0.080537374833
+],
+[
+"Vi",
+0.078366866016
+],
+[
+"Yunara",
+0.075288131292
+],
+[
+"Neeko",
+0.066779901618
+],
+[
+"Azir",
+0.05509045639
+],
+[
+"Nautilus",
+0.036774884655
+],
+[
+"Wukong",
+0.035139848906
+],
+[
+"Renekton",
+0.034199250469
+],
+[
+"Aurora",
+0.033495578316
+]
+],
+"actualP": 0.004487198765,
+"actualRank": 32
+},
+{
+"kind": "pick",
+"index": 8,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Twisted Fate"
+],
+"enemyPicks": [
+"Lulu"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Nautilus",
+"top": [
+[
+"Ezreal",
+0.14716406108
+],
+[
+"Pantheon",
+0.095955281186
+],
+[
+"Vi",
+0.094690795565
+],
+[
+"Yunara",
+0.090146940716
+],
+[
+"Neeko",
+0.077739618015
+],
+[
+"Nautilus",
+0.044387922002
+],
+[
+"Wukong",
+0.042445610949
+],
+[
+"Renekton",
+0.036700030915
+],
+[
+"Jhin",
+0.036193592576
+],
+[
+"K'Sante",
+0.035231266938
+]
+],
+"actualP": 0.044387922002,
+"actualRank": 5
+},
+{
+"kind": "pick",
+"index": 9,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Lulu"
+],
+"enemyPicks": [
+"Twisted Fate",
+"Nautilus"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Sylas",
+"top": [
+[
+"Ezreal",
+0.160512133769
+],
+[
+"Yunara",
+0.14830707646
+],
+[
+"Pantheon",
+0.104815125324
+],
+[
+"Vi",
+0.062720329373
+],
+[
+"Jhin",
+0.060766028185
+],
+[
+"Azir",
+0.051922851997
+],
+[
+"Aurora",
+0.039888300432
+],
+[
+"Ambessa",
+0.033797437437
+],
+[
+"Wukong",
+0.030271087691
+],
+[
+"K'Sante",
+0.028472218236
+]
+],
+"actualP": 0.002492369356,
+"actualRank": 32
+},
+{
+"kind": "pick",
+"index": 10,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Lulu",
+"Sylas"
+],
+"enemyPicks": [
+"Twisted Fate",
+"Nautilus"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Sivir",
+"top": [
+[
+"Ezreal",
+0.194757018621
+],
+[
+"Yunara",
+0.181629143271
+],
+[
+"Pantheon",
+0.113950370101
+],
+[
+"Jhin",
+0.074110055653
+],
+[
+"Vi",
+0.069598906805
+],
+[
+"Ambessa",
+0.038184951834
+],
+[
+"Wukong",
+0.03348385843
+],
+[
+"K'Sante",
+0.033156171039
+],
+[
+"Ornn",
+0.024451194658
+],
+[
+"Aphelios",
+0.022967306757
+]
+],
+"actualP": 0.012220790244,
+"actualRank": 15
+},
+{
+"kind": "pick",
+"index": 11,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Twisted Fate",
+"Nautilus"
+],
+"enemyPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Senna",
+"top": [
+[
+"Ezreal",
+0.178270428255
+],
+[
+"Vi",
+0.114705781788
+],
+[
+"Yunara",
+0.107214733167
+],
+[
+"Pantheon",
+0.105272151531
+],
+[
+"Wukong",
+0.051417426143
+],
+[
+"Renekton",
+0.044151674608
+],
+[
+"Jhin",
+0.043843905919
+],
+[
+"K'Sante",
+0.042012649395
+],
+[
+"Ambessa",
+0.038576145365
+],
+[
+"Gnar",
+0.037593550126
+]
+],
+"actualP": 0.027058945697,
+"actualRank": 11
+},
+{
+"kind": "ban",
+"index": 12,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna"
+],
+"enemyPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Nasus",
+"top": [
+[
+"Ambessa",
+0.354481939406
+],
+[
+"Pantheon",
+0.089218011099
+],
+[
+"Wukong",
+0.079139348188
+],
+[
+"Vi",
+0.065010335148
+],
+[
+"Vayne",
+0.054848848607
+],
+[
+"Gnar",
+0.053182265878
+],
+[
+"Gwen",
+0.033976755722
+],
+[
+"Dr. Mundo",
+0.027356117103
+],
+[
+"Skarner",
+0.02392023498
+],
+[
+"Renekton",
+0.023778075095
+]
+],
+"actualP": 0.000309205249,
+"actualRank": 51
+},
+{
+"kind": "ban",
+"index": 13,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"enemyPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Vayne",
+"top": [
+[
+"Wukong",
+0.236452603199
+],
+[
+"Vi",
+0.206902665076
+],
+[
+"Gnar",
+0.077250666996
+],
+[
+"Pantheon",
+0.075996978686
+],
+[
+"Renekton",
+0.054662484386
+],
+[
+"Gwen",
+0.049806099217
+],
+[
+"Ambessa",
+0.045661749697
+],
+[
+"Skarner",
+0.033471688004
+],
+[
+"Aurora",
+0.030903740717
+],
+[
+"Vayne",
+0.017897644645
+]
+],
+"actualP": 0.017897644645,
+"actualRank": 9
+},
+{
+"kind": "ban",
+"index": 14,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna"
+],
+"enemyPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Gnar",
+"top": [
+[
+"Ambessa",
+0.375175912599
+],
+[
+"Pantheon",
+0.094426386829
+],
+[
+"Wukong",
+0.08375935098
+],
+[
+"Vi",
+0.068805513359
+],
+[
+"Gnar",
+0.056286944177
+],
+[
+"Gwen",
+0.035960253311
+],
+[
+"Dr. Mundo",
+0.028953114555
+],
+[
+"Skarner",
+0.025316652249
+],
+[
+"Renekton",
+0.025166193342
+],
+[
+"Ornn",
+0.019438805377
+]
+],
+"actualP": 0.056286944177,
+"actualRank": 4
+},
+{
+"kind": "ban",
+"index": 15,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Gnar",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"enemyPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Renekton",
+"top": [
+[
+"Wukong",
+0.261316419299
+],
+[
+"Vi",
+0.228659202096
+],
+[
+"Pantheon",
+0.083988326113
+],
+[
+"Renekton",
+0.060410435312
+],
+[
+"Gwen",
+0.055043384301
+],
+[
+"Ambessa",
+0.05046324197
+],
+[
+"Skarner",
+0.036991352765
+],
+[
+"Aurora",
+0.034153376862
+],
+[
+"Ornn",
+0.019560387179
+],
+[
+"Dr. Mundo",
+0.017052165984
+]
+],
+"actualP": 0.060410435312,
+"actualRank": 3
+},
+{
+"kind": "pick",
+"index": 16,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Gnar",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna"
+],
+"enemyPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Ambessa",
+"top": [
+[
+"K'Sante",
+0.142947099877
+],
+[
+"Wukong",
+0.105768778257
+],
+[
+"Sejuani",
+0.104168855341
+],
+[
+"Vi",
+0.093132483407
+],
+[
+"Ambessa",
+0.073867248327
+],
+[
+"Skarner",
+0.070077966941
+],
+[
+"Pantheon",
+0.054281322075
+],
+[
+"Ornn",
+0.033543579688
+],
+[
+"Dr. Mundo",
+0.032184832806
+],
+[
+"Aurora",
+0.031849863469
+]
+],
+"actualP": 0.073867248327,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 17,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Gnar",
+"Jarvan IV",
+"Jayce",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Lulu",
+"Sylas",
+"Sivir"
+],
+"enemyPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna",
+"Ambessa"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "K'Sante",
+"top": [
+[
+"K'Sante",
+0.151707162852
+],
+[
+"Wukong",
+0.08771429678
+],
+[
+"Pantheon",
+0.074652515272
+],
+[
+"Vi",
+0.071961820363
+],
+[
+"Dr. Mundo",
+0.068248500157
+],
+[
+"Skarner",
+0.052675026598
+],
+[
+"Sejuani",
+0.047371544492
+],
+[
+"Ornn",
+0.042635821668
+],
+[
+"Aurora",
+0.040702583569
+],
+[
+"Zaahen",
+0.03658386449
+]
+],
+"actualP": 0.151707162852,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 18,
+"team": "340",
+"enemy": "47351",
+"number": 3,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Gnar",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Lulu",
+"Sylas",
+"Sivir",
+"K'Sante"
+],
+"enemyPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna",
+"Ambessa"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 1,
+"Varus": 1,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 1
+},
+"actual": "Shyvana",
+"top": [
+[
+"Wukong",
+0.161533801409
+],
+[
+"Pantheon",
+0.13777315181
+],
+[
+"Vi",
+0.133088501338
+],
+[
+"Dr. Mundo",
+0.113628370215
+],
+[
+"Skarner",
+0.097817592867
+],
+[
+"Sejuani",
+0.08797120433
+],
+[
+"Trundle",
+0.053876195166
+],
+[
+"Zaahen",
+0.037896489218
+],
+[
+"Kha'Zix",
+0.016836836109
+],
+[
+"Maokai",
+0.012827585242
+]
+],
+"actualP": 0.000280559473,
+"actualRank": 61
+},
+{
+"kind": "pick",
+"index": 19,
+"team": "47351",
+"enemy": "340",
+"number": 3,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Gnar",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Twisted Fate",
+"Nautilus",
+"Senna",
+"Ambessa"
+],
+"enemyPicks": [
+"Lulu",
+"Sylas",
+"Sivir",
+"K'Sante",
+"Shyvana"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 2,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 1,
+"Twisted Fate": 1,
+"Hwei": 1
+},
+"actual": "Hwei",
+"top": [
+[
+"Wukong",
+0.176627897536
+],
+[
+"Sejuani",
+0.174912049735
+],
+[
+"Vi",
+0.156141135913
+],
+[
+"Skarner",
+0.118548039216
+],
+[
+"Pantheon",
+0.091237634423
+],
+[
+"Dr. Mundo",
+0.088156201876
+],
+[
+"Zaahen",
+0.032746006102
+],
+[
+"Trundle",
+0.028056972726
+],
+[
+"Malphite",
+0.015484088664
+],
+[
+"Maokai",
+0.013280779385
+]
+],
+"actualP": 0.000766493668,
+"actualRank": 42
+},
+{
+"kind": "ban",
+"index": 0,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Anivia",
+"top": [
+[
+"Karma",
+0.447354380012
+],
+[
+"Orianna",
+0.30813652876
+],
+[
+"Varus",
+0.094525601494
+],
+[
+"Nocturne",
+0.041419331407
+],
+[
+"Pantheon",
+0.024854539249
+],
+[
+"Anivia",
+0.017477138951
+],
+[
+"Azir",
+0.010881764302
+],
+[
+"Vi",
+0.007316438365
+],
+[
+"Akali",
+0.005806910908
+],
+[
+"Ezreal",
+0.005575686642
+]
+],
+"actualP": 0.017477138951,
+"actualRank": 5
+},
+{
+"kind": "ban",
+"index": 1,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Orianna",
+"top": [
+[
+"Varus",
+0.414655981775
+],
+[
+"Nocturne",
+0.169351798175
+],
+[
+"Orianna",
+0.15793281594
+],
+[
+"Ziggs",
+0.051914903943
+],
+[
+"Karma",
+0.037200030933
+],
+[
+"Vi",
+0.033780856571
+],
+[
+"Pantheon",
+0.030535138794
+],
+[
+"Azir",
+0.01566593244
+],
+[
+"Renekton",
+0.014231553057
+],
+[
+"Akali",
+0.007517661257
+]
+],
+"actualP": 0.15793281594,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 2,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Nasus",
+"top": [
+[
+"Karma",
+0.663350306188
+],
+[
+"Varus",
+0.140165357701
+],
+[
+"Nocturne",
+0.06141780968
+],
+[
+"Pantheon",
+0.036855045928
+],
+[
+"Azir",
+0.016135801959
+],
+[
+"Vi",
+0.010849031208
+],
+[
+"Akali",
+0.008610659247
+],
+[
+"Ezreal",
+0.008267793067
+],
+[
+"Ziggs",
+0.005378851107
+],
+[
+"Neeko",
+0.005015516671
+]
+],
+"actualP": 5.0188223e-05,
+"actualRank": 59
+},
+{
+"kind": "ban",
+"index": 3,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Varus",
+"top": [
+[
+"Varus",
+0.492436248807
+],
+[
+"Nocturne",
+0.201118440075
+],
+[
+"Ziggs",
+0.061652988691
+],
+[
+"Karma",
+0.044177931812
+],
+[
+"Vi",
+0.040117396161
+],
+[
+"Pantheon",
+0.036262853704
+],
+[
+"Azir",
+0.018604513968
+],
+[
+"Renekton",
+0.016901076821
+],
+[
+"Akali",
+0.008927807802
+],
+[
+"Ezreal",
+0.008764054362
+]
+],
+"actualP": 0.492436248807,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 4,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Shen",
+"top": [
+[
+"Karma",
+0.771530937834
+],
+[
+"Nocturne",
+0.071433961604
+],
+[
+"Pantheon",
+0.04286544814
+],
+[
+"Azir",
+0.018767264147
+],
+[
+"Vi",
+0.012618315156
+],
+[
+"Akali",
+0.010014904556
+],
+[
+"Ezreal",
+0.009616123003
+],
+[
+"Ziggs",
+0.006256046014
+],
+[
+"Neeko",
+0.005833458196
+],
+[
+"Taliyah",
+0.005560037098
+]
+],
+"actualP": 0.00067035364,
+"actualRank": 30
+},
+{
+"kind": "ban",
+"index": 5,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Ziggs",
+"top": [
+[
+"Nocturne",
+0.39641493196
+],
+[
+"Ziggs",
+0.121521255376
+],
+[
+"Karma",
+0.087077007095
+],
+[
+"Vi",
+0.079073479605
+],
+[
+"Pantheon",
+0.071475975442
+],
+[
+"Azir",
+0.036670467094
+],
+[
+"Renekton",
+0.033312903657
+],
+[
+"Akali",
+0.017597174686
+],
+[
+"Ezreal",
+0.017274408117
+],
+[
+"Taliyah",
+0.016308680689
+]
+],
+"actualP": 0.121521255376,
+"actualRank": 1
+},
+{
+"kind": "pick",
+"index": 6,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Karma",
+"top": [
+[
+"Ezreal",
+0.128557507114
+],
+[
+"Pantheon",
+0.083275134097
+],
+[
+"Vi",
+0.081030841765
+],
+[
+"Yunara",
+0.077847449613
+],
+[
+"Neeko",
+0.069049994164
+],
+[
+"Nocturne",
+0.059000210855
+],
+[
+"Azir",
+0.056963182036
+],
+[
+"Karma",
+0.044705961457
+],
+[
+"Wukong",
+0.036334380601
+],
+[
+"Renekton",
+0.035361807791
+]
+],
+"actualP": 0.044705961457,
+"actualRank": 7
+},
+{
+"kind": "pick",
+"index": 7,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [
+"Karma"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Ezreal",
+"top": [
+[
+"Ezreal",
+0.175742901663
+],
+[
+"Pantheon",
+0.121141959957
+],
+[
+"Jhin",
+0.066475875753
+],
+[
+"Vi",
+0.065885881549
+],
+[
+"Neeko",
+0.057153039392
+],
+[
+"Azir",
+0.054548470765
+],
+[
+"Yunara",
+0.048944220505
+],
+[
+"Nocturne",
+0.048835813134
+],
+[
+"Aurora",
+0.042819776193
+],
+[
+"Wukong",
+0.031798897071
+]
+],
+"actualP": 0.175742901663,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 8,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Ezreal"
+],
+"enemyPicks": [
+"Karma"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Nocturne",
+"top": [
+[
+"Pantheon",
+0.188176994794
+],
+[
+"Vi",
+0.102354841748
+],
+[
+"Neeko",
+0.087846829016
+],
+[
+"Azir",
+0.084531642512
+],
+[
+"Nocturne",
+0.075913493006
+],
+[
+"Aurora",
+0.059457503886
+],
+[
+"Wukong",
+0.049367028827
+],
+[
+"Taliyah",
+0.041113732974
+],
+[
+"Skarner",
+0.025747165654
+],
+[
+"Rakan",
+0.023489985329
+]
+],
+"actualP": 0.075913493006,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 9,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Karma"
+],
+"enemyPicks": [
+"Ezreal",
+"Nocturne"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Wukong",
+"top": [
+[
+"Vi",
+0.126301957255
+],
+[
+"Yunara",
+0.118789179741
+],
+[
+"Pantheon",
+0.117977619596
+],
+[
+"Azir",
+0.088797955789
+],
+[
+"Wukong",
+0.056627004848
+],
+[
+"Renekton",
+0.052650156339
+],
+[
+"Aurora",
+0.05197750394
+],
+[
+"Jhin",
+0.048782246298
+],
+[
+"Taliyah",
+0.04588005569
+],
+[
+"Gnar",
+0.038068304452
+]
+],
+"actualP": 0.056627004848,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 10,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Karma",
+"Wukong"
+],
+"enemyPicks": [
+"Ezreal",
+"Nocturne"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Aurora",
+"top": [
+[
+"Yunara",
+0.192148289303
+],
+[
+"Azir",
+0.143635769988
+],
+[
+"Renekton",
+0.085164637841
+],
+[
+"Aurora",
+0.084076584131
+],
+[
+"Jhin",
+0.078908072225
+],
+[
+"Taliyah",
+0.073925374699
+],
+[
+"Gnar",
+0.061577658783
+],
+[
+"Ornn",
+0.047692235903
+],
+[
+"Kai'Sa",
+0.029607296161
+],
+[
+"Akali",
+0.021990143733
+]
+],
+"actualP": 0.084076584131,
+"actualRank": 3
+},
+{
+"kind": "pick",
+"index": 11,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Ezreal",
+"Nocturne"
+],
+"enemyPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Neeko",
+"top": [
+[
+"Neeko",
+0.19223614517
+],
+[
+"Azir",
+0.184981487475
+],
+[
+"Taliyah",
+0.089620183709
+],
+[
+"Akali",
+0.053580373244
+],
+[
+"Rakan",
+0.051403383371
+],
+[
+"Ornn",
+0.047307965898
+],
+[
+"Yone",
+0.038504548461
+],
+[
+"Ahri",
+0.037975225856
+],
+[
+"Gnar",
+0.037577604631
+],
+[
+"Renekton",
+0.032194739228
+]
+],
+"actualP": 0.19223614517,
+"actualRank": 0
+},
+{
+"kind": "ban",
+"index": 12,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko"
+],
+"enemyPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Jhin",
+"top": [
+[
+"Renekton",
+0.251519468863
+],
+[
+"Vayne",
+0.141125461808
+],
+[
+"Gnar",
+0.111141024285
+],
+[
+"Gwen",
+0.095891342786
+],
+[
+"Yunara",
+0.047386145718
+],
+[
+"Akali",
+0.044362450917
+],
+[
+"Taliyah",
+0.037420966298
+],
+[
+"Jhin",
+0.035496135287
+],
+[
+"Ornn",
+0.032692258114
+],
+[
+"Azir",
+0.032235339562
+]
+],
+"actualP": 0.035496135287,
+"actualRank": 7
+},
+{
+"kind": "ban",
+"index": 13,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"enemyPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Ahri",
+"top": [
+[
+"Gnar",
+0.201052953998
+],
+[
+"Akali",
+0.152136406331
+],
+[
+"Azir",
+0.12340051943
+],
+[
+"Taliyah",
+0.103768910179
+],
+[
+"LeBlanc",
+0.055657949739
+],
+[
+"Gwen",
+0.052141317664
+],
+[
+"Renekton",
+0.037566542982
+],
+[
+"Syndra",
+0.035268171032
+],
+[
+"Ahri",
+0.030255072964
+],
+[
+"Vayne",
+0.029809513254
+]
+],
+"actualP": 0.030255072964,
+"actualRank": 8
+},
+{
+"kind": "ban",
+"index": 14,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ahri",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko"
+],
+"enemyPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Miss Fortune",
+"top": [
+[
+"Renekton",
+0.262345088759
+],
+[
+"Vayne",
+0.147199626223
+],
+[
+"Gnar",
+0.115924632048
+],
+[
+"Gwen",
+0.1000185908
+],
+[
+"Yunara",
+0.049425687247
+],
+[
+"Akali",
+0.046271849953
+],
+[
+"Taliyah",
+0.03903159771
+],
+[
+"Ornn",
+0.034099361753
+],
+[
+"Azir",
+0.033622777023
+],
+[
+"Kai'Sa",
+0.020828147339
+]
+],
+"actualP": 0.008354356025,
+"actualRank": 15
+},
+{
+"kind": "ban",
+"index": 15,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ahri",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Miss Fortune",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"enemyPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Gnar",
+"top": [
+[
+"Gnar",
+0.207772144255
+],
+[
+"Akali",
+0.157220805435
+],
+[
+"Azir",
+0.127524565117
+],
+[
+"Taliyah",
+0.107236867433
+],
+[
+"LeBlanc",
+0.057518038567
+],
+[
+"Gwen",
+0.053883880639
+],
+[
+"Renekton",
+0.038822016948
+],
+[
+"Syndra",
+0.036446833401
+],
+[
+"Vayne",
+0.030805747267
+],
+[
+"Ornn",
+0.029397115396
+]
+],
+"actualP": 0.207772144255,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 16,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ahri",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Miss Fortune",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko"
+],
+"enemyPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Taliyah",
+"top": [
+[
+"Renekton",
+0.133992338649
+],
+[
+"Taliyah",
+0.119767913129
+],
+[
+"Azir",
+0.090497488528
+],
+[
+"Akali",
+0.087296092582
+],
+[
+"Yone",
+0.07204620775
+],
+[
+"Ornn",
+0.065712115153
+],
+[
+"Galio",
+0.061274576868
+],
+[
+"Syndra",
+0.038997942354
+],
+[
+"LeBlanc",
+0.031432958906
+],
+[
+"Jax",
+0.030996933
+]
+],
+"actualP": 0.119767913129,
+"actualRank": 1
+},
+{
+"kind": "pick",
+"index": 17,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ahri",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Miss Fortune",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Ziggs"
+],
+"ownPicks": [
+"Karma",
+"Wukong",
+"Aurora"
+],
+"enemyPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko",
+"Taliyah"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Yunara",
+"top": [
+[
+"Renekton",
+0.341568590299
+],
+[
+"Yunara",
+0.091977753887
+],
+[
+"Ornn",
+0.068328869342
+],
+[
+"Kai'Sa",
+0.06477875633
+],
+[
+"Vayne",
+0.054571433853
+],
+[
+"Gwen",
+0.033858443289
+],
+[
+"Jax",
+0.032782799602
+],
+[
+"Xayah",
+0.032270428978
+],
+[
+"Galio",
+0.030750554726
+],
+[
+"Azir",
+0.023155295823
+]
+],
+"actualP": 0.091977753887,
+"actualRank": 1
+},
+{
+"kind": "pick",
+"index": 18,
+"team": "47351",
+"enemy": "340",
+"number": 4,
+"unavailable": [
+"Ahri",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Miss Fortune",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Karma",
+"Wukong",
+"Aurora",
+"Yunara"
+],
+"enemyPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko",
+"Taliyah"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 1,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 1,
+"Nasus": 1,
+"Gnar": 1
+},
+"actual": "Renekton",
+"top": [
+[
+"Renekton",
+0.399938975662
+],
+[
+"Ornn",
+0.087548433888
+],
+[
+"Vayne",
+0.057490947049
+],
+[
+"Galio",
+0.048474650252
+],
+[
+"Gwen",
+0.040246450979
+],
+[
+"Azir",
+0.038971649107
+],
+[
+"Jax",
+0.037086689527
+],
+[
+"Akali",
+0.028716528352
+],
+[
+"Yone",
+0.028078707411
+],
+[
+"Aatrox",
+0.025003921255
+]
+],
+"actualP": 0.399938975662,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 19,
+"team": "340",
+"enemy": "47351",
+"number": 4,
+"unavailable": [
+"Ahri",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Miss Fortune",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shen",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Ezreal",
+"Nocturne",
+"Neeko",
+"Taliyah"
+],
+"enemyPicks": [
+"Karma",
+"Wukong",
+"Aurora",
+"Yunara",
+"Renekton"
+],
+"seriesBans": {
+"Orianna": 1,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 2,
+"Varus": 2,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1
+},
+"actual": "Quinn",
+"top": [
+[
+"Ornn",
+0.195590238667
+],
+[
+"Kennen",
+0.13665099663
+],
+[
+"Jax",
+0.092245002056
+],
+[
+"Vayne",
+0.061381449177
+],
+[
+"Aatrox",
+0.059301633462
+],
+[
+"Gwen",
+0.05712344576
+],
+[
+"Irelia",
+0.0532185982
+],
+[
+"Kai'Sa",
+0.04482876354
+],
+[
+"Olaf",
+0.042509218764
+],
+[
+"Zaahen",
+0.033551532084
+]
+],
+"actualP": 0.006195363007,
+"actualRank": 23
+},
+{
+"kind": "ban",
+"index": 0,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Nasus",
+"top": [
+[
+"Orianna",
+0.594021877814
+],
+[
+"Varus",
+0.182225312679
+],
+[
+"Anivia",
+0.079899282388
+],
+[
+"Pantheon",
+0.047914280519
+],
+[
+"Azir",
+0.020977733767
+],
+[
+"Vi",
+0.014104541497
+],
+[
+"Akali",
+0.0111944927
+],
+[
+"Ziggs",
+0.006992903531
+],
+[
+"Gnar",
+0.004681789725
+],
+[
+"Dr. Mundo",
+0.004388935514
+]
+],
+"actualP": 0.000154733063,
+"actualRank": 43
+},
+{
+"kind": "ban",
+"index": 1,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Ziggs",
+"top": [
+[
+"Varus",
+0.60573839619
+],
+[
+"Orianna",
+0.230711661807
+],
+[
+"Ziggs",
+0.075838410719
+],
+[
+"Vi",
+0.020809159595
+],
+[
+"Pantheon",
+0.018809782845
+],
+[
+"Anivia",
+0.015129242452
+],
+[
+"Azir",
+0.009650284849
+],
+[
+"Akali",
+0.004630913149
+],
+[
+"Skarner",
+0.001774617638
+],
+[
+"Poppy",
+0.001524398282
+]
+],
+"actualP": 0.075838410719,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 2,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Anivia",
+"top": [
+[
+"Orianna",
+0.598298296613
+],
+[
+"Varus",
+0.183537169669
+],
+[
+"Anivia",
+0.08047448476
+],
+[
+"Pantheon",
+0.048259219885
+],
+[
+"Azir",
+0.021128754426
+],
+[
+"Vi",
+0.014206081404
+],
+[
+"Akali",
+0.011275082895
+],
+[
+"Gnar",
+0.004715494365
+],
+[
+"Dr. Mundo",
+0.004420531869
+],
+[
+"Poppy",
+0.002776917477
+]
+],
+"actualP": 0.08047448476,
+"actualRank": 2
+},
+{
+"kind": "ban",
+"index": 3,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Orianna",
+"top": [
+[
+"Varus",
+0.666355161401
+],
+[
+"Orianna",
+0.253799177347
+],
+[
+"Vi",
+0.022891550194
+],
+[
+"Pantheon",
+0.020692094083
+],
+[
+"Azir",
+0.0106159972
+],
+[
+"Akali",
+0.005094332633
+],
+[
+"Skarner",
+0.00195220516
+],
+[
+"Poppy",
+0.001676946137
+],
+[
+"Gwen",
+0.001669127293
+],
+[
+"Dr. Mundo",
+0.001271500643
+]
+],
+"actualP": 0.253799177347,
+"actualRank": 1
+},
+{
+"kind": "ban",
+"index": 4,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Vayne",
+"top": [
+[
+"Varus",
+0.571362446975
+],
+[
+"Pantheon",
+0.150233906365
+],
+[
+"Azir",
+0.065775106219
+],
+[
+"Vi",
+0.044224401235
+],
+[
+"Akali",
+0.035100023415
+],
+[
+"Gnar",
+0.014679622684
+],
+[
+"Dr. Mundo",
+0.013761386374
+],
+[
+"Poppy",
+0.008644714135
+],
+[
+"Skarner",
+0.008490481207
+],
+[
+"LeBlanc",
+0.008436149262
+]
+],
+"actualP": 0.002541007975,
+"actualRank": 20
+},
+{
+"kind": "ban",
+"index": 5,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Varus",
+"top": [
+[
+"Varus",
+0.894397124247
+],
+[
+"Vi",
+0.030725561756
+],
+[
+"Pantheon",
+0.027773401505
+],
+[
+"Azir",
+0.014249034024
+],
+[
+"Akali",
+0.006837729669
+],
+[
+"Skarner",
+0.002620294374
+],
+[
+"Poppy",
+0.002250835424
+],
+[
+"Gwen",
+0.002240340794
+],
+[
+"Dr. Mundo",
+0.001706637217
+],
+[
+"LeBlanc",
+0.001670603644
+]
+],
+"actualP": 0.894397124247,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 6,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Gnar",
+"top": [
+[
+"Pantheon",
+0.170971334495
+],
+[
+"Vi",
+0.166363600634
+],
+[
+"Azir",
+0.116950532177
+],
+[
+"Jhin",
+0.064662591747
+],
+[
+"Gnar",
+0.053159176281
+],
+[
+"Rakan",
+0.052742694661
+],
+[
+"Skarner",
+0.043407118733
+],
+[
+"Ornn",
+0.041548903169
+],
+[
+"Sejuani",
+0.025270215224
+],
+[
+"Kai'Sa",
+0.024759627004
+]
+],
+"actualP": 0.053159176281,
+"actualRank": 4
+},
+{
+"kind": "pick",
+"index": 7,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [],
+"enemyPicks": [
+"Gnar"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Kalista",
+"top": [
+[
+"Pantheon",
+0.223312039807
+],
+[
+"Jhin",
+0.122541053634
+],
+[
+"Vi",
+0.121453463428
+],
+[
+"Azir",
+0.100554178579
+],
+[
+"Ornn",
+0.041427444796
+],
+[
+"Skarner",
+0.030532784899
+],
+[
+"Rakan",
+0.027948484095
+],
+[
+"Kai'Sa",
+0.026332593604
+],
+[
+"Akali",
+0.024092417621
+],
+[
+"Yone",
+0.021113403716
+]
+],
+"actualP": 0.004192419606,
+"actualRank": 25
+},
+{
+"kind": "pick",
+"index": 8,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Kalista"
+],
+"enemyPicks": [
+"Gnar"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Renata Glasc",
+"top": [
+[
+"Pantheon",
+0.241768256983
+],
+[
+"Renata Glasc",
+0.143181327626
+],
+[
+"Vi",
+0.131508599256
+],
+[
+"Azir",
+0.10864461359
+],
+[
+"Skarner",
+0.033086681059
+],
+[
+"Rakan",
+0.030156557251
+],
+[
+"Akali",
+0.030093857223
+],
+[
+"Ornn",
+0.026728208122
+],
+[
+"Shen",
+0.026684691541
+],
+[
+"Yone",
+0.022578917903
+]
+],
+"actualP": 0.143181327626,
+"actualRank": 1
+},
+{
+"kind": "pick",
+"index": 9,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Gnar"
+],
+"enemyPicks": [
+"Kalista",
+"Renata Glasc"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Jhin",
+"top": [
+[
+"Pantheon",
+0.208685247759
+],
+[
+"Vi",
+0.203191065565
+],
+[
+"Azir",
+0.14332953589
+],
+[
+"Rakan",
+0.063325334302
+],
+[
+"Skarner",
+0.053725102363
+],
+[
+"Jhin",
+0.051539222972
+],
+[
+"Sejuani",
+0.030982743008
+],
+[
+"Kai'Sa",
+0.01971303263
+],
+[
+"Akali",
+0.019523270131
+],
+[
+"Yone",
+0.019519628181
+]
+],
+"actualP": 0.051539222972,
+"actualRank": 5
+},
+{
+"kind": "pick",
+"index": 10,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Gnar",
+"Jhin"
+],
+"enemyPicks": [
+"Kalista",
+"Renata Glasc"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Alistar",
+"top": [
+[
+"Pantheon",
+0.237844915313
+],
+[
+"Vi",
+0.231602060902
+],
+[
+"Azir",
+0.162929490505
+],
+[
+"Rakan",
+0.072020292351
+],
+[
+"Skarner",
+0.06126726984
+],
+[
+"Sejuani",
+0.035332237497
+],
+[
+"Yone",
+0.022013922125
+],
+[
+"Akali",
+0.021906835844
+],
+[
+"Alistar",
+0.021384521394
+],
+[
+"Galio",
+0.01775009207
+]
+],
+"actualP": 0.021384521394,
+"actualRank": 8
+},
+{
+"kind": "pick",
+"index": 11,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Kalista",
+"Renata Glasc"
+],
+"enemyPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Akali",
+"top": [
+[
+"Pantheon",
+0.295213903879
+],
+[
+"Vi",
+0.177145942545
+],
+[
+"Azir",
+0.14634748287
+],
+[
+"Skarner",
+0.044568730372
+],
+[
+"Akali",
+0.040537308836
+],
+[
+"Ornn",
+0.035235473796
+],
+[
+"Yone",
+0.030414465033
+],
+[
+"Ahri",
+0.030046322027
+],
+[
+"Dr. Mundo",
+0.026768525013
+],
+[
+"Zaahen",
+0.020050400606
+]
+],
+"actualP": 0.040537308836,
+"actualRank": 4
+},
+{
+"kind": "ban",
+"index": 12,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali"
+],
+"enemyPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Poppy",
+"top": [
+[
+"Vi",
+0.366662889267
+],
+[
+"Azir",
+0.140275096705
+],
+[
+"Pantheon",
+0.136256768282
+],
+[
+"Skarner",
+0.059989929185
+],
+[
+"LeBlanc",
+0.048249886036
+],
+[
+"Galio",
+0.02977759847
+],
+[
+"Dr. Mundo",
+0.025335502712
+],
+[
+"Syndra",
+0.023741982688
+],
+[
+"Trundle",
+0.021087311131
+],
+[
+"Ahri",
+0.019773445943
+]
+],
+"actualP": 0.019122790477,
+"actualRank": 10
+},
+{
+"kind": "ban",
+"index": 13,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"enemyPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Syndra",
+"top": [
+[
+"Pantheon",
+0.225637706196
+],
+[
+"Vi",
+0.163420020571
+],
+[
+"Shen",
+0.143617604142
+],
+[
+"Gwen",
+0.072598498798
+],
+[
+"Dr. Mundo",
+0.068177174521
+],
+[
+"Skarner",
+0.059519525709
+],
+[
+"Trundle",
+0.040358603792
+],
+[
+"Ornn",
+0.038665941161
+],
+[
+"Olaf",
+0.027876165176
+],
+[
+"Malphite",
+0.02661681326
+]
+],
+"actualP": 0.002986395987,
+"actualRank": 25
+},
+{
+"kind": "ban",
+"index": 14,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Syndra",
+"Taliyah",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali"
+],
+"enemyPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Trundle",
+"top": [
+[
+"Vi",
+0.383083684507
+],
+[
+"Azir",
+0.146557239533
+],
+[
+"Pantheon",
+0.142358952488
+],
+[
+"Skarner",
+0.062676545072
+],
+[
+"LeBlanc",
+0.050410730567
+],
+[
+"Galio",
+0.031111171792
+],
+[
+"Dr. Mundo",
+0.026470139225
+],
+[
+"Trundle",
+0.022031694727
+],
+[
+"Ahri",
+0.020658988812
+],
+[
+"Yone",
+0.018620687954
+]
+],
+"actualP": 0.022031694727,
+"actualRank": 7
+},
+{
+"kind": "ban",
+"index": 15,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Syndra",
+"Taliyah",
+"Trundle",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"enemyPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Irelia",
+"top": [
+[
+"Pantheon",
+0.235861105773
+],
+[
+"Vi",
+0.170824404339
+],
+[
+"Shen",
+0.150124761914
+],
+[
+"Gwen",
+0.075887857986
+],
+[
+"Dr. Mundo",
+0.071266208304
+],
+[
+"Skarner",
+0.062216290821
+],
+[
+"Ornn",
+0.04041785299
+],
+[
+"Olaf",
+0.029139203966
+],
+[
+"Malphite",
+0.027822792181
+],
+[
+"Aatrox",
+0.013726831027
+]
+],
+"actualP": 0.005163614183,
+"actualRank": 19
+},
+{
+"kind": "pick",
+"index": 16,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Irelia",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Syndra",
+"Taliyah",
+"Trundle",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali"
+],
+"enemyPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Dr. Mundo",
+"top": [
+[
+"Pantheon",
+0.124591505121
+],
+[
+"Vi",
+0.119448220885
+],
+[
+"Dr. Mundo",
+0.112019993011
+],
+[
+"Shen",
+0.096549809413
+],
+[
+"Skarner",
+0.08660473416
+],
+[
+"Sejuani",
+0.077826992988
+],
+[
+"Ornn",
+0.057363643702
+],
+[
+"Zaahen",
+0.056503755947
+],
+[
+"Olaf",
+0.033122775539
+],
+[
+"Jax",
+0.030406110891
+]
+],
+"actualP": 0.112019993011,
+"actualRank": 2
+},
+{
+"kind": "pick",
+"index": 17,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Dr. Mundo",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Irelia",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Syndra",
+"Taliyah",
+"Trundle",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Gnar",
+"Jhin",
+"Alistar"
+],
+"enemyPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali",
+"Dr. Mundo"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Sejuani",
+"top": [
+[
+"Sejuani",
+0.151440786476
+],
+[
+"Vi",
+0.143241870551
+],
+[
+"Skarner",
+0.109169945076
+],
+[
+"Azir",
+0.099351484947
+],
+[
+"Ahri",
+0.090057835314
+],
+[
+"Pantheon",
+0.084692216846
+],
+[
+"Galio",
+0.064856162031
+],
+[
+"Yone",
+0.051134132827
+],
+[
+"Zaahen",
+0.038431423193
+],
+[
+"LeBlanc",
+0.023232006224
+]
+],
+"actualP": 0.151440786476,
+"actualRank": 0
+},
+{
+"kind": "pick",
+"index": 18,
+"team": "47351",
+"enemy": "340",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Dr. Mundo",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Irelia",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Sejuani",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Sylas",
+"Syndra",
+"Taliyah",
+"Trundle",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Gnar",
+"Jhin",
+"Alistar",
+"Sejuani"
+],
+"enemyPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali",
+"Dr. Mundo"
+],
+"seriesBans": {
+"Varus": 1,
+"Ambessa": 2,
+"Karma": 3,
+"Shen": 2,
+"Nocturne": 1,
+"Orianna": 2,
+"Twisted Fate": 1,
+"Hwei": 1,
+"Anivia": 2,
+"Nasus": 2,
+"Gnar": 2,
+"Ahri": 1
+},
+"actual": "Swain",
+"top": [
+[
+"Yone",
+0.297227164947
+],
+[
+"Azir",
+0.179008093236
+],
+[
+"Ahri",
+0.162263114529
+],
+[
+"Galio",
+0.116855605187
+],
+[
+"Mel",
+0.094813004756
+],
+[
+"LeBlanc",
+0.041858630885
+],
+[
+"Lissandra",
+0.019648800447
+],
+[
+"Smolder",
+0.014816817288
+],
+[
+"Tristana",
+0.011873517068
+],
+[
+"Vex",
+0.010248911047
+]
+],
+"actualP": 0.000255703468,
+"actualRank": 40
+},
+{
+"kind": "pick",
+"index": 19,
+"team": "340",
+"enemy": "47351",
+"number": 5,
+"unavailable": [
+"Akali",
+"Alistar",
+"Ambessa",
+"Anivia",
+"Annie",
+"Ashe",
+"Aurora",
+"Bard",
+"Caitlyn",
+"Cassiopeia",
+"Corki",
+"Dr. Mundo",
+"Ezreal",
+"Gnar",
+"Hwei",
+"Irelia",
+"Jarvan IV",
+"Jayce",
+"Jhin",
+"K'Sante",
+"Kalista",
+"Karma",
+"Lee Sin",
+"Lucian",
+"Lulu",
+"Milio",
+"Naafiri",
+"Nami",
+"Nasus",
+"Nautilus",
+"Neeko",
+"Nocturne",
+"Orianna",
+"Poppy",
+"Quinn",
+"Renata Glasc",
+"Renekton",
+"Rumble",
+"Ryze",
+"Sejuani",
+"Senna",
+"Seraphine",
+"Shyvana",
+"Sion",
+"Sivir",
+"Swain",
+"Sylas",
+"Syndra",
+"Taliyah",
+"Trundle",
+"Twisted Fate",
+"Varus",
+"Vayne",
+"Viktor",
+"Wukong",
+"Xin Zhao",
+"Yorick",
+"Yunara",
+"Ziggs"
+],
+"ownPicks": [
+"Kalista",
+"Renata Glasc",
+"Akali",
+"Dr. Mundo"
+],
+"enemyPicks": [
+"Gnar",
+"Jhin",
+"Alistar",
+"Sejuani",
+"Swain"
+],
+"seriesBans": {
+"Orianna": 2,
+"Nautilus": 1,
+"Jarvan IV": 1,
+"Aurora": 1,
+"Vi": 1,
+"Ziggs": 3,
+"Varus": 3,
+"Anivia": 1,
+"Wukong": 1,
+"Nocturne": 2,
+"Vayne": 1,
+"Renekton": 1,
+"Jhin": 1,
+"Miss Fortune": 1
+},
+"actual": "Azir",
+"top": [
+[
+"Ornn",
+0.176363705445
+],
+[
+"Shen",
+0.160843535006
+],
+[
+"Jax",
+0.086266715242
+],
+[
+"Aatrox",
+0.056113559665
+],
+[
+"Gwen",
+0.053307457876
+],
+[
+"Olaf",
+0.051667952945
+],
+[
+"Kai'Sa",
+0.045249757851
+],
+[
+"Kennen",
+0.039984200405
+],
+[
+"Zaahen",
+0.038029861643
+],
+[
+"Gragas",
+0.036110927357
+]
+],
+"actualP": 0.00892964291,
+"actualRank": 21
+}
+]
+}

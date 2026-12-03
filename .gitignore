@@ -18,3 +18,15 @@ __pycache__/
 /02_REVISED_PLAN.md
 /Overview.txt
 /research/
+
+# Sky's The Limit 2026 hackathon data: licensed, must not be committed
+stl-hackathon-2026-grid-starter/
+stl-grid-starter/
+*.zst
+*.jsonl
+*.jsonl.gz
+*.parquet
+*.sqlite
+*.duckdb
+/03_*.md
+/film/

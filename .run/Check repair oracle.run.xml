@@ -1,9 +1,0 @@
-<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="Check repair oracle" type="PythonConfigurationType" factoryName="Python">
-    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/scripts/oracle.py" />
-    <option name="PARAMETERS" value="--check" />
-    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
-    <option name="IS_MODULE_SDK" value="true" />
-    <method v="2" />
-  </configuration>
-</component>

@@ -1,60 +1,68 @@
-import { useState } from 'react'
-import { Ban, ChevronDown, LockKeyhole, Swords } from 'lucide-react'
-import { lockouts, other, turn } from '../core/rules'
-import type { Series, Team } from '../core/rules'
+import type { Pack } from '../core/pack'
+import { ORDER, current, otherTeam, type SeriesState } from '../core/series'
+import { Portrait } from './Portrait'
 
-export function DraftBoard({ series, selected, names, active, onFork }: {
-  series: Series; selected: number; names: Record<Team, string>; active: boolean; onFork?: (slot: number) => void
-}) {
-  const game = series.games[selected]
-  const history = lockouts(series, selected)
-  const [slot, setSlot] = useState<number | null>(null)
-  const first = game.selection.first
-  const second = other(first)
-  const turns = Array.from({ length: 20 }, (_, index) => turn(first, index)!)
-  const pairings = [
-    { title: 'Opening bans', start: 0, end: 6, kind: 'ban' },
-    { title: 'Opening picks', start: 6, end: 12, kind: 'pick' },
-    { title: 'Closing bans', start: 12, end: 16, kind: 'ban' },
-    { title: 'Closing picks', start: 16, end: 20, kind: 'pick' },
-  ]
-  return <aside className="draft-board" aria-label="Draft board">
-    <h2>Draft board <span>{game.actions.length}/20</span></h2>
-    <div className="draft-board-sides">
-      {[first, second].map(team => <div key={team} className={game.selection.blue === team ? 'blue-side' : 'red-side'}>
-        {names[team]}<small>{game.selection.blue === team ? 'Blue' : 'Red'} · {team === first ? 'First' : 'Second'}</small>
-      </div>)}
-    </div>
-    {pairings.map(phase => <section key={phase.title} className="draft-phase">
-      <h3>{phase.kind === 'ban' ? <Ban size={13} /> : <Swords size={13} />}{phase.title}</h3>
-      <div className="draft-slots">
-        {[first, second].map(team => <div key={team}>
-          {turns.slice(phase.start, phase.end).map((rule, index) => {
-            const slotIndex = phase.start + index
-            if (rule.team !== team) return null
-            const action = game.actions[slotIndex]
-            const current = active && slotIndex === game.actions.length && !game.winner
-            const name = action ? action.champion ?? 'Passed' : current ? 'Next' : '—'
-            return action && onFork ? <button type="button" className={`draft-slot ${slot === slotIndex ? 'slot-selected' : ''}`}
-              onClick={() => setSlot(slot === slotIndex ? null : slotIndex)} key={slotIndex}
-              aria-label={`${slotIndex + 1} ${name}, ${names[team]} ${rule.kind}`}>
-              <span>{slotIndex + 1}</span> {name}
-            </button> : <div className={`draft-slot ${current ? 'active-slot' : action ? '' : 'empty-slot'}`} key={slotIndex}
-              aria-label={`Slot ${slotIndex + 1}, ${names[team]} ${rule.kind}, ${name}`}>
-              <span>{slotIndex + 1}</span> {name}
-            </div>
-          })}
-        </div>)}
+type Props = {
+  pack: Pack
+  series: SeriesState
+  us: string
+  ranks: ({ rank: number; p: number } | null)[]
+}
+
+const PHASES = [
+  { label: 'Bans', slots: [0, 1, 2, 3, 4, 5] },
+  { label: 'Picks', slots: [6, 7, 8, 9, 10, 11] },
+  { label: 'Bans', slots: [12, 13, 14, 15] },
+  { label: 'Picks', slots: [16, 17, 18, 19] },
+]
+
+/** The 20 actions of the current game in tournament order, each team in its own column. */
+export function DraftBoard({ pack, series, us, ranks }: Props) {
+  const game = current(series)
+  const them = otherTeam(series, us)
+  const teamOf = (slot: number) => (ORDER[slot][1] === 'F' ? game.first : otherTeam(series, game.first))
+  const name = (team: string) => pack.memory.teams[team]?.name ?? team
+  const side = (team: string) => (game.blue === team ? 'Blue' : 'Red')
+  const columns = [us, them]
+  return (
+    <section className="board" aria-label="Draft board">
+      <div className="board-head">
+        {columns.map(team => (
+          <div key={team} className={`board-team ${team === us ? 'is-us' : 'is-them'}`}>
+            <strong>{name(team)}</strong>
+            <span>{side(team)} side{game.first === team ? ' · drafts first' : ''}</span>
+          </div>
+        ))}
       </div>
-    </section>)}
-    {slot !== null && onFork && <div className="fork-control">
-      <button className="button secondary small" onClick={() => { onFork(slot); setSlot(null) }}>Fork before slot {slot + 1}</button>
-      <p className="muted text-sm">Undo returns to the current continuation.</p>
-    </div>}
-    <details className="lockout-list">
-      <summary><span><LockKeyhole size={15} /> {history.size} series lockouts</span><ChevronDown size={15} /></summary>
-      {[...history.entries()].map(([champion, by]) => <div key={champion}><span>{champion}</span><small>Game {by}</small></div>)}
-      {!history.size && <p className="muted text-sm">Earlier picks appear here.</p>}
-    </details>
-  </aside>
+      {PHASES.map((phase, p) => (
+        <div key={p} className="board-phase">
+          <div className="board-phase-label">{phase.label}</div>
+          <div className="board-phase-grid">
+            {columns.map(team => (
+              <ol key={team} className="board-column">
+                {phase.slots.filter(slot => teamOf(slot) === team).map(slot => {
+                  const action = game.actions[slot]
+                  const active = slot === game.actions.length && !game.winner
+                  const rank = ranks[slot]
+                  return (
+                    <li key={slot} className={`slot ${ORDER[slot][0]} ${active ? 'is-active' : ''} ${action ? 'is-done' : ''}`}
+                      aria-current={active ? 'step' : undefined}>
+                      <span className="slot-number">{slot + 1}</span>
+                      {action
+                        ? <>
+                          <Portrait champion={action.champion} size={28} state={action.kind === 'ban' ? 'banned' : null} />
+                          <span className="slot-name">{action.champion}</span>
+                          {rank && <span className={`slot-rank ${rank.rank <= 5 ? 'is-hit' : ''}`} title={`Forecast rank ${rank.rank}, ${(rank.p * 100).toFixed(1)}%`}>#{rank.rank}</span>}
+                        </>
+                        : <span className="slot-empty">{active ? 'Now' : ''}</span>}
+                    </li>
+                  )
+                })}
+              </ol>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  )
 }
