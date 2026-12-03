@@ -24,8 +24,18 @@ from pipeline.games import ORDER
 ROLES = ("top", "jungle", "mid", "bot", "support")
 HALF_LIFE = {"league": 28.0, "team": 75.0, "player": 120.0}
 PICK_FEATURES = ("meta", "phase", "region", "team", "own_pool", "role_fit", "flex", "late_pool", "synergy", "answer")
-BAN_FEATURES = ("meta", "phase", "region", "team", "enemy_pool", "enemy_role_fit", "reban", "late_pool",
-                "enemy_synergy", "threat")
+BAN_FEATURES = (
+    "meta",
+    "phase",
+    "region",
+    "team",
+    "enemy_pool",
+    "enemy_role_fit",
+    "reban",
+    "late_pool",
+    "enemy_synergy",
+    "threat",
+)
 
 
 def day(text: str) -> int:
@@ -47,7 +57,7 @@ class Decay:
     def get(self, key: Any, today: int) -> float:
         if key not in self.stamp:
             return 0.0
-        return self.values[key] * math.exp(-self.rate * (today - self.stamp[key]))
+        return self.values[key] * math.exp(-self.rate * max(0, today - self.stamp[key]))
 
 
 @dataclass
@@ -77,8 +87,9 @@ class Memory:
             self.league.add((kind, action["champion"]), today)
             self.league.add((kind + phase, action["champion"]), today)
             self.team.add((action["team"], kind, action["champion"]), today)
-        picks = {team: [a["champion"] for a in game["draft"] if a["type"] == "pick" and a["team"] == team]
-                 for team in game["teams"]}
+        picks = {
+            team: [a["champion"] for a in game["draft"] if a["type"] == "pick" and a["team"] == team] for team in game["teams"]
+        }
         for team, mine in picks.items():
             theirs = picks.get(game["opponent"].get(team) or "", [])
             for champion in mine:
@@ -117,9 +128,18 @@ def open_roles(picks: Sequence[str], priors: dict[str, dict[str, float]]) -> lis
 
 
 def features(
-    kind: str, index: int, team: str, enemy: str, today: int, number: int, candidates: Sequence[str],
-    own_picks: Sequence[str], enemy_picks: Sequence[str], series_bans: dict[str, int],
-    memory: Memory, priors: dict[str, dict[str, float]],
+    kind: str,
+    index: int,
+    team: str,
+    enemy: str,
+    today: int,
+    number: int,
+    candidates: Sequence[str],
+    own_picks: Sequence[str],
+    enemy_picks: Sequence[str],
+    series_bans: dict[str, int],
+    memory: Memory,
+    priors: dict[str, dict[str, float]],
 ) -> np.ndarray:
     """Feature matrix (candidates x features) for one draft decision."""
     phase = "1" if index < 12 else "2"
@@ -141,25 +161,53 @@ def features(
         team_rate = (memory.team.get((team, kind, champion), today) + 4.0 * region_rate) / (team_games + 4.0)
         own_fit = sum(share.get(role, 0.0) * own_open[i] for i, role in enumerate(ROLES))
         enemy_fit = sum(share.get(role, 0.0) * enemy_open[i] for i, role in enumerate(ROLES))
-        own_pool = max((memory.player.get((own_roster[r], champion), today) * share.get(r, 0.0) * own_open[i]
-                        for i, r in enumerate(ROLES) if r in own_roster), default=0.0)
-        enemy_pool = max((memory.player.get((enemy_roster[r], champion), today) * share.get(r, 0.0) * enemy_open[i]
-                          for i, r in enumerate(ROLES) if r in enemy_roster), default=0.0)
+        own_pool = max(
+            (
+                memory.player.get((own_roster[r], champion), today) * share.get(r, 0.0) * own_open[i]
+                for i, r in enumerate(ROLES)
+                if r in own_roster
+            ),
+            default=0.0,
+        )
+        enemy_pool = max(
+            (
+                memory.player.get((enemy_roster[r], champion), today) * share.get(r, 0.0) * enemy_open[i]
+                for i, r in enumerate(ROLES)
+                if r in enemy_roster
+            ),
+            default=0.0,
+        )
         flex = sum(1 for value in share.values() if value >= 0.15)
         if kind == "pick":
-            rows.append([
-                math.log(meta_rate), math.log(phase_rate / meta_rate), math.log(region_rate / meta_rate),
-                math.log(team_rate / region_rate), math.log1p(own_pool), math.log(0.05 + own_fit), float(flex > 1),
-                late * math.log1p(own_pool), pair_lift(memory, "with", champion, own_picks, today),
-                pair_lift(memory, "into", champion, enemy_picks, today),
-            ])
+            rows.append(
+                [
+                    math.log(meta_rate),
+                    math.log(phase_rate / meta_rate),
+                    math.log(region_rate / meta_rate),
+                    math.log(team_rate / region_rate),
+                    math.log1p(own_pool),
+                    math.log(0.05 + own_fit),
+                    float(flex > 1),
+                    late * math.log1p(own_pool),
+                    pair_lift(memory, "with", champion, own_picks, today),
+                    pair_lift(memory, "into", champion, enemy_picks, today),
+                ]
+            )
         else:
-            rows.append([
-                math.log(meta_rate), math.log(phase_rate / meta_rate), math.log(region_rate / meta_rate),
-                math.log(team_rate / region_rate), math.log1p(enemy_pool), math.log(0.05 + enemy_fit), float(series_bans.get(champion, 0)),
-                late * math.log1p(enemy_pool), pair_lift(memory, "with", champion, enemy_picks, today),
-                pair_lift(memory, "into", champion, own_picks, today),
-            ])
+            rows.append(
+                [
+                    math.log(meta_rate),
+                    math.log(phase_rate / meta_rate),
+                    math.log(region_rate / meta_rate),
+                    math.log(team_rate / region_rate),
+                    math.log1p(enemy_pool),
+                    math.log(0.05 + enemy_fit),
+                    float(series_bans.get(champion, 0)),
+                    late * math.log1p(enemy_pool),
+                    pair_lift(memory, "with", champion, enemy_picks, today),
+                    pair_lift(memory, "into", champion, own_picks, today),
+                ]
+            )
     return np.asarray(rows, dtype=float)
 
 
@@ -189,7 +237,9 @@ class Decision:
 
 
 def decisions(
-    games: Sequence[dict[str, Any]], catalog: Sequence[str], priors: dict[str, dict[str, float]],
+    games: Sequence[dict[str, Any]],
+    catalog: Sequence[str],
+    priors: dict[str, dict[str, float]],
     keep: Iterable[str] | None = None,
 ) -> tuple[list[Decision], Memory]:
     """Walk games in date order and emit one decision per draft action of standard drafts.
@@ -217,8 +267,9 @@ def decisions(
     return out, memory
 
 
-def game_decisions(game: dict[str, Any], catalog: Sequence[str], priors: dict[str, dict[str, float]],
-                   memory: Memory) -> list[Decision]:
+def game_decisions(
+    game: dict[str, Any], catalog: Sequence[str], priors: dict[str, dict[str, float]], memory: Memory
+) -> list[Decision]:
     if not game["standard"] or len(game["teams"]) != 2:
         return []
     today = day(game["date"])
@@ -231,10 +282,33 @@ def game_decisions(game: dict[str, Any], catalog: Sequence[str], priors: dict[st
         enemy = game["opponent"][team]
         candidates = [c for c in catalog if c not in taken]
         if action["champion"] in candidates:
-            x = features(action["type"], index, team, enemy, today, game["number"], candidates,
-                         picks[team], picks[enemy], series_bans.get(team, {}), memory, priors)
-            rows.append(Decision(action["type"], game["game_id"], game["series_id"], game["number"], index,
-                                 team, x, candidates.index(action["champion"]), candidates))
+            x = features(
+                action["type"],
+                index,
+                team,
+                enemy,
+                today,
+                game["number"],
+                candidates,
+                picks[team],
+                picks[enemy],
+                series_bans.get(team, {}),
+                memory,
+                priors,
+            )
+            rows.append(
+                Decision(
+                    action["type"],
+                    game["game_id"],
+                    game["series_id"],
+                    game["number"],
+                    index,
+                    team,
+                    x,
+                    candidates.index(action["champion"]),
+                    candidates,
+                )
+            )
         taken.add(action["champion"])
         if action["type"] == "pick":
             picks[team].append(action["champion"])
@@ -294,8 +368,20 @@ def score(rows: Sequence[Decision], weights: np.ndarray | None) -> dict[str, flo
 
 def team_frequency(rows: Sequence[Decision]) -> list[Decision]:
     """The baseline that ranks by the team's own recency-weighted frequency, shrunk to the league."""
-    return [Decision(r.kind, r.game_id, r.series_id, r.number, r.index, r.team,
-                     (r.x[:, :1] + r.x[:, 2:3] + r.x[:, 3:4]), r.chosen, r.candidates) for r in rows]
+    return [
+        Decision(
+            r.kind,
+            r.game_id,
+            r.series_id,
+            r.number,
+            r.index,
+            r.team,
+            (r.x[:, :1] + r.x[:, 2:3] + r.x[:, 3:4]),
+            r.chosen,
+            r.candidates,
+        )
+        for r in rows
+    ]
 
 
 def slot_order() -> list[dict[str, str]]:

@@ -43,16 +43,27 @@ def main() -> None:
                     skipped += 1
                     continue
                 row = record.as_dict()
-                row.update({
-                    "event": index["event"], "stage": index["stage"], "date": meta["started_at"][:10],
-                    "patch": meta["patch"], "number": int(meta["game_number"]),
-                    "winner_meta": meta["winner_team_id"],
-                    "roster": [
-                        {"player": r["player_id"], "name": r["player_name"], "team": r["team_id"],
-                         "side": r["side"], "champion": r["character_name"]}
-                        for r in rosters.get(record.game_id, []) if r["participation_status"] == "active"
-                    ],
-                })
+                row.update(
+                    {
+                        "event": index["event"],
+                        "stage": index["stage"],
+                        "date": meta["started_at"][:10],
+                        "patch": meta["patch"],
+                        "number": int(meta["game_number"]),
+                        "winner_meta": meta["winner_team_id"],
+                        "roster": [
+                            {
+                                "player": r["player_id"],
+                                "name": r["player_name"],
+                                "team": r["team_id"],
+                                "side": r["side"],
+                                "champion": r["character_name"],
+                            }
+                            for r in rosters.get(record.game_id, [])
+                            if r["participation_status"] == "active"
+                        ],
+                    }
+                )
                 sink.write(json.dumps(row, separators=(",", ":")) + "\n")
                 written += 1
     print(f"{written} games written, {skipped} skipped, {time.time() - started:.0f} s -> {args.out}")

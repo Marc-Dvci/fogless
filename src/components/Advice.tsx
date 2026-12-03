@@ -50,7 +50,7 @@ function TargetList({ targets, value, proofOf, theirs = false, empty }: {
         const proof = proofOf(t)
         return (
           <li key={t.champion}>
-            <Portrait champion={t.champion} size={36} />
+            <Portrait champion={t.champion} size={36} eager />
             <span className="target-main">
               <span className="target-name">{t.champion}</span>
               <span className="target-proof">

@@ -86,11 +86,20 @@ def showcase_decisions(pack: dict[str, Any]) -> list[dict[str, Any]]:
         picks: dict[str, list[str]] = {t: [] for t in show["teams"]}
         for index, (team, kind, champion) in enumerate(game["draft"]):
             enemy = next(t for t in show["teams"] if t != team)
-            out.append({
-                "kind": kind, "index": index, "team": team, "enemy": enemy, "number": game["number"],
-                "unavailable": sorted(taken), "ownPicks": list(picks[team]), "enemyPicks": list(picks[enemy]),
-                "seriesBans": dict(series_bans.get(team, {})), "actual": champion,
-            })
+            out.append(
+                {
+                    "kind": kind,
+                    "index": index,
+                    "team": team,
+                    "enemy": enemy,
+                    "number": game["number"],
+                    "unavailable": sorted(taken),
+                    "ownPicks": list(picks[team]),
+                    "enemyPicks": list(picks[enemy]),
+                    "seriesBans": dict(series_bans.get(team, {})),
+                    "actual": champion,
+                }
+            )
             taken.add(champion)
             if kind == "pick":
                 picks[team].append(champion)
@@ -107,8 +116,20 @@ def probabilities(pack: dict[str, Any], memory: PackMemory, state: dict[str, Any
     names = PICK_FEATURES if state["kind"] == "pick" else BAN_FEATURES
     weights = np.array([pack["weights"][state["kind"]][name] for name in names])
     candidates = [c for c in pack["champions"] if c not in set(state["unavailable"])]
-    x = features(state["kind"], state["index"], state["team"], state["enemy"], 0, state["number"], candidates,
-                 state["ownPicks"], state["enemyPicks"], state["seriesBans"], memory, pack["priors"])  # type: ignore[arg-type]
+    x = features(
+        state["kind"],
+        state["index"],
+        state["team"],
+        state["enemy"],
+        0,
+        state["number"],
+        candidates,
+        state["ownPicks"],
+        state["enemyPicks"],
+        state["seriesBans"],
+        memory,
+        pack["priors"],
+    )  # type: ignore[arg-type]
     scores = x @ weights
     probs = np.exp(scores - logsumexp(scores))
     order = np.argsort(-probs, kind="stable")
@@ -126,14 +147,21 @@ def main() -> None:
     for state in showcase_decisions(pack):
         ranked = probabilities(pack, memory, state)
         actual = next(p for c, p in ranked if c == state["actual"]) if any(c == state["actual"] for c, _ in ranked) else None
-        cases.append({**state, "top": [[c, round(p, 12)] for c, p in ranked[:10]],
-                      "actualP": None if actual is None else round(actual, 12),
-                      "actualRank": next((i for i, (c, _) in enumerate(ranked) if c == state["actual"]), None)})
+        cases.append(
+            {
+                **state,
+                "top": [[c, round(p, 12)] for c, p in ranked[:10]],
+                "actualP": None if actual is None else round(actual, 12),
+                "actualRank": next((i for i, (c, _) in enumerate(ranked) if c == state["actual"]), None),
+            }
+        )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({"asOf": pack["asOf"], "cases": cases}, indent=0) + "\n", encoding="utf-8")
     hits = sum(1 for c in cases if c["actualRank"] is not None and c["actualRank"] < 5)
-    print(f"{len(cases)} decisions, actual in top 5: {hits}, mean log loss "
-          f"{-sum(math.log(c['actualP']) for c in cases if c['actualP']) / len(cases):.3f}")
+    print(
+        f"{len(cases)} decisions, actual in top 5: {hits}, mean log loss "
+        f"{-sum(math.log(c['actualP']) for c in cases if c['actualP']) / len(cases):.3f}"
+    )
 
 
 if __name__ == "__main__":

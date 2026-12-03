@@ -15,10 +15,26 @@ CACHE = Path(__file__).resolve().parents[1] / ".cache" / "grid" / "games.jsonl.g
 
 # Hard Fearless 2026 draft order, written for the first and second drafter (F, S).
 ORDER: tuple[tuple[str, str], ...] = (
-    ("ban", "F"), ("ban", "S"), ("ban", "F"), ("ban", "S"), ("ban", "F"), ("ban", "S"),
-    ("pick", "F"), ("pick", "S"), ("pick", "S"), ("pick", "F"), ("pick", "F"), ("pick", "S"),
-    ("ban", "S"), ("ban", "F"), ("ban", "S"), ("ban", "F"),
-    ("pick", "S"), ("pick", "F"), ("pick", "F"), ("pick", "S"),
+    ("ban", "F"),
+    ("ban", "S"),
+    ("ban", "F"),
+    ("ban", "S"),
+    ("ban", "F"),
+    ("ban", "S"),
+    ("pick", "F"),
+    ("pick", "S"),
+    ("pick", "S"),
+    ("pick", "F"),
+    ("pick", "F"),
+    ("pick", "S"),
+    ("ban", "S"),
+    ("ban", "F"),
+    ("ban", "S"),
+    ("ban", "F"),
+    ("pick", "S"),
+    ("pick", "F"),
+    ("pick", "F"),
+    ("pick", "S"),
 )
 
 
@@ -34,7 +50,7 @@ def draft_is_standard(draft: list[dict[str, Any]]) -> bool:
     if len(draft) != 20:
         return False
     first = draft[0]["team"]
-    for action, (kind, who) in zip(draft, ORDER):
+    for action, (kind, who) in zip(draft, ORDER, strict=True):
         if action["type"] != kind or (action["team"] == first) != (who == "F"):
             return False
     return True
@@ -87,7 +103,4 @@ def role_priors(games: Iterable[dict[str, Any]]) -> dict[str, dict[str, float]]:
             champion = game["champion_of"].get(player)
             if champion:
                 counts[champion][role] += 1
-    return {
-        champion: {role: round(n / sum(c.values()), 4) for role, n in c.items()}
-        for champion, c in counts.items()
-    }
+    return {champion: {role: round(n / sum(c.values()), 4) for role, n in c.items()} for champion, c in counts.items()}

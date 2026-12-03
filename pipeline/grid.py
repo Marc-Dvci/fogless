@@ -32,8 +32,14 @@ except ImportError:  # pragma: no cover - the standard parser is a slower equiva
 SNAPSHOT_STEP = 5
 SNAPSHOT_END = 900
 OBJECTIVE_TYPES = (
-    "slayDragon", "slayVoidGrub", "slayRiftHerald", "slayBaron", "slayAtakhan",
-    "slayRiftScuttlerTop", "slayRiftScuttlerBot", "destroyTower",
+    "slayDragon",
+    "slayVoidGrub",
+    "slayRiftHerald",
+    "slayBaron",
+    "slayAtakhan",
+    "slayRiftScuttlerTop",
+    "slayRiftScuttlerBot",
+    "destroyTower",
 )
 
 
@@ -68,10 +74,19 @@ class GameRecord:
 
     def as_dict(self) -> dict[str, Any]:
         return {
-            "game_id": self.game_id, "series_id": self.series_id, "sequence": self.sequence,
-            "draft": self.draft, "sides": self.sides, "names": self.names, "players": self.players,
-            "snapshots": self.snapshots, "kills": self.kills, "levels": self.levels,
-            "objectives": self.objectives, "winner": self.winner, "duration": self.duration,
+            "game_id": self.game_id,
+            "series_id": self.series_id,
+            "sequence": self.sequence,
+            "draft": self.draft,
+            "sides": self.sides,
+            "names": self.names,
+            "players": self.players,
+            "snapshots": self.snapshots,
+            "kills": self.kills,
+            "levels": self.levels,
+            "objectives": self.objectives,
+            "winner": self.winner,
+            "duration": self.duration,
         }
 
 
@@ -108,10 +123,12 @@ class _GameBuilder:
             return
         self.clock = clock
         while self.next_snapshot <= min(clock, SNAPSHOT_END):
-            self.record.snapshots.append({
-                "t": self.next_snapshot,
-                "p": {pid: [s.get("x"), s.get("y"), s.get("nw", 0)] for pid, s in self.state.items() if "x" in s},
-            })
+            self.record.snapshots.append(
+                {
+                    "t": self.next_snapshot,
+                    "p": {pid: [s.get("x"), s.get("y"), s.get("nw", 0)] for pid, s in self.state.items() if "x" in s},
+                }
+            )
             self.next_snapshot += SNAPSHOT_STEP
 
 
@@ -153,12 +170,14 @@ def _apply_event(builder: _GameBuilder, event: dict[str, Any]) -> None:
     record = builder.record
     clock = builder.clock
     if kind in ("team-picked-character", "team-banned-character"):
-        record.draft.append({
-            "seq": len(record.draft) + 1,
-            "type": "pick" if "picked" in kind else "ban",
-            "team": str(actor.get("id")),
-            "champion": ((target.get("state") or {}).get("name") or target.get("id")),
-        })
+        record.draft.append(
+            {
+                "seq": len(record.draft) + 1,
+                "type": "pick" if "picked" in kind else "ban",
+                "team": str(actor.get("id")),
+                "champion": ((target.get("state") or {}).get("name") or target.get("id")),
+            }
+        )
         state = actor.get("state") or {}
         if state.get("name"):
             record.names[str(actor.get("id"))] = state["name"]
@@ -177,12 +196,17 @@ def _apply_event(builder: _GameBuilder, event: dict[str, Any]) -> None:
         killer = actor.get("state") or {}
         victim = target.get("state") or {}
         victim_position = (victim.get("game") or {}).get("position") or {}
-        record.kills.append({
-            "t": clock, "killer": str(actor.get("id")), "kteam": str(killer.get("teamId")),
-            "victim": str(target.get("id")), "vteam": str(victim.get("teamId")),
-            "x": x if victim_position.get("x") is None else round(victim_position["x"]),
-            "y": y if victim_position.get("y") is None else round(victim_position["y"]),
-        })
+        record.kills.append(
+            {
+                "t": clock,
+                "killer": str(actor.get("id")),
+                "kteam": str(killer.get("teamId")),
+                "victim": str(target.get("id")),
+                "vteam": str(victim.get("teamId")),
+                "x": x if victim_position.get("x") is None else round(victim_position["x"]),
+                "y": y if victim_position.get("y") is None else round(victim_position["y"]),
+            }
+        )
     elif kind == "player-completed-increaseLevel":
         x, y = _actor_position(actor)
         state = actor.get("state") or {}
@@ -191,10 +215,16 @@ def _apply_event(builder: _GameBuilder, event: dict[str, Any]) -> None:
     elif kind.startswith("player-completed-") and kind.removeprefix("player-completed-") in OBJECTIVE_TYPES:
         x, y = _actor_position(actor)
         state = actor.get("state") or {}
-        record.objectives.append({
-            "t": clock, "type": kind.removeprefix("player-completed-"), "player": str(actor.get("id")),
-            "team": str(state.get("teamId")), "x": x, "y": y,
-        })
+        record.objectives.append(
+            {
+                "t": clock,
+                "type": kind.removeprefix("player-completed-"),
+                "player": str(actor.get("id")),
+                "team": str(state.get("teamId")),
+                "x": x,
+                "y": y,
+            }
+        )
     elif kind == "team-won-game":
         record.winner = str(actor.get("id"))
         record.duration = clock

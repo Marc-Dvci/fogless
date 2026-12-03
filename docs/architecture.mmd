@@ -1,0 +1,15 @@
+flowchart TB
+  subgraph build["Data build in Python"]
+    grid["GRID starter clone<br/>746 series feeds (.jsonl.zst)"] --> reader["pipeline/grid.py<br/>draft order, ten positions every 5 s,<br/>kills, level-ups, objectives"]
+    reader --> cache[("Local cache, never committed<br/>1,736 games")]
+    cache --> model["pipeline/forecast.py<br/>conditional logit over legal champions"]
+    cache --> scout["pipeline/pack.py<br/>season scouting aggregates"]
+    model --> pack["public/data/pack.json<br/>counts, rates and weights only"]
+    scout --> pack
+  end
+  subgraph app["Static web app, no server"]
+    pack --> core["src/core/forecast.ts<br/>same features as Python, parity-tested"]
+    core --> worker["Web Worker<br/>400 simulated finishes of the series"]
+    core --> views["Series board · Scout report · Brief"]
+    worker --> views
+  end

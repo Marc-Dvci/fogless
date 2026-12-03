@@ -45,7 +45,7 @@ export function NextAction({ pack, state, us, gone, real, onCommit }: Props) {
             <button type="button" className="forecast-row" onClick={() => onCommit(choice.champion)}
               aria-label={`${verb === 'pick' ? 'Pick' : 'Ban'} ${choice.champion}, ${percent(choice.p)} forecast`}>
               <span className="forecast-rank">{i + 1}</span>
-              <Portrait champion={choice.champion} size={40} />
+              <Portrait champion={choice.champion} size={40} eager />
               <span className="forecast-main">
                 <span className="forecast-name">{choice.champion}</span>
                 <span className="forecast-why">{explain(pack, state, choice, choices).join(' · ')}</span>

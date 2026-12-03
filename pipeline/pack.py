@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -22,10 +21,9 @@ if __package__ in (None, ""):
 import numpy as np
 
 from pipeline.features import first_blood, first_objective, first_scuttle, gold_lead, jungle_opening, snapshot_at
-from pipeline.forecast import (BAN_FEATURES, PICK_FEATURES, Memory, attach_series_bans, day, decisions, fit,
-                               region_of)
+from pipeline.forecast import BAN_FEATURES, PICK_FEATURES, Memory, attach_series_bans, day, decisions, fit, region_of
 from pipeline.games import ORDER, load, role_priors, slot_label
-from pipeline.rift import half, lane_of, zone
+from pipeline.rift import lane_of, zone
 
 ROOT = Path(__file__).resolve().parents[1]
 SEASON_START = "2026-01-01"
@@ -107,12 +105,26 @@ def scout_team(team: str, games: list[dict[str, Any]], comfort_pool: dict[str, C
     first_ban_opps = 0
     players: dict[str, dict[str, Any]] = {}
     comfort = defaultdict(lambda: [0, 0])
-    macro = {side: {
-        "games": 0, "startSide": Counter(), "startCamp": Counter(), "scuttle": Counter(), "firstObjective": Counter(),
-        "firstObjectiveOurs": 0, "firstBlood": 0, "firstBloodLane": Counter(), "killsByLane": Counter(),
-        "deathsByLane": Counter(), "gold10": [], "gold15": [], "killCells": Counter(), "jungle315": Counter(),
-        "byJungler": defaultdict(lambda: {"n": 0, "top": 0, "wins": 0}),
-    } for side in ("blue", "red")}
+    macro = {
+        side: {
+            "games": 0,
+            "startSide": Counter(),
+            "startCamp": Counter(),
+            "scuttle": Counter(),
+            "firstObjective": Counter(),
+            "firstObjectiveOurs": 0,
+            "firstBlood": 0,
+            "firstBloodLane": Counter(),
+            "killsByLane": Counter(),
+            "deathsByLane": Counter(),
+            "gold10": [],
+            "gold15": [],
+            "killCells": Counter(),
+            "jungle315": Counter(),
+            "byJungler": defaultdict(lambda: {"n": 0, "top": 0, "wins": 0}),
+        }
+        for side in ("blue", "red")
+    }
     for game in games:
         side = game["sides"].get(team)
         if side not in ("blue", "red"):
@@ -212,21 +224,31 @@ def scout_team(team: str, games: list[dict[str, Any]], comfort_pool: dict[str, C
     for side, m in macro.items():
         out_macro[side] = {
             "games": m["games"],
-            "startSide": dict(m["startSide"]), "startCamp": dict(m["startCamp"].most_common(4)),
-            "scuttle": dict(m["scuttle"]), "firstObjective": dict(m["firstObjective"]),
-            "firstObjectiveOurs": m["firstObjectiveOurs"], "firstBlood": m["firstBlood"],
-            "firstBloodLane": dict(m["firstBloodLane"]), "killsByLane": dict(m["killsByLane"]),
+            "startSide": dict(m["startSide"]),
+            "startCamp": dict(m["startCamp"].most_common(4)),
+            "scuttle": dict(m["scuttle"]),
+            "firstObjective": dict(m["firstObjective"]),
+            "firstObjectiveOurs": m["firstObjectiveOurs"],
+            "firstBlood": m["firstBlood"],
+            "firstBloodLane": dict(m["firstBloodLane"]),
+            "killsByLane": dict(m["killsByLane"]),
             "deathsByLane": dict(m["deathsByLane"]),
-            "gold10": summary(m["gold10"]), "gold15": summary(m["gold15"]),
-            "killCells": dict(m["killCells"]), "jungle315": dict(m["jungle315"]),
+            "gold10": summary(m["gold10"]),
+            "gold15": summary(m["gold15"]),
+            "killCells": dict(m["killCells"]),
+            "jungle315": dict(m["jungle315"]),
             "byJungler": {c: v for c, v in sorted(m["byJungler"].items(), key=lambda kv: -kv[1]["n"])[:8]},
         }
     return {
-        "record": record, "numbers": dict(numbers), "firstPickOpportunities": first_pick_opps,
+        "record": record,
+        "numbers": dict(numbers),
+        "firstPickOpportunities": first_pick_opps,
         "banOpportunities": first_ban_opps,
         "bans": {c: v for c, v in sorted(bans.items(), key=lambda kv: -kv[1]["n"])[:24]},
-        "picks": {c: {**{k: v for k, v in p.items() if k != "role"}, "role": p["role"].most_common(1)[0][0] if p["role"] else None}
-                  for c, p in sorted(picks.items(), key=lambda kv: -kv[1]["n"])[:40]},
+        "picks": {
+            c: {**{k: v for k, v in p.items() if k != "role"}, "role": p["role"].most_common(1)[0][0] if p["role"] else None}
+            for c, p in sorted(picks.items(), key=lambda kv: -kv[1]["n"])[:40]
+        },
         "players": out_players,
         "comfortByGame": {str(k): v for k, v in sorted(comfort.items())},
         "macro": out_macro,
@@ -237,8 +259,13 @@ def summary(values: list[int]) -> dict[str, Any]:
     if not values:
         return {"n": 0}
     array = np.asarray(values, dtype=float)
-    return {"n": len(values), "mean": int(array.mean()), "ahead": int((array > 0).sum()),
-            "q25": int(np.percentile(array, 25)), "q75": int(np.percentile(array, 75))}
+    return {
+        "n": len(values),
+        "mean": int(array.mean()),
+        "ahead": int((array > 0).sum()),
+        "q25": int(np.percentile(array, 25)),
+        "q75": int(np.percentile(array, 75)),
+    }
 
 
 def league_shift(games: list[dict[str, Any]]) -> dict[str, Any]:
@@ -271,13 +298,25 @@ def showcase_block(games: list[dict[str, Any]], series_id: str) -> dict[str, Any
         return None
     first = series[0]
     return {
-        "seriesId": series_id, "event": first["event"], "stage": first["stage"], "date": first["date"],
-        "patch": first["patch"], "bestOf": first["best_of"], "teams": first["teams"], "names": first["names"],
-        "games": [{
-            "number": g["number"], "sides": g["sides"], "first": g["first"], "winner": g["winner"],
-            "draft": [[a["team"], a["type"], a["champion"]] for a in g["draft"]],
-            "players": {p: [g["team_of"][p], r, g["champion_of"][p]] for p, r in g["roles"].items()},
-        } for g in series],
+        "seriesId": series_id,
+        "event": first["event"],
+        "stage": first["stage"],
+        "date": first["date"],
+        "patch": first["patch"],
+        "bestOf": first["best_of"],
+        "teams": first["teams"],
+        "names": first["names"],
+        "games": [
+            {
+                "number": g["number"],
+                "sides": g["sides"],
+                "first": g["first"],
+                "winner": g["winner"],
+                "draft": [[a["team"], a["type"], a["champion"]] for a in g["draft"]],
+                "players": {p: [g["team_of"][p], r, g["champion_of"][p]] for p, r in g["roles"].items()},
+            }
+            for g in series
+        ],
     }
 
 
@@ -299,7 +338,7 @@ def main() -> None:
     weights = {}
     for kind, names in (("pick", PICK_FEATURES), ("ban", BAN_FEATURES)):
         fitted = fit([r for r in rows if r.kind == kind], len(names))
-        weights[kind] = dict(zip(names, [r4(w) for w in fitted]))
+        weights[kind] = dict(zip(names, [r4(w) for w in fitted], strict=True))
     today = day(args.as_of)
     names: dict[str, str] = {}
     player_names: dict[str, str] = {}
@@ -316,12 +355,21 @@ def main() -> None:
     for g in before:
         for player in g["roles"]:
             history[player][g["champion_of"][player]] += 1
-    scout = {team: {"name": names.get(team, team), "region": region_of(tg[-1]), **scout_team(team, tg, history)}
-             for team, tg in by_team.items() if len(tg) >= 6}
+    scout = {
+        team: {"name": names.get(team, team), "region": region_of(tg[-1]), **scout_team(team, tg, history)}
+        for team, tg in by_team.items()
+        if len(tg) >= 6
+    }
     pack = {
         "asOf": args.as_of,
-        "source": {"provider": "GRID", "series": len({g["series_id"] for g in before}), "games": len(before),
-                   "seasonGames": len(season), "first": before[0]["date"], "last": before[-1]["date"]},
+        "source": {
+            "provider": "GRID",
+            "series": len({g["series_id"] for g in before}),
+            "games": len(before),
+            "seasonGames": len(season),
+            "first": before[0]["date"],
+            "last": before[-1]["date"],
+        },
         "order": [[kind, who, slot_label(i)] for i, (kind, who) in enumerate(ORDER)],
         "champions": catalog,
         "priors": priors,

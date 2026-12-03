@@ -149,7 +149,7 @@ b { font-weight: 650; }
 .forecast-rank { font-family: var(--mono); color: var(--muted); font-size: 12px; text-align: right; }
 .forecast-main { min-width: 0; }
 .forecast-name { display: block; font-weight: 620; }
-.forecast-why { display: block; font-size: 12.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.forecast-why { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 12.5px; color: var(--text-2); overflow: hidden; }
 .forecast-bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; }
 .forecast-bar span { display: block; height: 100%; background: var(--text-2); border-radius: 3px; }
 .forecast-p { font-family: var(--mono); font-size: 14px; text-align: right; }
@@ -187,6 +187,30 @@ b { font-weight: 650; }
 .target-name { display: block; font-weight: 620; }
 .target-proof { display: block; font-size: 12.5px; color: var(--text-2); }
 .target-p { font-family: var(--mono); font-size: 15px; color: var(--them); }
+
+/* Header tools */
+.match-tools { display: inline-flex; gap: 18px; align-items: center; margin-left: 18px; }
+.match-tools .link { margin: 0; }
+.new-series { position: relative; display: inline-block; }
+.new-series summary { list-style: none; cursor: pointer; color: var(--us); font-weight: 600; font-size: 13.5px; }
+.new-series summary::-webkit-details-marker { display: none; }
+.new-series form {
+  position: absolute; z-index: 10; top: 28px; left: 0; width: 300px; display: grid; gap: 10px; padding: 16px;
+  background: var(--band-2); border: 1px solid var(--rule-strong); border-radius: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.new-series label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.new-series select { background: var(--band); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 7px 8px; color: var(--text); }
+
+/* Early game */
+.early { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.early h2 { font-size: 17px; margin-top: 4px; }
+.early-jungler { display: flex; gap: 10px; align-items: center; margin-top: 12px; color: var(--text-2); font-size: 13.5px; }
+.early-jungler b { color: var(--text); }
+.early-facts { margin-top: 12px; display: grid; gap: 6px; font-size: 13.5px; color: var(--text-2); }
+.early-facts b { font-family: var(--mono); color: var(--text); font-weight: 600; }
+.link { background: none; border: 0; padding: 0; margin-top: 12px; color: var(--us); font-weight: 600; font-size: 13.5px; }
+.link:hover { text-decoration: underline; }
+b.plain { font-family: var(--sans); color: var(--text); }
 
 /* Ledger */
 .ledger { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--rule); }

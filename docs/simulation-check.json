@@ -1,0 +1,247 @@
+{
+ "packs": [
+  "2026-05-01",
+  "2026-06-01",
+  "2026-07-01",
+  "2026-08-01",
+  "2026-09-01",
+  "2026-10-01"
+ ],
+ "series": 55,
+ "games": 162,
+ "rollouts": 200,
+ "thisGame": {
+  "pairs": 47004,
+  "picks": 1620,
+  "brier": 0.032,
+  "brierLeague": 0.0314,
+  "bins": [
+   {
+    "from": 0,
+    "to": 0.02,
+    "n": 29781,
+    "predicted": 0.0028,
+    "observed": 0.01
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 6359,
+    "predicted": 0.0307,
+    "observed": 0.0384
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "n": 5461,
+    "predicted": 0.0701,
+    "observed": 0.0769
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "n": 4577,
+    "predicted": 0.1345,
+    "observed": 0.1169
+   },
+   {
+    "from": 0.2,
+    "to": 0.35,
+    "n": 799,
+    "predicted": 0.2397,
+    "observed": 0.1477
+   },
+   {
+    "from": 0.35,
+    "to": 0.5,
+    "n": 27,
+    "predicted": 0.3767,
+    "observed": 0.1852
+   },
+   {
+    "from": 0.5,
+    "to": 1,
+    "n": 0,
+    "predicted": 0,
+    "observed": 0
+   }
+  ]
+ },
+ "thisGameG3plus": {
+  "pairs": 13784,
+  "picks": 520,
+  "brier": 0.0357,
+  "brierLeague": 0.0344,
+  "bins": [
+   {
+    "from": 0,
+    "to": 0.02,
+    "n": 9833,
+    "predicted": 0.0021,
+    "observed": 0.0203
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 1448,
+    "predicted": 0.0302,
+    "observed": 0.0414
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "n": 1090,
+    "predicted": 0.0695,
+    "observed": 0.0633
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "n": 1038,
+    "predicted": 0.1383,
+    "observed": 0.1301
+   },
+   {
+    "from": 0.2,
+    "to": 0.35,
+    "n": 353,
+    "predicted": 0.2485,
+    "observed": 0.1473
+   },
+   {
+    "from": 0.35,
+    "to": 0.5,
+    "n": 22,
+    "predicted": 0.3761,
+    "observed": 0.1818
+   },
+   {
+    "from": 0.5,
+    "to": 1,
+    "n": 0,
+    "predicted": 0,
+    "observed": 0
+   }
+  ]
+ },
+ "wholeSeries": {
+  "pairs": 17160,
+  "picks": 1620,
+  "brier": 0.0746,
+  "brierLeague": 0.0944,
+  "bins": [
+   {
+    "from": 0,
+    "to": 0.02,
+    "n": 7309,
+    "predicted": 0.0037,
+    "observed": 0.0081
+   },
+   {
+    "from": 0.02,
+    "to": 0.05,
+    "n": 2316,
+    "predicted": 0.0303,
+    "observed": 0.0354
+   },
+   {
+    "from": 0.05,
+    "to": 0.1,
+    "n": 1847,
+    "predicted": 0.0713,
+    "observed": 0.0942
+   },
+   {
+    "from": 0.1,
+    "to": 0.2,
+    "n": 2504,
+    "predicted": 0.1449,
+    "observed": 0.1701
+   },
+   {
+    "from": 0.2,
+    "to": 0.35,
+    "n": 2505,
+    "predicted": 0.2633,
+    "observed": 0.2519
+   },
+   {
+    "from": 0.35,
+    "to": 0.5,
+    "n": 628,
+    "predicted": 0.3986,
+    "observed": 0.3519
+   },
+   {
+    "from": 0.5,
+    "to": 1,
+    "n": 51,
+    "predicted": 0.5314,
+    "observed": 0.5294
+   }
+  ]
+ },
+ "decisions": {
+  "pick": {
+   "decisions": 1620,
+   "logLoss": 3.3571,
+   "model": {
+    "top1": 0.1444,
+    "top3": 0.3111,
+    "top5": 0.434
+   },
+   "league": {
+    "top1": 0.0617,
+    "top3": 0.1506,
+    "top5": 0.2167
+   }
+  },
+  "ban": {
+   "decisions": 1620,
+   "logLoss": 3.2332,
+   "model": {
+    "top1": 0.1852,
+    "top3": 0.3963,
+    "top5": 0.5154
+   },
+   "league": {
+    "top1": 0.1444,
+    "top3": 0.3031,
+    "top5": 0.4019
+   }
+  },
+  "pickG3plus": {
+   "decisions": 520,
+   "logLoss": 3.4757,
+   "model": {
+    "top1": 0.1346,
+    "top3": 0.3154,
+    "top5": 0.45
+   },
+   "league": {
+    "top1": 0.0731,
+    "top3": 0.1635,
+    "top5": 0.2442
+   }
+  },
+  "banG3plus": {
+   "decisions": 520,
+   "logLoss": 3.3105,
+   "model": {
+    "top1": 0.2,
+    "top3": 0.4,
+    "top5": 0.5154
+   },
+   "league": {
+    "top1": 0.1519,
+    "top3": 0.2942,
+    "top5": 0.3769
+   }
+  }
+ },
+ "recallTop10": {
+  "model": 0.2444,
+  "league": 0.2741,
+  "picks": 1620
+ }
+}

@@ -112,10 +112,15 @@ def early_kills(game: Game, team: str, roles: dict[str, str], until: int = 600) 
     for kill in game["kills"]:
         if kill["t"] > until or kill["kteam"] != team or kill["x"] is None:
             continue
-        rows.append({
-            "t": kill["t"], "lane": lane_of(zone(kill["x"], kill["y"])), "half": half(kill["x"], kill["y"]),
-            "by": roles.get(kill["killer"]), "victim": roles.get(kill["victim"]),
-        })
+        rows.append(
+            {
+                "t": kill["t"],
+                "lane": lane_of(zone(kill["x"], kill["y"])),
+                "half": half(kill["x"], kill["y"]),
+                "by": roles.get(kill["killer"]),
+                "victim": roles.get(kill["victim"]),
+            }
+        )
     return rows
 
 

@@ -1,11 +1,13 @@
 import { useMemo } from 'react'
 import type { Pack } from '../core/pack'
 import { rankOf } from '../core/explain'
-import { burned, current, decision, isOver, ORDER, otherTeam, showcaseGame, unavailable, wins, type SeriesState } from '../core/series'
+import { burned, current, decision, isOver, isShowcase, ORDER, otherTeam, showcaseGame, unavailable, wins, type SeriesState } from '../core/series'
 import type { Outlook } from '../core/simulate'
 import { Advice } from './Advice'
 import { DraftBoard } from './DraftBoard'
+import { EarlyGame } from './EarlyGame'
 import { Ledger } from './Ledger'
+import { NewSeries } from './NewSeries'
 import { NextAction } from './NextAction'
 import { Portrait } from './Portrait'
 
@@ -21,6 +23,9 @@ type Props = {
   onOpenGame: (game: number) => void
   onUndo: () => void
   onRedo: () => void
+  onScout: () => void
+  onStart: (series: SeriesState, us: string) => void
+  onSwap: () => void
   canUndo: boolean
   canRedo: boolean
 }
@@ -50,7 +55,8 @@ export function SeriesView(props: Props) {
   const name = (team: string) => pack.memory.teams[team]?.name ?? show?.names[team] ?? team
   const score = wins(series)
   const lockouts = burned(series)
-  const recorded = showcaseGame(pack, series.games.length)
+  const replaying = isShowcase(pack, series)
+  const recorded = replaying ? showcaseGame(pack, series.games.length) : undefined
   const realAction = recorded && sameSoFar(series, recorded.draft) ? recorded.draft[game.actions.length] : undefined
   const hits = ranks.filter(r => r && r.rank <= 5).length
   return (
@@ -61,11 +67,17 @@ export function SeriesView(props: Props) {
           <b>{score[us]}<i>–</i>{score[them]}</b>
           <span className="them">{name(them)}</span>
         </div>
-        <p className="match-meta">{show ? `${show.event.replace(' - ', ' · ')} · ${show.stage} · ${show.date} · Patch ${show.patch} · Best of ${series.bestOf}` : `Best of ${series.bestOf}`}</p>
+        <p className="match-meta">
+          {replaying && show ? `${show.event.replace(' - ', ' · ')} · ${show.stage} · ${show.date} · Patch ${show.patch} · Best of ${series.bestOf}` : `Practice series · Best of ${series.bestOf} · data as of ${pack.asOf}`}
+          <span className="match-tools">
+            <button type="button" className="link" onClick={props.onSwap}>View as {name(them)}</button>
+            <NewSeries pack={pack} us={us} them={them} onStart={props.onStart} />
+          </span>
+        </p>
         <nav className="games" aria-label="Games">
           {Array.from({ length: series.bestOf }, (_, i) => i + 1).map(n => {
             const g = series.games[n - 1]
-            const available = !!show?.games.find(s => s.number === n) || n <= series.games.length
+            const available = replaying ? !!show?.games.find(s => s.number === n) : n === series.games.length
             return (
               <button key={n} type="button" disabled={!available} aria-current={n === series.games.length ? 'page' : undefined}
                 className={`game-tab ${n === series.games.length ? 'is-on' : ''}`} onClick={() => props.onOpenGame(n)}>
@@ -104,7 +116,10 @@ export function SeriesView(props: Props) {
               real={realAction ? realAction[2] : null} />
             : <GameEnd {...props} />}
         </div>
-        <Advice pack={pack} series={series} us={us} outlook={props.outlook} pending={props.pending} />
+        <div className="col-advice">
+          <Advice pack={pack} series={series} us={us} outlook={props.outlook} pending={props.pending} />
+          <EarlyGame pack={pack} series={series} us={us} onScout={props.onScout} />
+        </div>
       </div>
       <Ledger pack={pack} series={series} us={us} gone={gone} />
     </div>
@@ -120,7 +135,7 @@ function GameEnd(props: Props) {
   const game = current(series)
   const them = otherTeam(series, us)
   const name = (team: string) => pack.memory.teams[team]?.name ?? team
-  const recorded = showcaseGame(pack, series.games.length)
+  const recorded = isShowcase(pack, series) ? showcaseGame(pack, series.games.length) : undefined
   if (game.winner) {
     return (
       <section className="next game-end">

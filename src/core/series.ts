@@ -135,6 +135,12 @@ export function fromShowcase(pack: Pack, gameNumber: number, actions: number): S
   return { bestOf: show.bestOf, teams, games }
 }
 
+/** Whether a series is the recorded showcase between the same two teams. */
+export function isShowcase(pack: Pack, series: SeriesState) {
+  const teams = pack.showcase?.teams ?? []
+  return teams.length === 2 && series.teams.every(t => teams.includes(t))
+}
+
 export function showcaseGame(pack: Pack, number: number): ShowcaseGame | undefined {
   return pack.showcase?.games.find(g => g.number === number)
 }

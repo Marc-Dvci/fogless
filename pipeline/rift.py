@@ -13,8 +13,17 @@ MAP_SIZE = 15_000.0
 RIVER = 15_000.0
 
 Zone = Literal[
-    "top-lane", "mid-lane", "bot-lane", "river-top", "river-bot", "blue-base", "red-base",
-    "blue-jungle-top", "blue-jungle-bot", "red-jungle-top", "red-jungle-bot",
+    "top-lane",
+    "mid-lane",
+    "bot-lane",
+    "river-top",
+    "river-bot",
+    "blue-base",
+    "red-base",
+    "blue-jungle-top",
+    "blue-jungle-bot",
+    "red-jungle-top",
+    "red-jungle-bot",
 ]
 
 # Jungle camps, approximate centres in GRID units, named from the camp owner's point of view.

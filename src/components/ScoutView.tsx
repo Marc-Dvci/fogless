@@ -182,7 +182,7 @@ function MacroFacts({ macro }: { macro: SideMacro }) {
       <div><dt>First epic monster</dt><dd>Dragon <b>{fo.dragon ?? 0}</b>, grubs <b>{fo.grubs ?? 0}</b> · theirs in <b>{macro.firstObjectiveOurs}</b> of {n}</dd></div>
       <div><dt>First blood</dt><dd><b>{macro.firstBlood}</b> of {n}{Object.keys(macro.firstBloodLane).length ? ` · ${Object.entries(macro.firstBloodLane).sort((a, b) => b[1] - a[1]).map(([l, c]) => `${l} ${c}`).join(', ')}` : ''}</dd></div>
       <div><dt>Gold at 15:00</dt><dd>{macro.gold15.n ? <>ahead in <b>{macro.gold15.ahead}</b> of {macro.gold15.n} · middle half {signed(macro.gold15.q25!)} to {signed(macro.gold15.q75!)}</> : 'no games'}</dd></div>
-      <div><dt>By jungler</dt><dd className="by-jungler">{top.map(([c, v]) => <span key={c}><Portrait champion={c} size={24} /> {v.n} · top start {v.top}/{v.n} · {v.wins}–{v.n - v.wins}</span>)}</dd></div>
+      <div><dt>By jungler</dt><dd className="by-jungler">{top.map(([c, v]) => <span key={c}><Portrait champion={c} size={24} /> <b className="plain">{c}</b> {v.n} {v.n === 1 ? 'game' : 'games'} · top-side start {v.top} · {v.wins}–{v.n - v.wins}</span>)}</dd></div>
     </dl>
   )
 }

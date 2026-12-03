@@ -1,0 +1,91 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+async function noSeriousAxeViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+  const serious = results.violations.filter(v => v.impact === 'serious' || v.impact === 'critical')
+  expect(serious.map(v => `${v.id}: ${v.nodes.length}`)).toEqual([])
+}
+
+async function simulated(page: Page) {
+  await expect(page.locator('.advice')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 })
+}
+
+test('opens Game 4 at Cloud9 Kia’s first ban with a forecast and simulated targets', async ({ page }) => {
+  await page.goto('/?game=4&slot=0')
+  await expect(page.getByRole('heading', { name: /Cloud9 Kia to ban/ })).toBeVisible()
+  await expect(page.getByLabel('Forecast').getByRole('listitem')).toHaveCount(6)
+  await expect(page.locator('.context-strip')).toContainText('30 champions burned by earlier games')
+  await simulated(page)
+  await expect(page.locator('#ban-title + .hint + .targets li')).toHaveCount(5)
+  await expect(page.locator('.ledger-row')).toHaveCount(10)
+  await noSeriousAxeViolations(page)
+})
+
+test('a burned champion cannot be chosen and says which game used it', async ({ page }) => {
+  await page.goto('/?game=4&slot=0')
+  const burned = page.getByRole('button', { name: /Played in Game 1/ }).first()
+  await expect(burned).toBeDisabled()
+})
+
+test('playing the real draft ranks each action and undo restores the slot', async ({ page }) => {
+  await page.goto('/?game=4&slot=0')
+  await page.getByRole('button', { name: 'Play the real ban' }).click()
+  await expect(page.getByRole('heading', { name: /FlyQuest to ban/ })).toBeVisible()
+  await expect(page.locator('.slot.is-done')).toHaveCount(1)
+  await expect(page.locator('.slot.is-done .slot-rank')).toHaveText(/#\d+/)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(page.getByRole('heading', { name: /Cloud9 Kia to ban/ })).toBeVisible()
+  await page.keyboard.press('Control+Y')
+  await expect(page.locator('.slot.is-done')).toHaveCount(1)
+})
+
+test('typing a name and pressing Enter enters it', async ({ page }) => {
+  await page.goto('/?game=4&slot=0')
+  await page.getByPlaceholder('Enter any legal ban').fill('Lee')
+  await page.getByPlaceholder('Enter any legal ban').press('Enter')
+  await expect(page.locator('.slot.is-done .slot-name')).toHaveText('Lee Sin')
+})
+
+test('finishing Game 4 opens Game 5 with forty champions burned', async ({ page }) => {
+  await page.goto('/?game=4&slot=0')
+  for (let i = 0; i < 20; i++) await page.locator('button.real').click()
+  await page.getByRole('button', { name: /real result/ }).click()
+  await page.getByRole('button', { name: 'Open Game 5' }).click()
+  await expect(page.locator('.context-strip')).toContainText('40 champions burned')
+  await expect(page.getByRole('button', { name: 'Game 5' })).toHaveAttribute('aria-current', 'page')
+})
+
+test('the scout report answers what repeats and what changes in Games 3 to 5', async ({ page }) => {
+  await page.goto('/?view=scout')
+  await expect(page.getByRole('heading', { level: 1, name: 'FlyQuest' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What repeats' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Games 3 to 5' })).toBeVisible()
+  await expect(page.locator('.tally li').first()).toContainText(/of \d+/)
+  await page.getByRole('button', { name: 'Red side' }).click()
+  await expect(page.locator('.rift figcaption')).toContainText('on red side')
+  await page.getByLabel('Team').selectOption({ label: 'Cloud9 Kia (you)' })
+  await expect(page.locator('.scout-head .eyebrow')).toContainText('Self-scout')
+  await noSeriousAxeViolations(page)
+})
+
+test('the brief prints one page without the app chrome', async ({ page }) => {
+  await page.goto('/?view=brief&game=4&slot=0')
+  await expect(page.getByRole('heading', { name: /Cloud9 Kia 2–1 FlyQuest/ })).toBeVisible()
+  await expect(page.locator('.brief ol').first().locator('li')).toHaveCount(5, { timeout: 15_000 })
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.locator('.topbar')).toBeHidden()
+  await noSeriousAxeViolations(page)
+})
+
+test('the production build reopens offline', async ({ page, context }) => {
+  await page.goto('/?game=4&slot=0')
+  await expect(page.getByRole('heading', { name: /to ban/ })).toBeVisible()
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /to ban/ })).toBeVisible()
+  await context.setOffline(true)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /to ban/ })).toBeVisible()
+  await context.setOffline(false)
+})

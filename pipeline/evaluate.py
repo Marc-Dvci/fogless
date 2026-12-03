@@ -16,8 +16,7 @@ if __package__ in (None, ""):
 
 import numpy as np
 
-from pipeline.forecast import (BAN_FEATURES, PICK_FEATURES, attach_series_bans, decisions, fit, score,
-                               team_frequency)
+from pipeline.forecast import BAN_FEATURES, PICK_FEATURES, attach_series_bans, decisions, fit, score, team_frequency
 from pipeline.games import load, role_priors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,20 +42,25 @@ def main() -> None:
     catalog = sorted({a["champion"] for g in games for a in g["draft"]})
     priors = role_priors(g for g in games if g["series_id"] in train)
     rows, _ = decisions(games, catalog, priors)
-    report: dict = {"train_before": args.train_before, "test_from": args.test_from,
-                    "series": {"train": len(train), "test": len(test)}}
+    report: dict = {
+        "train_before": args.train_before,
+        "test_from": args.test_from,
+        "series": {"train": len(train), "test": len(test)},
+    }
     for kind, names in (("pick", PICK_FEATURES), ("ban", BAN_FEATURES)):
         tr = split_rows(rows, kind, train)
         te = split_rows(rows, kind, test)
         weights = fit(tr, len(names))
         late = [r for r in te if r.number >= 3]
         report[kind] = {
-            "weights": dict(zip(names, np.round(weights, 4).tolist())),
+            "weights": dict(zip(names, np.round(weights, 4).tolist(), strict=True)),
             "train": score(tr, weights),
-            "test": {"model": score(te, weights), "league": score(te, None),
-                     "team": score(team_frequency(te), np.array([1.0]))},
-            "test_g3plus": {"model": score(late, weights), "league": score(late, None),
-                            "team": score(team_frequency(late), np.array([1.0]))},
+            "test": {"model": score(te, weights), "league": score(te, None), "team": score(team_frequency(te), np.array([1.0]))},
+            "test_g3plus": {
+                "model": score(late, weights),
+                "league": score(late, None),
+                "team": score(team_frequency(late), np.array([1.0])),
+            },
         }
         print(kind, json.dumps(report[kind], indent=1))
     args.out.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")

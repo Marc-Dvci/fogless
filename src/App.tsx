@@ -3,7 +3,7 @@ import { BriefView } from './components/BriefView'
 import { ScoutView } from './components/ScoutView'
 import { SeriesView } from './components/SeriesView'
 import type { Pack } from './core/pack'
-import { act, current, fromShowcase, open, otherTeam, record, showcaseGame, type SeriesState } from './core/series'
+import { act, current, fromShowcase, isShowcase, open, otherTeam, record, showcaseGame, type SeriesState } from './core/series'
 import { usePack, useOutlook } from './data'
 
 type View = 'series' | 'scout' | 'brief'
@@ -32,7 +32,7 @@ function Workspace({ pack }: { pack: Pack }) {
   const show = pack.showcase!
   const defaultUs = show.teams.find(t => show.names[t] === 'Cloud9 Kia') ?? show.teams[0]
   const [view, setView] = useState<View>((params.get('view') as View) ?? 'series')
-  const [us] = useState(params.get('us') ?? defaultUs)
+  const [us, setUs] = useState(params.get('us') ?? defaultUs)
   const [history, setHistory] = useState<{ past: SeriesState[]; now: SeriesState; future: SeriesState[] }>(() => ({ past: [], now: initialSeries(pack), future: [] }))
   const [scoutTeam, setScoutTeam] = useState(params.get('team') ?? show.teams.find(t => t !== us) ?? us)
   const [notice, setNotice] = useState<string | null>(null)
@@ -66,14 +66,15 @@ function Workspace({ pack }: { pack: Pack }) {
     url.searchParams.set('view', view)
     url.searchParams.set('game', String(series.games.length))
     url.searchParams.set('slot', String(current(series).actions.length))
+    url.searchParams.set('us', us)
     if (view === 'scout') url.searchParams.set('team', scoutTeam)
     else url.searchParams.delete('team')
     window.history.replaceState(null, '', url)
-  }, [view, series, scoutTeam])
+  }, [view, series, scoutTeam, us])
 
   const nextGame = () => {
     const finished = current(series)
-    const recorded = showcaseGame(pack, series.games.length + 1)
+    const recorded = isShowcase(pack, series) ? showcaseGame(pack, series.games.length + 1) : undefined
     const loser = otherTeam(series, finished.winner!)
     if (recorded) {
       const blue = Object.entries(recorded.sides).find(([, s]) => s === 'blue')?.[0] ?? loser
@@ -106,8 +107,10 @@ function Workspace({ pack }: { pack: Pack }) {
         {view === 'series' && (
           <SeriesView pack={pack} series={series} us={us} outlook={outlook} pending={pending}
             onCommit={commit} onResult={w => push(record(series, w))} onNextGame={nextGame}
-            onOpenGame={n => push(fromShowcase(pack, n, 0))}
-            onUndo={undo} onRedo={redo} canUndo={history.past.length > 0} canRedo={history.future.length > 0} />
+            onOpenGame={n => { if (isShowcase(pack, series)) push(fromShowcase(pack, n, 0)) }}
+            onStart={(next, team) => { setUs(team); setScoutTeam(otherTeam(next, team)); push(next) }}
+            onSwap={() => { setUs(them); setScoutTeam(us) }}
+            onUndo={undo} onRedo={redo} onScout={() => setView('scout')} canUndo={history.past.length > 0} canRedo={history.future.length > 0} />
         )}
         {view === 'scout' && <ScoutView pack={pack} team={scoutTeam} us={us} onTeam={setScoutTeam} />}
         {view === 'brief' && <BriefView pack={pack} series={series} us={us} outlook={outlook} />}
