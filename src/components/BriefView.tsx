@@ -37,13 +37,13 @@ export function BriefView({ pack, series, us, outlook }: Props) {
         <section>
           <h2>Ban what they want this game</h2>
           {outlook ? (
-            <ol>{banTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.thisGame)}{t.theirs ? ` · ${t.theirs.player} ${t.theirs.games} games` : ''}</li>)}</ol>
+            <ol>{banTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.thisGame)}{t.theirs ? ` · ${t.theirs.player} ${t.theirs.games === 1 ? '1 game' : `${t.theirs.games} games`}` : ''}</li>)}</ol>
           ) : <p>Simulating…</p>}
         </section>
         <section>
           <h2>Take it before they can</h2>
           {outlook ? (
-            <ol>{takeTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.restOfSeries)} before the series ends{t.ours ? ` · ${t.ours.player} ${t.ours.games} games` : ''}</li>)}</ol>
+            <ol>{takeTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.restOfSeries)} before the series ends{t.ours ? ` · ${t.ours.player} ${t.ours.games === 1 ? '1 game' : `${t.ours.games} games`}` : ''}</li>)}</ol>
           ) : <p>Simulating…</p>}
         </section>
         <section>

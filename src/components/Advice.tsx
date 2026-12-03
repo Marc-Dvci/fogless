@@ -7,6 +7,8 @@ import { Portrait } from './Portrait'
 
 type Props = { pack: Pack; series: SeriesState; us: string; outlook: Outlook | null; pending: boolean }
 
+const games = (n: number) => `${n} ${n === 1 ? 'game' : 'games'}`
+
 /** What the simulation says the coach can take from the opponent, at a ban and at a pick. */
 export function Advice({ pack, series, us, outlook, pending }: Props) {
   const them = otherTeam(series, us)
@@ -54,8 +56,8 @@ function TargetList({ targets, value, proofOf, theirs = false, empty }: {
             <span className="target-main">
               <span className="target-name">{t.champion}</span>
               <span className="target-proof">
-                {proof ? `${proof.player} · ${ROLE_LABEL[proof.role]} · ${proof.games} games, ${proof.wins}–${proof.games - proof.wins}` : 'league pick'}
-                {theirs && t.theirs ? ` · theirs: ${t.theirs.player} ${t.theirs.games}` : ''}
+                {proof ? `${proof.player} · ${ROLE_LABEL[proof.role]} · ${games(proof.games)}, ${proof.wins}–${proof.games - proof.wins}` : 'not played by them this season'}
+                {theirs && t.theirs ? ` · theirs: ${t.theirs.player} ${games(t.theirs.games)}` : ''}
               </span>
             </span>
             <span className="target-p">{percent(value(t))}</span>
