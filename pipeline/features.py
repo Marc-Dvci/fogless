@@ -54,17 +54,17 @@ def infer_roles(game: Game, start: int = 120, end: int = 480) -> dict[str, str]:
         if len(left) != 5:
             continue
 
-        def share(pid: str, area: str) -> float:
-            total = sum(samples[pid].values()) or 1
-            return samples[pid][area] / total
+        def share(who: str, area: str) -> float:
+            total = sum(samples[who].values()) or 1
+            return samples[who][area] / total
 
-        jungler = max(left, key=lambda pid: share(pid, "jungle") + share(pid, "river"))
+        jungler = max(left, key=lambda who: share(who, "jungle") + share(who, "river"))
         left.remove(jungler)
-        top = max(left, key=lambda pid: share(pid, "top"))
+        top = max(left, key=lambda who: share(who, "top"))
         left.remove(top)
-        mid = max(left, key=lambda pid: share(pid, "mid"))
+        mid = max(left, key=lambda who: share(who, "mid"))
         left.remove(mid)
-        bot, support = sorted(left, key=lambda pid: -worth.get(pid, 0))
+        bot, support = sorted(left, key=lambda who: -worth.get(who, 0))
         roles.update({jungler: "jungle", top: "top", mid: "mid", bot: "bot", support: "support"})
     return roles
 
@@ -72,8 +72,8 @@ def infer_roles(game: Game, start: int = 120, end: int = 480) -> dict[str, str]:
 def jungle_opening(game: Game, jungler: str, side: str) -> dict[str, Any] | None:
     """Where a jungler started and where the first clear ended.
 
-    The first level-up of a jungler lands on the first camp cleared. Its half of the map
-    (top or bot side) is the start side. The position at 3:15 shows where the first clear ended:
+    The first level-up of a jungler lands on the first camp cleared, and the half of the map
+    that camp sits in (top or bot side) is the start side. The position at 3:15 shows where the first clear ended:
     a lane (a gank or a cover), the river (scuttle), or still in the jungle.
     """
     levels = [row for row in game["levels"] if row["player"] == jungler and row["x"] is not None]
@@ -97,7 +97,7 @@ def jungle_opening(game: Game, jungler: str, side: str) -> dict[str, Any] | None
 
 
 def first_scuttle(game: Game, team: str) -> str | None:
-    """The river side of the team's first scuttle crab before 4:30, if any."""
+    """Which scuttle crab (top or bot) the team took first, if it took one before 4:30."""
     for row in game["objectives"]:
         if row["t"] > 270:
             break

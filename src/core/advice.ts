@@ -1,3 +1,5 @@
+import calibration from '../data/calibration.json'
+import { applyCalibration } from './calibration'
 import { ROLES, type Pack, type Role } from './pack'
 import { openRoles } from './forecast'
 import type { Outlook } from './simulate'
@@ -7,9 +9,9 @@ export type Proof = { player: string; role: Role; games: number; wins: number }
 
 export type Target = {
   champion: string
-  /** Share of simulated finishes in which the opponent picks the champion in this game. */
+  /** Calibrated chance that the opponent picks the champion later in this game. */
   thisGame: number
-  /** Share of simulated finishes in which the opponent picks it in this game or a later one. */
+  /** Calibrated chance that the opponent picks it in this game or a later one. */
   restOfSeries: number
   theirs: Proof | null
   ours: Proof | null
@@ -48,7 +50,9 @@ function targets(pack: Pack, series: SeriesState, outlook: Outlook, us: string):
     const thisGame = outlook.thisGame[them]?.[champion] ?? 0
     const later = outlook.laterGames[them]?.[champion] ?? 0
     out.push({
-      champion, thisGame, restOfSeries: thisGame + later,
+      champion,
+      thisGame: applyCalibration(thisGame, calibration.thisGame),
+      restOfSeries: applyCalibration(Math.min(1, thisGame + later), calibration.restOfSeries),
       theirs: proof(pack, them, champion, theirRoles.length ? theirRoles : ROLES),
       ours: proof(pack, us, champion, ourRoles.length ? ourRoles : ROLES),
     })

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import packJson from '../../public/data/pack.json'
+import calibration from '../../src/data/calibration.json'
 import { banTargets, proof, rolesLeft, takeTargets } from '../../src/core/advice'
+import { applyCalibration } from '../../src/core/calibration'
 import { explain, rankOf } from '../../src/core/explain'
 import { forecast, openRoles } from '../../src/core/forecast'
 import type { Pack } from '../../src/core/pack'
@@ -53,13 +55,14 @@ describe('advice from the simulation', () => {
     const bans = banTargets(pack, start, outlook, us)
     expect(bans).toHaveLength(5)
     for (let i = 1; i < bans.length; i++) expect(bans[i - 1].thisGame).toBeGreaterThanOrEqual(bans[i].thisGame)
-    expect(bans[0].thisGame).toBeCloseTo(outlook.thisGame[them][bans[0].champion], 12)
+    expect(bans[0].thisGame).toBeCloseTo(applyCalibration(outlook.thisGame[them][bans[0].champion], calibration.thisGame), 12)
   })
 
   it('offers only champions one of our players has played at least twice', () => {
     for (const t of takeTargets(pack, start, outlook, us)) {
       expect(t.ours!.games).toBeGreaterThanOrEqual(2)
-      expect(t.restOfSeries).toBeCloseTo((outlook.thisGame[them][t.champion] ?? 0) + (outlook.laterGames[them][t.champion] ?? 0), 12)
+      const raw = Math.min(1, (outlook.thisGame[them][t.champion] ?? 0) + (outlook.laterGames[them][t.champion] ?? 0))
+      expect(t.restOfSeries).toBeCloseTo(applyCalibration(raw, calibration.restOfSeries), 12)
     }
   })
 

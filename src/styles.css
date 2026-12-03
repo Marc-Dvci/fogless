@@ -292,7 +292,7 @@ b.plain { font-family: var(--sans); color: var(--text); }
 .brief-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
 .brief-burned { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
 .brief-burned span { display: inline-flex; align-items: center; gap: 5px; }
-.brief-burned small { color: #6b7a92; font-family: var(--mono); }
+.brief-burned small { color: #4f5d75; font-family: var(--mono); }
 .brief footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #d6dce6; font-size: 12px; color: #5b6b85; }
 .brief-actions { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 

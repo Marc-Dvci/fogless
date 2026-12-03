@@ -58,6 +58,7 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
   const thisGame: Row[] = []
   const rest: Row[] = []
   const ranks: { kind: 'pick' | 'ban'; rank: number; league: number; p: number; game: number }[] = []
+  const found = { thisGame: { model: 0, league: 0, picks: 0 }, restOfSeries: { model: 0, league: 0, picks: 0 } }
   for (const s of held) {
     const pack = packFor(s.date)
     const model = modelOf(pack)
@@ -82,6 +83,20 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
           for (const team of s.teams) {
             const picksLeft = now.draft.slice(slot).filter(a => a[0] === team && a[1] === 'pick').map(a => a[2])
             const later = new Set(s.games.slice(g + 1).flatMap(x => x.draft.filter(a => a[0] === team && a[1] === 'pick').map(a => a[2])))
+            const topBy = (score: (c: string) => number) => new Set([...legal].sort((x, y) => score(y) - score(x)).slice(0, 5))
+            const simNow = topBy(c => outlook.thisGame[team][c] ?? 0)
+            const simRest = topBy(c => (outlook.thisGame[team][c] ?? 0) + (outlook.laterGames[team][c] ?? 0))
+            const meta = topBy(leagueRate)
+            for (const c of picksLeft) {
+              found.thisGame.picks++
+              found.thisGame.model += simNow.has(c) ? 1 : 0
+              found.thisGame.league += meta.has(c) ? 1 : 0
+            }
+            for (const c of new Set([...picksLeft, ...later])) {
+              found.restOfSeries.picks++
+              found.restOfSeries.model += simRest.has(c) ? 1 : 0
+              found.restOfSeries.league += meta.has(c) ? 1 : 0
+            }
             for (const c of legal) {
               const base = Math.min(1, picksLeft.length * leagueRate(c) / baseTotal)
               const a = outlook.thisGame[team][c] ?? 0
@@ -95,7 +110,7 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
         const { candidates, p } = model.probabilities(d)
         const k = candidates.indexOf(model.index.get(champion) ?? -1)
         const score = (i: number) => pack.memory.league[kind]?.[pack.champions[i]] ?? 0
-        if (k >= 0 && !fit) {
+        if (k >= 0) {
           ranks.push({ kind, game: g + 1, p: p[k], rank: 1 + p.filter(x => x > p[k]).length, league: 1 + candidates.filter(i => score(i) > score(candidates[k])).length })
         }
         state = act(state, champion)
@@ -120,6 +135,11 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
     thisGame: check(thisGame.filter(r => !r.fit), calibration.thisGame),
     restOfSeries: check(rest.filter(r => !r.fit), calibration.restOfSeries),
     restOfSeriesFromGame1: check(rest.filter(r => !r.fit && r.game === 1 && r.slot === 0), calibration.restOfSeries),
+    topFiveShare: {
+      note: 'Share of the real remaining picks of a team found in the five champions ranked highest at that slot',
+      thisGame: { model: found.thisGame.model / found.thisGame.picks, league: found.thisGame.league / found.thisGame.picks, picks: found.thisGame.picks },
+      restOfSeries: { model: found.restOfSeries.model / found.restOfSeries.picks, league: found.restOfSeries.league / found.restOfSeries.picks, picks: found.restOfSeries.picks },
+    },
     decisions: {
       pick: topk(ranks.filter(r => r.kind === 'pick')), ban: topk(ranks.filter(r => r.kind === 'ban')),
       pickG3plus: topk(ranks.filter(r => r.kind === 'pick' && r.game >= 3)), banG3plus: topk(ranks.filter(r => r.kind === 'ban' && r.game >= 3)),
@@ -127,5 +147,5 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
   }
   writeFileSync('docs/simulation-check.json', JSON.stringify(report, round, 1) + '\n')
   writeFileSync('src/data/calibration.json', JSON.stringify({ fittedOn: report.fit, ...calibration }, round, 1) + '\n')
-  console.log(JSON.stringify({ calibration, fit: report.fit, check: report.check, thisGame: { raw: report.thisGame.raw.brier, cal: report.thisGame.calibrated.brier, league: report.thisGame.raw.brierLeague }, rest: { raw: report.restOfSeries.raw.brier, cal: report.restOfSeries.calibrated.brier } }))
+  console.log(JSON.stringify({ top: report.topFiveShare, decisions: report.decisions, calibration, fit: report.fit, check: report.check, thisGame: { raw: report.thisGame.raw.brier, cal: report.thisGame.calibrated.brier, league: report.thisGame.raw.brierLeague }, rest: { raw: report.restOfSeries.raw.brier, cal: report.restOfSeries.calibrated.brier } }))
 })

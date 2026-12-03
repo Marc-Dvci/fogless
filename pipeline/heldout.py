@@ -26,8 +26,8 @@ def main() -> None:
         series.setdefault(g["series_id"], []).append(g)
     out = []
     for sid, gs in series.items():
-        gs.sort(key=lambda g: g["number"])
-        if gs[0]["date"] < args.start or not all(g["standard"] for g in gs) or len(gs[0]["teams"]) != 2:
+        gs.sort(key=lambda game: game["number"])
+        if gs[0]["date"] < args.start or not all(game["standard"] for game in gs) or len(gs[0]["teams"]) != 2:
             continue
         out.append(
             {

@@ -23,12 +23,12 @@ export function Advice({ pack, series, us, outlook, pending }: Props) {
       </header>
       <section aria-labelledby="ban-title">
         <h3 id="ban-title">Ban what they want this game</h3>
-        <p className="hint">Share of simulated finishes in which {theirName} picks it in Game {games}.</p>
+        <p className="hint">Chance that {theirName} picks it later in Game {games}, from simulated finishes of the series, calibrated on 2026 series.</p>
         <TargetList targets={bans} value={t => t.thisGame} proofOf={t => t.theirs} empty={outlook ? 'Nothing left to ban this game.' : null} />
       </section>
       <section aria-labelledby="take-title">
         <h3 id="take-title">Take it before they can</h3>
-        <p className="hint">A pick is burned for both teams. These are champions {theirName} plays before the series ends that one of your players also plays.</p>
+        <p className="hint">A pick is burned for both teams. Chance that {theirName} plays it before the series ends, for champions one of your players also plays.</p>
         <TargetList targets={takes} value={t => t.restOfSeries} proofOf={t => t.ours} theirs empty={outlook ? 'None of their likely picks sit in your open roles.' : null} />
       </section>
       <p className="footnote">

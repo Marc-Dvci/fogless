@@ -28,7 +28,7 @@ class _Lookup:
     def __init__(self, read: Any) -> None:
         self.read = read
 
-    def get(self, key: tuple[Any, ...], today: int) -> float:
+    def get(self, key: tuple[Any, ...], _today: int) -> float:
         return float(self.read(key) or 0.0)
 
 
@@ -129,7 +129,7 @@ def probabilities(pack: dict[str, Any], memory: PackMemory, state: dict[str, Any
         state["seriesBans"],
         memory,
         pack["priors"],
-    )  # type: ignore[arg-type]
+    )
     scores = x @ weights
     probs = np.exp(scores - logsumexp(scores))
     order = np.argsort(-probs, kind="stable")

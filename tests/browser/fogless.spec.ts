@@ -34,7 +34,7 @@ test('playing the real draft ranks each action and undo restores the slot', asyn
   await expect(page.getByRole('heading', { name: /FlyQuest to ban/ })).toBeVisible()
   await expect(page.locator('.slot.is-done')).toHaveCount(1)
   await expect(page.locator('.slot.is-done .slot-rank')).toHaveText(/#\d+/)
-  await page.getByRole('button', { name: 'Undo' }).click()
+  await page.getByRole('button', { name: 'Undo', exact: true }).click()
   await expect(page.getByRole('heading', { name: /Cloud9 Kia to ban/ })).toBeVisible()
   await page.keyboard.press('Control+Y')
   await expect(page.locator('.slot.is-done')).toHaveCount(1)
@@ -42,9 +42,9 @@ test('playing the real draft ranks each action and undo restores the slot', asyn
 
 test('typing a name and pressing Enter enters it', async ({ page }) => {
   await page.goto('/?game=4&slot=0')
-  await page.getByPlaceholder('Enter any legal ban').fill('Lee')
+  await page.getByPlaceholder('Enter any legal ban').fill('ahr')
   await page.getByPlaceholder('Enter any legal ban').press('Enter')
-  await expect(page.locator('.slot.is-done .slot-name')).toHaveText('Lee Sin')
+  await expect(page.locator('.slot.is-done .slot-name')).toHaveText('Ahri')
 })
 
 test('finishing Game 4 opens Game 5 with forty champions burned', async ({ page }) => {

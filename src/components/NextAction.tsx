@@ -30,7 +30,8 @@ export function NextAction({ pack, state, us, gone, real, onCommit }: Props) {
   const filtered = pack.champions.filter(c =>
     c.toLowerCase().includes(query.trim().toLowerCase())
     && (role === 'all' || (pack.priors[c]?.[role] ?? 0) >= 0.1))
-  const legal = filtered.filter(c => !gone.has(c))
+  const q = query.trim().toLowerCase()
+  const legal = filtered.filter(c => !gone.has(c)).sort((a, b) => Number(!a.toLowerCase().startsWith(q)) - Number(!b.toLowerCase().startsWith(q)))
   const reason = (u: Unavailable) => u.reason === 'burned' ? `Played in Game ${u.game}` : u.reason === 'banned' ? 'Banned this game' : 'Picked this game'
   return (
     <section className="next" aria-labelledby="next-title">

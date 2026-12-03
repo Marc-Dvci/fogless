@@ -1,0 +1,142 @@
+{
+ "train_before": "2026-04-20",
+ "test_from": "2026-05-01",
+ "series": {
+  "train": 673,
+  "test": 58
+ },
+ "pick": {
+  "weights": {
+   "meta": 1.1753,
+   "phase": 0.8359,
+   "region": 0.4291,
+   "team": 0.112,
+   "own_pool": 0.4847,
+   "role_fit": 1.5155,
+   "flex": 0.2164,
+   "late_pool": -0.0301,
+   "synergy": 1.7158,
+   "answer": 1.0127
+  },
+  "train": {
+   "decisions": 15010,
+   "log_loss": 3.0897,
+   "top1": 0.1819,
+   "top3": 0.4011,
+   "top5": 0.5416
+  },
+  "test": {
+   "model": {
+    "decisions": 1700,
+    "log_loss": 3.2689,
+    "top1": 0.1718,
+    "top3": 0.3359,
+    "top5": 0.4618
+   },
+   "league": {
+    "decisions": 1700,
+    "log_loss": 3.9381,
+    "top1": 0.0665,
+    "top3": 0.1676,
+    "top5": 0.2482
+   },
+   "team": {
+    "decisions": 1700,
+    "log_loss": 3.9446,
+    "top1": 0.0618,
+    "top3": 0.1529,
+    "top5": 0.2235
+   }
+  },
+  "test_g3plus": {
+   "model": {
+    "decisions": 560,
+    "log_loss": 3.362,
+    "top1": 0.1679,
+    "top3": 0.3357,
+    "top5": 0.4625
+   },
+   "league": {
+    "decisions": 560,
+    "log_loss": 3.885,
+    "top1": 0.0821,
+    "top3": 0.1893,
+    "top5": 0.2607
+   },
+   "team": {
+    "decisions": 560,
+    "log_loss": 3.9173,
+    "top1": 0.0804,
+    "top3": 0.1661,
+    "top5": 0.2357
+   }
+  }
+ },
+ "ban": {
+  "weights": {
+   "meta": 1.0126,
+   "phase": 0.5802,
+   "region": 0.6065,
+   "team": 0.1298,
+   "enemy_pool": 0.7166,
+   "enemy_role_fit": 1.2198,
+   "reban": 0.8574,
+   "late_pool": -0.23,
+   "enemy_synergy": 1.4339,
+   "threat": 0.9081
+  },
+  "train": {
+   "decisions": 15010,
+   "log_loss": 2.989,
+   "top1": 0.1915,
+   "top3": 0.4235,
+   "top5": 0.5594
+  },
+  "test": {
+   "model": {
+    "decisions": 1700,
+    "log_loss": 3.138,
+    "top1": 0.2018,
+    "top3": 0.4259,
+    "top5": 0.5447
+   },
+   "league": {
+    "decisions": 1700,
+    "log_loss": 3.5914,
+    "top1": 0.1506,
+    "top3": 0.3224,
+    "top5": 0.4212
+   },
+   "team": {
+    "decisions": 1700,
+    "log_loss": 3.6627,
+    "top1": 0.1194,
+    "top3": 0.3041,
+    "top5": 0.4165
+   }
+  },
+  "test_g3plus": {
+   "model": {
+    "decisions": 560,
+    "log_loss": 3.232,
+    "top1": 0.2107,
+    "top3": 0.4286,
+    "top5": 0.5411
+   },
+   "league": {
+    "decisions": 560,
+    "log_loss": 3.6395,
+    "top1": 0.1643,
+    "top3": 0.3143,
+    "top5": 0.3982
+   },
+   "team": {
+    "decisions": 560,
+    "log_loss": 3.7463,
+    "top1": 0.1214,
+    "top3": 0.3143,
+    "top5": 0.4286
+   }
+  }
+ }
+}

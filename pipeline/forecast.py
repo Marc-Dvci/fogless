@@ -1,7 +1,7 @@
 """Forecast a team's next pick or ban from the champions still legal in a Fearless series.
 
 The model is a conditional logit: every legal champion gets a score from a few interpretable
-features and the scores are normalised over the legal set. Features are built only from games
+features and the scores are normalized over the legal set. Features are built only from games
 played before the series (recency-weighted counts), plus what has already happened in the series:
 earlier bans by the same team, the roles still open, and Fearless lockouts.
 """
@@ -13,7 +13,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any
+from typing import Any, Protocol
 
 import numpy as np
 from scipy.optimize import minimize
@@ -107,6 +107,22 @@ class Memory:
             self.roster.setdefault(team, {})[role] = player
 
 
+class Lookup(Protocol):
+    def get(self, key: Any, today: int) -> float: ...
+
+
+class MemoryLike(Protocol):
+    """What the features read: the training memory and the shipped pack both provide it."""
+
+    league: Lookup
+    team: Lookup
+    player: Lookup
+    region: Lookup
+    pairs: Lookup
+    roster: dict[str, dict[str, str]]
+    region_of: dict[str, str]
+
+
 def region_of(game: dict[str, Any]) -> str:
     """League name from the event, such as LCS, LEC, LCK or LTA North."""
     return str(game.get("event", "")).split(" - ")[0]
@@ -138,7 +154,7 @@ def features(
     own_picks: Sequence[str],
     enemy_picks: Sequence[str],
     series_bans: dict[str, int],
-    memory: Memory,
+    memory: MemoryLike,
     priors: dict[str, dict[str, float]],
 ) -> np.ndarray:
     """Feature matrix (candidates x features) for one draft decision."""
@@ -211,7 +227,7 @@ def features(
     return np.asarray(rows, dtype=float)
 
 
-def pair_lift(memory: Memory, relation: str, champion: str, others: Sequence[str], today: int) -> float:
+def pair_lift(memory: MemoryLike, relation: str, champion: str, others: Sequence[str], today: int) -> float:
     """Strongest log lift of picking `champion` alongside (`with`) or against (`into`) `others`."""
     one = memory.pairs.get(("one", champion), today)
     best = 0.0
