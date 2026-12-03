@@ -100,7 +100,7 @@ function Workspace({ pack }: { pack: Pack }) {
             <button key={v.id} type="button" className={view === v.id ? 'is-on' : ''} aria-current={view === v.id ? 'page' : undefined} onClick={() => setView(v.id)}>{v.label}</button>
           ))}
         </nav>
-        <p className="source">GRID official match data · {pack.source.games.toLocaleString('en-US')} games · as of {pack.asOf}</p>
+        <p className="source">GRID official match data · {pack.source.games.toLocaleString('en-US')} games before {pack.asOf}</p>
       </header>
       {notice && <p className="notice" role="alert">{notice}</p>}
       <main>

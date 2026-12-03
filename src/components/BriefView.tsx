@@ -31,7 +31,7 @@ export function BriefView({ pack, series, us, outlook }: Props) {
       </header>
       <section>
         <h2>Burned</h2>
-        <p className="brief-burned">{lockouts.map(([c, g]) => <span key={c}><Portrait champion={c} size={20} state="burned" />{c} <small>G{g}</small></span>)}</p>
+        <p className="brief-burned">{lockouts.map(([c, g]) => <span key={c}><Portrait champion={c} size={20} state="burned" decorative />{c} <small>G{g}</small></span>)}</p>
       </section>
       <div className="brief-columns">
         <section>
@@ -43,7 +43,7 @@ export function BriefView({ pack, series, us, outlook }: Props) {
         <section>
           <h2>Take it before they can</h2>
           {outlook ? (
-            <ol>{takeTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.restOfSeries)} before the series ends{t.ours ? ` · ${t.ours.player} ${t.ours.games === 1 ? '1 game' : `${t.ours.games} games`}` : ''}</li>)}</ol>
+            <ol>{takeTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.restOfSeries)} before the series ends{t.ours ? ` · ${t.ours.player} ${t.ours.games === 1 ? '1 game' : `${t.ours.games} games`} · you would play it later in ${percent(t.ourLater)}` : ''}</li>)}</ol>
           ) : <p>Simulating…</p>}
         </section>
         <section>
@@ -52,7 +52,7 @@ export function BriefView({ pack, series, us, outlook }: Props) {
         </section>
         <section>
           <h2>Who runs thin</h2>
-          <ol>{thin.map(row => <li key={row.role}><b>{row.name}</b> ({ROLE_LABEL[row.role]}) {row.left} of {row.proven} proven left</li>)}</ol>
+          <ol>{thin.map(row => <li key={row.role}><b>{row.name}</b> ({ROLE_LABEL[row.role]}) {row.left} of {row.proven} proven available</li>)}</ol>
         </section>
       </div>
       {macro && (
@@ -61,7 +61,7 @@ export function BriefView({ pack, series, us, outlook }: Props) {
           <p>Jungler started top side {macro.startSide.top ?? 0}, bot side {macro.startSide.bot ?? 0}. First scuttle top {macro.scuttle.top ?? 0}, bot {macro.scuttle.bot ?? 0}. First epic monster theirs in {macro.firstObjectiveOurs} of {macro.games}. First blood in {macro.firstBlood} of {macro.games}.</p>
         </section>
       )}
-      <footer>Fogless · GRID official match data, {pack.source.games} games · forecast and simulation from games before {pack.asOf}</footer>
+      <footer>Fogless · GRID official match data · forecast and scouting from the {pack.source.games.toLocaleString('en-US')} games played before {pack.asOf}</footer>
     </article>
   )
 }

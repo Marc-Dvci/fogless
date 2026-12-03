@@ -55,7 +55,7 @@ export function ScoutView({ pack, team, us, onTeam }: Props) {
             <ol className="tally">
               {bans.map(b => (
                 <li key={b.champion}>
-                  <Portrait champion={b.champion} size={32} />
+                  <Portrait champion={b.champion} size={32} decorative />
                   <span className="tally-name">{b.champion}<small>{b.first ? `first ban ${b.first}×` : ''}{b.phase1 === b.n ? ' · always opening phase' : ''}</small></span>
                   <span className="tally-bar"><span style={{ width: percent(b.rate) }} /></span>
                   <span className="tally-n">{count(b.n, b.games)}</span>
@@ -68,7 +68,7 @@ export function ScoutView({ pack, team, us, onTeam }: Props) {
             <ol className="tally">
               {picks.map(p => (
                 <li key={p.champion}>
-                  <Portrait champion={p.champion} size={32} />
+                  <Portrait champion={p.champion} size={32} decorative />
                   <span className="tally-name">{p.champion}<small>{p.role ? ROLE_LABEL[p.role] : ''} · {p.wins}–{p.n - p.wins}{p.first ? ` · first pick ${p.first}×` : ''}</small></span>
                   <span className="tally-bar"><span style={{ width: percent(p.rate) }} /></span>
                   <span className="tally-n">{count(p.n, p.games)}</span>
@@ -126,7 +126,7 @@ export function ScoutView({ pack, team, us, onTeam }: Props) {
             <li key={id}>
               <span className="ledger-who"><span className="ledger-role">{ROLE_LABEL[p.role]}</span>{pack.memory.players[id]?.name ?? id}<small>{p.games} games</small></span>
               <span className="ledger-pool">
-                {p.pool.slice(0, 9).map(([c, n, w]) => <Portrait key={c} champion={c} size={34} tag={`${w}–${n - w}`} />)}
+                {p.pool.slice(0, 9).map(([c, n, w]) => <Portrait key={c} champion={c} size={34} tag={`${w}–${n - w}`} label={`${c}, ${w}–${n - w}`} />)}
               </span>
             </li>
           ))}
@@ -144,7 +144,7 @@ function ShiftList({ rows, first = false }: { rows: ReturnType<typeof fearlessSh
     <ol className="tally compact">
       {rows.map(r => (
         <li key={r.champion}>
-          <Portrait champion={r.champion} size={28} />
+          <Portrait champion={r.champion} size={28} decorative />
           <span className="tally-name">{r.champion}<small>{r.role ? ROLE_LABEL[r.role] : ''}</small></span>
           <span className="tally-n">{first ? `G1 ${r.g1.hits}/${r.g1.total} · G3+ ${r.g3.hits}/${r.g3.total}` : `G3+ ${r.g3.hits}/${r.g3.total} · G1 ${r.g1.hits}/${r.g1.total}`}</span>
         </li>
@@ -182,7 +182,7 @@ function MacroFacts({ macro }: { macro: SideMacro }) {
       <div><dt>First epic monster</dt><dd>Dragon <b>{fo.dragon ?? 0}</b>, grubs <b>{fo.grubs ?? 0}</b> · theirs in <b>{macro.firstObjectiveOurs}</b> of {n}</dd></div>
       <div><dt>First blood</dt><dd><b>{macro.firstBlood}</b> of {n}{Object.keys(macro.firstBloodLane).length ? ` · ${Object.entries(macro.firstBloodLane).sort((a, b) => b[1] - a[1]).map(([l, c]) => `${l} ${c}`).join(', ')}` : ''}</dd></div>
       <div><dt>Gold at 15:00</dt><dd>{macro.gold15.n ? <>ahead in <b>{macro.gold15.ahead}</b> of {macro.gold15.n} · middle half {signed(macro.gold15.q25!)} to {signed(macro.gold15.q75!)}</> : 'no games'}</dd></div>
-      <div><dt>By jungler</dt><dd className="by-jungler">{top.map(([c, v]) => <span key={c}><Portrait champion={c} size={24} /> <b className="plain">{c}</b> {v.n} {v.n === 1 ? 'game' : 'games'} · top-side start {v.top} · {v.wins}–{v.n - v.wins}</span>)}</dd></div>
+      <div><dt>By jungler</dt><dd className="by-jungler">{top.map(([c, v]) => <span key={c}><Portrait champion={c} size={24} decorative /> <b className="plain">{c}</b> {v.n} {v.n === 1 ? 'game' : 'games'} · top-side start {v.top} · {v.wins}–{v.n - v.wins}</span>)}</dd></div>
     </dl>
   )
 }

@@ -81,7 +81,8 @@ export type Pack = {
   weights: Record<Kind, Record<string, number>>
   memory: Memory
   scout: Record<string, TeamScout>
-  league: { comfortByGame: Record<string, [number, number]> }
+  league: { comfortByGame: Record<string, [number, number]>; comfortByGameFive: Record<string, [number, number]>; fiveGameSeries: number }
+  strength: { elo: Record<string, number>; blue: { a: number; b: number }; games: number }
   grid: number
   showcase: Showcase | null
 }

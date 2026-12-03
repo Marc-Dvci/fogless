@@ -84,7 +84,9 @@ Details: [Methodology](docs/METHODOLOGY.md) · [Data and licence handling](docs/
 
 ## JetBrains tools
 
-{{JETBRAINS}}
+| Tool | What it did |
+|---|---|
+| PyCharm 2026.3 | Shared run configurations in [`.run/`](.run) for every pipeline stage (extract the GRID feeds, build the pack, evaluate on held-out series, write the parity fixture, pytest) and for the npm scripts (unit tests, browser tests, simulation check, dev server). PyCharm's command-line inspector ran the committed [`Fogless` inspection profile](.idea/inspectionProfiles/Fogless.xml) over `pipeline/`. It found names shadowed inside the role inference, an unused parameter in the parity adapter and a memory interface shared by two classes without a declared type. All were fixed; the shared interface is now the `MemoryLike` protocol in [`pipeline/forecast.py`](pipeline/forecast.py). |
 
 ## Evidence
 

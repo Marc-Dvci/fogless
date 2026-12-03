@@ -1,6 +1,6 @@
 import { modelOf } from './forecast'
 import type { Pack } from './pack'
-import { act, current, decision, isOver, open, otherTeam, record, type SeriesState } from './series'
+import { act, current, decision, isOver, open, otherTeam, record, wins, type SeriesState } from './series'
 
 /** How the next game is set up after a loss, from 247 game changes in 2026 GRID series. */
 export const NEXT_GAME_SETUPS = [
@@ -18,6 +18,16 @@ export type Outlook = {
   laterGames: Record<string, Record<string, number>>
   /** Share of rollouts that reach each game number. */
   reach: Record<number, number>
+  /** Share of rollouts each team wins the series. */
+  seriesWins: Record<string, number>
+}
+
+/** Chance that the blue-side team wins a game, from Elo ratings and the fitted side and strength model. */
+export function blueWins(pack: Pack, blue: string, red: string) {
+  const elo = pack.strength?.elo ?? {}
+  const expected = 1 / (1 + 10 ** (((elo[red] ?? 1500) - (elo[blue] ?? 1500)) / 400))
+  const { a, b } = pack.strength?.blue ?? { a: 0, b: 1 }
+  return 1 / (1 + Math.exp(-(a + b * Math.log(expected / (1 - expected)))))
 }
 
 /** A small seeded generator (mulberry32) so a simulation always gives the same answer. */
@@ -42,13 +52,14 @@ function draw(p: readonly number[], u: number) {
 }
 
 /** Play the rest of the series many times with the forecast for both teams. */
-export function simulate(pack: Pack, start: SeriesState, rollouts = 300, seed = 7): Outlook {
+export function simulate(pack: Pack, start: SeriesState, rollouts = 400, seed = 7): Outlook {
   const random = rng(seed)
   const model = modelOf(pack)
   const startGames = start.games.length
   const thisGame: Outlook['thisGame'] = { [start.teams[0]]: {}, [start.teams[1]]: {} }
   const laterGames: Outlook['laterGames'] = { [start.teams[0]]: {}, [start.teams[1]]: {} }
   const reach: Record<number, number> = {}
+  const seriesWins: Record<string, number> = { [start.teams[0]]: 0, [start.teams[1]]: 0 }
   const totalWeight = NEXT_GAME_SETUPS.reduce((sum, s) => sum + s.weight, 0)
   for (let r = 0; r < rollouts; r++) {
     let series = start
@@ -59,7 +70,8 @@ export function simulate(pack: Pack, start: SeriesState, rollouts = 300, seed = 
       if (!game.winner) {
         const state = decision(series)
         if (!state) {
-          series = record(series, random() < 0.5 ? series.teams[0] : series.teams[1])
+          const red = otherTeam(series, game.blue)
+          series = record(series, random() < blueWins(pack, game.blue, red) ? game.blue : red)
           continue
         }
         const { candidates, p } = model.probabilities(state)
@@ -75,6 +87,8 @@ export function simulate(pack: Pack, start: SeriesState, rollouts = 300, seed = 
       series = open(series, setup.loserSide === 'blue' ? loser : winner, setup.loserFirst ? loser : winner)
       reach[series.games.length] = (reach[series.games.length] ?? 0) + 1
     }
+    const finalWins = wins(series)
+    for (const team of start.teams) if (finalWins[team] > series.bestOf / 2) seriesWins[team]++
     for (const team of start.teams) {
       for (const c of seenNow[team]) thisGame[team][c] = (thisGame[team][c] ?? 0) + 1
       for (const c of seenLater[team]) laterGames[team][c] = (laterGames[team][c] ?? 0) + 1
@@ -84,5 +98,6 @@ export function simulate(pack: Pack, start: SeriesState, rollouts = 300, seed = 
     for (const team of Object.keys(table)) for (const c of Object.keys(table[team])) table[team][c] /= rollouts
   }
   for (const n of Object.keys(reach)) reach[Number(n)] /= rollouts
-  return { rollouts, thisGame, laterGames, reach }
+  for (const team of start.teams) seriesWins[team] /= rollouts
+  return { rollouts, thisGame, laterGames, reach, seriesWins }
 }

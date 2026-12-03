@@ -201,6 +201,17 @@ b { font-weight: 650; }
 .new-series label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
 .new-series select { background: var(--band); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 7px 8px; color: var(--text); }
 
+/* Wants */
+.wants { margin-top: 14px; display: grid; gap: 2px; }
+.wants li { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.wants li.is-take { box-shadow: inset 3px 0 0 var(--us); padding-left: 8px; }
+.want-name { display: block; font-weight: 620; }
+.want-proof { display: block; font-size: 12.5px; color: var(--text-2); }
+.want-option { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
+.want-option b { color: var(--us); font-weight: 650; }
+.want-p { display: grid; justify-items: end; gap: 2px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.want-p b { font-family: var(--mono); font-size: 14px; color: var(--them); font-weight: 600; }
+
 /* Early game */
 .early { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--rule); }
 .early h2 { font-size: 17px; margin-top: 4px; }

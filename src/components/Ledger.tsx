@@ -13,7 +13,7 @@ export function Ledger({ pack, series, us, gone }: Props) {
       <header>
         <p className="eyebrow">Fearless ledger</p>
         <h2 id="ledger-title">What each player has left</h2>
-        <p className="hint">Season pools from GRID games. Struck champions were played earlier in this series. Proven means 2 or more games this season.</p>
+        <p className="hint">Season pools from GRID games. Struck champions were played earlier in this series; dimmed ones are banned or picked in this game. Proven means 2 or more games this season.</p>
       </header>
       <div className="ledger-teams">
         {teams.map(team => (
@@ -27,10 +27,11 @@ export function Ledger({ pack, series, us, gone }: Props) {
                     {row.pool.map(entry => (
                       <Portrait key={entry.champion} champion={entry.champion} size={32}
                         state={entry.status ? (entry.status.reason === 'burned' ? 'burned' : 'banned') : null}
-                        tag={entry.status?.reason === 'burned' ? `G${entry.status.game}` : String(entry.games)} />
+                        tag={entry.status?.reason === 'burned' ? `G${entry.status.game}` : String(entry.games)}
+                        label={entry.status?.reason === 'burned' ? `${entry.champion}, played in Game ${entry.status.game}` : `${entry.champion}, ${entry.games} ${entry.games === 1 ? 'game' : 'games'}`} />
                     ))}
                   </span>
-                  <span className={`ledger-left ${row.left <= 2 ? 'is-thin' : ''}`}><b>{row.left}</b> of {row.proven} proven left</span>
+                  <span className={`ledger-left ${row.left <= 2 ? 'is-thin' : ''}`}><b>{row.left}</b> of {row.proven} proven available</span>
                 </li>
               ))}
             </ul>

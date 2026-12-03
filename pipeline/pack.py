@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -19,6 +20,7 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import numpy as np
+from scipy.optimize import minimize
 
 from pipeline.features import first_blood, first_objective, first_scuttle, gold_lead, jungle_opening, snapshot_at
 from pipeline.forecast import BAN_FEATURES, PICK_FEATURES, Memory, attach_series_bans, day, decisions, fit, region_of
@@ -269,12 +271,18 @@ def summary(values: list[int]) -> dict[str, Any]:
 
 
 def league_shift(games: list[dict[str, Any]]) -> dict[str, Any]:
-    """Comfort picks per team by game number, across every series before the cutoff."""
+    """Comfort picks by game number: in every series, and in the series that went to Game 5.
+
+    A comfort pick is one of the player's five most-played champions before the series started.
+    The second curve compares the same players in the same series, so it holds no selection effect
+    from which series last longer.
+    """
     history: dict[str, Counter[str]] = defaultdict(Counter)
     by_series: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for game in games:
         by_series[game["series_id"]].append(game)
     comfort = defaultdict(lambda: [0, 0])
+    full = defaultdict(lambda: [0, 0])
     for series_id in sorted(by_series, key=lambda s: by_series[s][0]["date"]):
         series = sorted(by_series[series_id], key=lambda g: g["number"])
         frozen = {p: c.copy() for p, c in history.items()}
@@ -284,12 +292,59 @@ def league_shift(games: list[dict[str, Any]]) -> dict[str, Any]:
                 if sum(pool.values()) < 10:
                     continue
                 top = [c for c, _ in pool.most_common(5)]
-                comfort[min(game["number"], 5)][0] += game["champion_of"][player] in top
-                comfort[min(game["number"], 5)][1] += 1
+                hit = game["champion_of"][player] in top
+                number = min(game["number"], 5)
+                comfort[number][0] += hit
+                comfort[number][1] += 1
+                if len(series) >= 5:
+                    full[number][0] += hit
+                    full[number][1] += 1
         for game in series:
             for player in game["roles"]:
                 history[player][game["champion_of"][player]] += 1
-    return {"comfortByGame": {str(k): v for k, v in sorted(comfort.items())}}
+    return {
+        "comfortByGame": {str(k): v for k, v in sorted(comfort.items())},
+        "comfortByGameFive": {str(k): v for k, v in sorted(full.items())},
+        "fiveGameSeries": sum(1 for s in by_series.values() if len(s) >= 5),
+    }
+
+
+def team_strength(games: list[dict[str, Any]], k: float = 24.0) -> dict[str, Any]:
+    """Elo ratings in game order, and a logistic model of blue-side wins on the rating gap.
+
+    The logistic is fitted on each game's pre-game ratings, so it measures how well strength
+    and side predicted results the ratings had not yet seen.
+    """
+    rating: dict[str, float] = defaultdict(lambda: 1500.0)
+    gaps, outcomes = [], []
+    for game in games:
+        sides = {side: team for team, side in game["sides"].items()}
+        blue, red = sides.get("blue"), sides.get("red")
+        if not blue or not red or game["winner"] not in (blue, red):
+            continue
+        expected = 1 / (1 + 10 ** ((rating[red] - rating[blue]) / 400))
+        gaps.append(math.log(expected / (1 - expected)))
+        won = 1.0 if game["winner"] == blue else 0.0
+        outcomes.append(won)
+        rating[blue] += k * (won - expected)
+        rating[red] -= k * (won - expected)
+    x = np.asarray(gaps)
+    y = np.asarray(outcomes)
+
+    def loss(params: np.ndarray) -> tuple[float, np.ndarray]:
+        z = params[0] + params[1] * x
+        p = 1 / (1 + np.exp(-z))
+        eps = 1e-9
+        value = -np.mean(y * np.log(p + eps) + (1 - y) * np.log(1 - p + eps))
+        grad = np.array([np.mean(p - y), np.mean((p - y) * x)])
+        return float(value), grad
+
+    fitted = minimize(loss, np.array([0.0, 1.0]), jac=True, method="L-BFGS-B").x
+    return {
+        "elo": {team: round(value, 1) for team, value in rating.items()},
+        "blue": {"a": r4(fitted[0]), "b": r4(fitted[1])},
+        "games": len(outcomes),
+    }
 
 
 def showcase_block(games: list[dict[str, Any]], series_id: str) -> dict[str, Any] | None:
@@ -377,6 +432,7 @@ def main() -> None:
         "memory": memory_block(memory, today, names, player_names),
         "scout": scout,
         "league": league_shift(before),
+        "strength": team_strength(before),
         "grid": GRID,
         "showcase": showcase_block(games, args.showcase) if args.showcase else None,
     }

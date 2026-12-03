@@ -59,7 +59,7 @@ export function poolsInSeries(pack: Pack, team: string, gone: ReadonlyMap<string
     const provenPool = pool.filter(p => p.games >= 2)
     byRole.set(row.role, {
       id, name: pack.memory.players[id]?.name ?? id, games: row.games, pool: pool.slice(0, limit),
-      proven: provenPool.length, left: provenPool.filter(p => !p.status || p.status.reason === 'banned').length,
+      proven: provenPool.length, left: provenPool.filter(p => !p.status).length,
     })
   }
   return ROLES.filter(role => byRole.has(role)).map(role => ({ role, ...byRole.get(role)! }))

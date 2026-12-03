@@ -34,6 +34,18 @@ describe('scouting selectors', () => {
     for (const r of shift.late) expect(r.g3.rate).toBeGreaterThan(r.g1.rate)
   })
 
+  it('counts as available only champions nobody has banned or picked in this game', () => {
+    const series = fromShowcase(pack, 4, 6)
+    const gone = unavailable(series)
+    const before = poolsInSeries(pack, fly, unavailable(fromShowcase(pack, 4, 0)), 99)
+    const after = poolsInSeries(pack, fly, gone, 99)
+    const banned = [...gone.entries()].filter(([, u]) => u.reason === 'banned').map(([c]) => c)
+    for (const [i, row] of after.entries()) {
+      const lost = before[i].pool.filter(p => p.games >= 2 && !p.status && banned.includes(p.champion)).length
+      expect(row.left).toBe(before[i].left - lost)
+    }
+  })
+
   it('marks what the series has burned in each pool', () => {
     const series = fromShowcase(pack, 4, 0)
     const pools = poolsInSeries(pack, fly, unavailable(series))

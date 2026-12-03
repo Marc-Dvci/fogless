@@ -46,7 +46,7 @@ export function NextAction({ pack, state, us, gone, real, onCommit }: Props) {
             <button type="button" className="forecast-row" onClick={() => onCommit(choice.champion)}
               aria-label={`${verb === 'pick' ? 'Pick' : 'Ban'} ${choice.champion}, ${percent(choice.p)} forecast`}>
               <span className="forecast-rank">{i + 1}</span>
-              <Portrait champion={choice.champion} size={40} eager />
+              <Portrait champion={choice.champion} size={40} eager decorative />
               <span className="forecast-main">
                 <span className="forecast-name">{choice.champion}</span>
                 <span className="forecast-why">{explain(pack, state, choice, choices).join(' · ')}</span>
@@ -85,7 +85,7 @@ export function NextAction({ pack, state, us, gone, real, onCommit }: Props) {
                 <button type="button" disabled={!!u} onClick={() => onCommit(c)} title={u ? `${c}: ${reason(u)}` : c}
                   aria-label={u ? `${c}, ${reason(u)}` : `${verb === 'pick' ? 'Pick' : 'Ban'} ${c}`}>
                   <Portrait champion={c} size={44} state={u ? (u.reason === 'burned' ? 'burned' : 'banned') : null}
-                    tag={u?.reason === 'burned' ? `G${u.game}` : undefined} />
+                    tag={u?.reason === 'burned' ? `G${u.game}` : undefined} decorative />
                   <span>{c}</span>
                 </button>
               </li>

@@ -58,7 +58,7 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
   const thisGame: Row[] = []
   const rest: Row[] = []
   const ranks: { kind: 'pick' | 'ban'; rank: number; league: number; p: number; game: number }[] = []
-  const found = { thisGame: { model: 0, league: 0, picks: 0 }, restOfSeries: { model: 0, league: 0, picks: 0 } }
+  const found = { thisGame: { model: 0, league: 0, picks: 0 }, restOfSeries: { model: 0, league: 0, picks: 0 }, nextPick: { model: 0, league: 0, picks: 0 } }
   for (const s of held) {
     const pack = packFor(s.date)
     const model = modelOf(pack)
@@ -91,6 +91,11 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
               found.thisGame.picks++
               found.thisGame.model += simNow.has(c) ? 1 : 0
               found.thisGame.league += meta.has(c) ? 1 : 0
+            }
+            if (picksLeft.length) {
+              found.nextPick.picks++
+              found.nextPick.model += simNow.has(picksLeft[0]) ? 1 : 0
+              found.nextPick.league += meta.has(picksLeft[0]) ? 1 : 0
             }
             for (const c of new Set([...picksLeft, ...later])) {
               found.restOfSeries.picks++
@@ -139,6 +144,7 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
       note: 'Share of the real remaining picks of a team found in the five champions ranked highest at that slot',
       thisGame: { model: found.thisGame.model / found.thisGame.picks, league: found.thisGame.league / found.thisGame.picks, picks: found.thisGame.picks },
       restOfSeries: { model: found.restOfSeries.model / found.restOfSeries.picks, league: found.restOfSeries.league / found.restOfSeries.picks, picks: found.restOfSeries.picks },
+      nextPick: { model: found.nextPick.model / found.nextPick.picks, league: found.nextPick.league / found.nextPick.picks, picks: found.nextPick.picks },
     },
     decisions: {
       pick: topk(ranks.filter(r => r.kind === 'pick')), ban: topk(ranks.filter(r => r.kind === 'ban')),

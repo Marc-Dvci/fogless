@@ -12,7 +12,7 @@ Fogless reads the official GRID match data published for the Sky's The Limit 202
 | Games with all 20 draft actions in tournament order | 1,697 |
 | Games by league | LCK 554 · LEC 547 · LCS 212 · LTA South 194 · LTA North 189 · LTA Cross-Conference 40 |
 | 2026 games | 452 |
-| Player-games given a role | 17,350 of 17,365 |
+| Rostered player-games given a role | 17,350 of 17,365 (a few rosters list a substitute) |
 
 `pipeline/grid.py` streams each `.jsonl.zst` feed once. For every game it keeps:
 
@@ -26,7 +26,7 @@ Fogless reads the official GRID match data published for the Sky's The Limit 202
 Roles are not in the feed. `pipeline/features.py` assigns them from where each player stands
 between 2:00 and 8:00: the player with most samples in jungle or river is the jungler, top and mid
 take the player with most samples in their lane, and of the two left the one with less net worth at
-10:00 is the support. 93.4% of player-games get the role that player plays most often.
+10:00 is the support. The assignment is consistent: 93.4% of player-games get the role that the same player is assigned most often across all of that player's games.
 
 ## Season boundary
 

@@ -50,7 +50,7 @@ export function DraftBoard({ pack, series, us, ranks }: Props) {
                       <span className="slot-number">{slot + 1}</span>
                       {action
                         ? <>
-                          <Portrait champion={action.champion} size={28} state={action.kind === 'ban' ? 'banned' : null} />
+                          <Portrait champion={action.champion} size={28} state={action.kind === 'ban' ? 'banned' : null} decorative />
                           <span className="slot-name">{action.champion}</span>
                           {rank && <span className={`slot-rank ${rank.rank <= 5 ? 'is-hit' : ''}`} title={`Forecast rank ${rank.rank}, ${(rank.p * 100).toFixed(1)}%`}>#{rank.rank}</span>}
                         </>

@@ -94,7 +94,7 @@ export function SeriesView(props: Props) {
         <span className="burned-count"><b>{lockouts.size}</b> champions burned by earlier games</span>
         {lockouts.size > 0 && (
           <span className="burned-strip" aria-label="Burned champions">
-            {[...lockouts.keys()].map(c => <Portrait key={c} champion={c} size={22} state="burned" />)}
+            {[...lockouts.entries()].map(([c, g]) => <Portrait key={c} champion={c} size={22} state="burned" label={`${c}, played in Game ${g}`} />)}
           </span>
         )}
         <span className="history">

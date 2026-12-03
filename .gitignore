@@ -30,3 +30,10 @@ stl-grid-starter/
 *.duckdb
 /03_*.md
 /film/
+.coverage
+coverage-python.md
+.pytest_cache/
+.ruff_cache/
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
