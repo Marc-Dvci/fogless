@@ -2,3 +2,5 @@
 *.sh text eol=lf
 src/data/*.json linguist-generated
 tests/fixtures/*.json linguist-generated
+public/data/*.json linguist-generated
+docs/*.json linguist-generated
