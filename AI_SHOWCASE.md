@@ -10,6 +10,8 @@ it went into the repository.
 | Review of the decision core | Junie CLI | 16.0 min | USD 0.64 | 13 findings, each reproduced on the shipped data |
 | Fixes with regression tests | Junie CLI | 5.8 min | USD 0.16 | 8 fixes, 9 new tests, no forecast probability changed |
 | Strict types for the Python pipeline | Junie in Air, inside PyCharm | 5.1 min | USD 0.17 | mypy errors 55 to 0; pack and parity fixture byte-identical |
+| Qodana's findings in the pipeline | Junie CLI | 30.0 min | USD 0.59 | 14 findings fixed; Qodana's own linter reports none |
+| **Five sessions** | | **59.6 min** | **USD 1.65** | |
 
 ## The setup
 
@@ -94,6 +96,18 @@ dictionaries in the pack builder, a loop variable renamed where one name held tw
 the [CI pipeline job](.github/workflows/ci.yml) now runs it. I read the changes in Air's Review Code view, then
 rebuilt the data pack and the parity fixture from the GRID games: both are byte-identical to the committed
 files.
+
+## Session 5: Qodana's findings
+
+Qodana's first run on the public repository reported 14 findings in the pipeline code: loosely typed sorted
+lists, two comparisons PyCharm reads as always true, an optional import without a fallback name, and a protocol
+the parity adapter did not visibly satisfy. I set Qodana's scope to the pipeline, with the reason for each
+category it leaves out written in [`qodana.yaml`](qodana.yaml), and gave Junie the 14 findings with the same
+rule as before: no computation, constant or output may change.
+
+Junie fixed them with annotations, casts and narrowing checks, then ran Qodana's own linter image
+(`jetbrains/qodana-python-community:2026.3`) locally to confirm zero findings, with mypy, Ruff and pytest
+passing. I rebuilt the data pack and the parity fixture once more: both are byte-identical.
 
 ## PyCharm's inspector and Qodana
 
