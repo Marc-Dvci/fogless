@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import packJson from '../../public/data/pack.json'
 import calibration from '../../src/data/calibration.json'
 import { banTargets, laterGamesMax, optionFor, ourBansLeft, ourNext, picksLeft, proof, rolesLeft, takeTargets, wanted, type Want } from '../../src/core/advice'
-import { calibrate, leagueMeta, teamHabit } from '../../src/core/calibration'
+import { calibrate, leagueMeta } from '../../src/core/calibration'
 import { explain, rankOf } from '../../src/core/explain'
 import { forecast, openRoles } from '../../src/core/forecast'
 import type { Pack } from '../../src/core/pack'
@@ -58,7 +58,7 @@ describe('advice from the simulation', () => {
     const legal = pack.champions.filter(c => !unavailable(start).has(c))
     const c = bans[0].champion
     const n = picksLeft(start, them)
-    const inputs = { sim: outlook.thisGame[them][c] ?? 0, meta: leagueMeta(pack, legal)(c, n), team: teamHabit(pack, them, legal)(c, n) }
+    const inputs = { sim: outlook.thisGame[them][c] ?? 0, meta: leagueMeta(pack, legal)(c, n) }
     expect(bans[0].thisGame).toBeCloseTo(calibrate(inputs, calibration.thisGame), 12)
   })
 
@@ -68,7 +68,7 @@ describe('advice from the simulation', () => {
       const raw = Math.min(1, (outlook.thisGame[them][t.champion] ?? 0) + (outlook.laterGames[them][t.champion] ?? 0))
       const legal = pack.champions.filter(c => !unavailable(start).has(c))
       const picks = picksLeft(start, them) + 5 * laterGamesMax(start)
-      const inputs = { sim: raw, meta: leagueMeta(pack, legal)(t.champion, picks), team: teamHabit(pack, them, legal)(t.champion, picks) }
+      const inputs = { sim: raw, meta: leagueMeta(pack, legal)(t.champion, picks) }
       expect(t.restOfSeries).toBeCloseTo(calibrate(inputs, calibration.restOfSeries), 12)
     }
   })

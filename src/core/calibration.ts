@@ -1,10 +1,10 @@
 import type { Pack } from './pack'
 
 /**
- * Logistic calibration of a simulated share against two priors a scouting sheet would use, league meta
- * and the team's own pick habit:
+ * Logistic calibration of a simulated share against league meta:
  * calibrated = sigmoid(c0 + c1 * logit(simulated share) + c2 * logit(league meta) + c3 * logit(team habit)).
- * The baselines have the same form with some coefficients at zero.
+ * The app's model has c3 = 0; the held-out check fits the baselines (league meta alone, and a scouting
+ * sheet of league meta and the team's own habit) in the same form with other coefficients at zero.
  */
 export type Calibration = { coef: readonly number[] }
 
@@ -19,10 +19,10 @@ export function logit(p: number, floor = SIM_FLOOR) {
 
 const sigmoid = (z: number) => 1 / (1 + Math.exp(-z))
 
-export type Inputs = { sim: number; meta: number; team: number }
+export type Inputs = { sim: number; meta: number; team?: number }
 
 /** The calibration's inputs: intercept, then the logits of the simulated share, the league meta prior and the team habit prior. */
-export const features = ({ sim, meta, team }: Inputs) => [1, logit(sim), logit(meta, META_FLOOR), logit(team, META_FLOOR)]
+export const features = ({ sim, meta, team = 0 }: Inputs) => [1, logit(sim), logit(meta, META_FLOOR), logit(team, META_FLOOR)]
 
 export function calibrate(inputs: Inputs, calibration: Calibration) {
   const x = features(inputs)

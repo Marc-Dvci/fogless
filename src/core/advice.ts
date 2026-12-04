@@ -1,5 +1,5 @@
 import calibration from '../data/calibration.json'
-import { calibrate, leagueMeta, teamHabit } from './calibration'
+import { calibrate, leagueMeta } from './calibration'
 import { openRoles } from './forecast'
 import { ROLES, type Kind, type Pack, type Role } from './pack'
 import type { Outlook } from './simulate'
@@ -85,8 +85,6 @@ export function wants(pack: Pack, series: SeriesState, outlook: Outlook, us: str
   const gone = unavailable(series)
   const legal = pack.champions.filter(c => !gone.has(c))
   const meta = leagueMeta(pack, legal)
-  const habitThem = teamHabit(pack, them, legal)
-  const habitUs = teamHabit(pack, us, legal)
   const theirNow = picksLeft(series, them)
   const laterPicks = 5 * laterGamesMax(series)
   const theirRoles = rolesLeft(pack, series, them)
@@ -100,15 +98,9 @@ export function wants(pack: Pack, series: SeriesState, outlook: Outlook, us: str
     const ours = proof(pack, us, champion, ourRoles.length ? ourRoles : ROLES)
     out.push({
       champion,
-      thisGame: calibrate({ sim: now, meta: meta(champion, theirNow), team: habitThem(champion, theirNow) }, calibration.thisGame),
-      restOfSeries: calibrate(
-        { sim: Math.min(1, now + later), meta: meta(champion, theirNow + laterPicks), team: habitThem(champion, theirNow + laterPicks) },
-        calibration.restOfSeries,
-      ),
-      ourLater: calibrate(
-        { sim: outlook.laterGames[us]?.[champion] ?? 0, meta: meta(champion, laterPicks), team: habitUs(champion, laterPicks) },
-        calibration.restOfSeries,
-      ),
+      thisGame: calibrate({ sim: now, meta: meta(champion, theirNow) }, calibration.thisGame),
+      restOfSeries: calibrate({ sim: Math.min(1, now + later), meta: meta(champion, theirNow + laterPicks) }, calibration.restOfSeries),
+      ourLater: calibrate({ sim: outlook.laterGames[us]?.[champion] ?? 0, meta: meta(champion, laterPicks) }, calibration.restOfSeries),
       theirs: proof(pack, them, champion, theirRoles.length ? theirRoles : ROLES),
       ours,
       takeable: !!ours && ours.games >= 2 && ourRoles.includes(ours.role),

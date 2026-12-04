@@ -60,61 +60,89 @@ app ships, the real action was in the top five for 55 of its 100 draft actions
 
 ## 3. The series simulation
 
-`src/core/simulate.ts` plays the rest of the series 400 times from the current slot, with the
-forecast drafting for both teams, a coin flip for each game's winner, and the next game's side and
-draft order drawn from what losers chose in 247 game changes of 2026 (red side 78%, first pick 58%).
+`src/core/simulate.ts` plays the rest of the series 400 times from the current slot. The forecast
+drafts for both teams. Each game's winner is drawn from team strength and side: Elo ratings over
+every GRID game before the pack date, and a logistic model of blue-side wins on the rating gap
+fitted on the pre-game ratings (`team_strength` in `pipeline/pack.py`). The next game's side and
+draft order are drawn from what losers chose in 247 game changes of 2026 (red side 78%, first pick 58%).
 
-From the finishes it reads, for each team and champion:
+From the finishes it reads, for each team and champion, the share in which the team picks it later
+in this game and the share in which it picks it in this game or a later one. Each share is combined
+with league meta and the team's own habit, and calibrated (below).
 
-- the share of finishes in which the team picks it later in this game, which is what a ban removes;
-- the share in which the team picks it in this game or a later one, which is what taking it first removes.
+**What they want** lists the opponent's champions with both calibrated chances and one option:
 
-**Ban what they want this game** ranks the opponent's champions by the first share. **Take it before
-they can** ranks by the second share the champions that one of our players has played at least
-twice this season in a role we still need.
+- **Ban it** when a ban is our next action. The list is sorted by the chance in this game, because a ban lasts one game.
+- **Take it** when our next action is a pick and one of our players has played the champion at least
+  twice this season in a role we still need. The list is sorted by the chance before the series
+  ends, because a pick is burned for both teams. The row also shows what taking it costs: the
+  calibrated chance that we would have picked it ourselves in a later game.
+- **Ban it at slot n** when the next ban of ours comes after a pick, and **Expect it** when we have no ban left in this game.
 
 ### Calibration on held-out series
 
-`tests/eval/simulation.eval.ts` runs the browser code on 55 series from 1 May 2026, each
-with the latest monthly pack built before it started. At four slots of every game it simulates the
-rest of the series and compares the share of finishes in which a team picks a champion with what
-the team picked ([simulation-check.json](simulation-check.json)).
+`tests/eval/simulation.eval.ts` runs the browser code on 55 series from 1 May 2026, each with the
+latest monthly pack built before it started. At slots 1, 7, 13 and 17 of every game it simulates the
+rest of the series 400 times, the number the app uses, and records for every team and legal champion
+the simulated share, two priors and what the team then picked
+([simulation-check.json](simulation-check.json)).
 
-Calibration (Platt scaling in logit space) is fitted on the 40 series that started
-before 1 July 2026 and checked on the 15 series that started after
-(44 games), at slots 1, 7, 13 and 17 of every game.
+The priors are what a scouting sheet written before the game would say. Each spreads the picks the
+team has left (in this game, or in this game and every game the series can still reach) over the
+champions still legal:
 
-| Check set (15 series) | Team-champion pairs | Brier, raw | Brier, calibrated | Brier, league meta |
+- **league meta**: in proportion to the recency-weighted league pick rate;
+- **team habit**: in proportion to the team's own recency-weighted picks.
+
+Four logistic models are fitted on the 40 series that started before 1 July 2026 and scored on the
+15 series that started after (44 games):
+
+| Model | Inputs |
+|---|---|
+| League meta | the league meta prior |
+| Scouting sheet | league meta and team habit |
+| Simulation | the simulated share |
+| Fogless | the simulated share and league meta. This is what the app shows (`src/core/calibration.ts`, coefficients in `src/data/calibration.json`) |
+
+| Check set, 48,240 team-champion pairs | Log loss: league meta | Scouting sheet | Simulation | Fogless |
 |---|---:|---:|---:|---:|
-| Picks later in this game | 48,240 | 0.0240 | 0.0238 | 0.0236 |
-| Picks before the series ends | 48,240 | 0.0509 | 0.0507 | 0.0594 |
-| Picks in the whole series, from the start of Game 1 | 4,680 | 0.0760 | 0.0758 | 0.0940 |
+| Picks later in this game | 0.0989 | 0.1018 | 0.1029 | 0.0980 |
+| Picks before the series ends | 0.1814 | 0.1877 | 0.1881 | 0.1816 |
 
-| Calibrated share | Range | Pairs | Predicted | Observed |
+| Top five of a slot: share of the team's real picks they hold | League meta | Scouting sheet | Simulation | Fogless |
+|---|---:|---:|---:|---:|
+| Picks later in this game | 16.6% | 16.3% | 16.4% | 18.9% |
+| Picks before the series ends | 13.8% | 13.5% | 12.0% | 13.2% |
+
+For the rest of the current game, the chances Fogless shows have the lowest log loss of the four, and
+their top five holds 18.9% of the team's real picks against 16.6% for league meta. Before the series
+ends, they match league meta. A sheet that adds each team's own habit, as fitted on May and June,
+scores worse than league meta alone on the series from July on, which is why the app leaves the team
+habit to the forecast that drafts inside the simulation.
+
+The chances Fogless shows match what happened on the check set:
+
+| Chance shown | Range | Pairs | Predicted | Observed |
 |---|---|---:|---:|---:|
-| this game | 0.0% to 2.0% | 33,079 | 0.7% | 0.7% |
-| this game | 2.0% to 5.0% | 6,085 | 3.4% | 3.4% |
-| this game | 5.0% to 10.0% | 6,446 | 7.3% | 7.2% |
-| this game | 10.0% to 20.0% | 2,614 | 12.6% | 11.9% |
-| before the series ends | 0.0% to 2.0% | 19,646 | 0.8% | 1.1% |
-| before the series ends | 2.0% to 5.0% | 9,773 | 3.1% | 1.8% |
-| before the series ends | 5.0% to 10.0% | 6,199 | 7.1% | 5.7% |
-| before the series ends | 10.0% to 20.0% | 8,764 | 14.5% | 13.7% |
-| before the series ends | 20.0% to 35.0% | 3,797 | 24.5% | 23.8% |
-
-The "before the series ends" shares behind **Take it before they can** score a Brier of
-0.0507 against 0.0594 for league meta, and 0.0758 against 0.0940 from the start of
-Game 1. Ranked by simulated share, the five champions at the top of a slot hold 18.8% of the
-team's real remaining picks in that game, against 16.0% for the five most-picked champions in the league.
+| this game | 0.0% to 2.0% | 32,238 | 0.5% | 0.5% |
+| this game | 2.0% to 5.0% | 6,895 | 3.2% | 3.8% |
+| this game | 5.0% to 10.0% | 6,018 | 7.3% | 7.2% |
+| this game | 10.0% to 20.0% | 3,047 | 12.6% | 12.0% |
+| before the series ends | 0.0% to 2.0% | 23,522 | 0.6% | 0.6% |
+| before the series ends | 2.0% to 5.0% | 6,947 | 3.2% | 4.1% |
+| before the series ends | 5.0% to 10.0% | 4,930 | 7.4% | 5.7% |
+| before the series ends | 10.0% to 20.0% | 8,875 | 14.6% | 13.1% |
+| before the series ends | 20.0% to 35.0% | 3,715 | 24.9% | 24.1% |
+| before the series ends | 35.0% to 50.0% | 251 | 37.8% | 35.5% |
 
 The same file scores every single draft action of all 55 series with the browser code and the monthly packs:
 
 | 1,620 decisions each | Fogless top 1 | Top 3 | Top 5 | League meta top 5 |
 |---|---:|---:|---:|---:|
-| Picks | 14.4% | 31.1% | 43.4% | 21.7% |
-| Bans | 18.5% | 39.6% | 51.5% | 40.2% |
-| Picks, Games 3 to 5 (520) | 13.5% | 31.5% | 45.0% | 24.4% |
-| Bans, Games 3 to 5 (520) | 20.0% | 40.0% | 51.5% | 37.7% |
+| Picks | 14.4% | 31.1% | 43.3% | 21.6% |
+| Bans | 18.5% | 39.6% | 51.5% | 39.9% |
+| Picks, Games 3 to 5 (520) | 13.5% | 31.5% | 44.6% | 24.2% |
+| Bans, Games 3 to 5 (520) | 20.0% | 40.0% | 51.5% | 37.5% |
 
 ## 4. The scouting report
 
@@ -122,8 +150,10 @@ The Scout view reads season aggregates from the pack:
 
 - **What repeats**: each ban and pick as "n of N games", with first bans, first picks and record.
 - **Games 3 to 5**: the share of picks taken from the player's five most-played champions, by game
-  number, against every 2025-26 GRID series (54% in Game 1, 27% in Game 5), and the champions whose
-  share moves most between Game 1 and Games 3 to 5.
+  number, against every 2025-26 GRID series, and the champions whose share moves most between Game 1
+  and Games 3 to 5. Series that last longer are not a random sample, so the reference fact compares
+  the same players in the same series: in the 26 series that went to Game 5 before 23 May 2026, the
+  share falls from 54% in Game 1 to 27% in Game 5.
 - **First fifteen minutes**: per side, jungle start side and camp, first scuttle, first epic monster,
   first blood, gold at 15:00 and the jungler's position at 3:15 or the team's kills before 10:00 on a
   12 by 12 map grid. These are descriptive with counts. On held-out 2026 games, team-specific jungle

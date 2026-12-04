@@ -33,13 +33,23 @@
     "coef": [
      -0.4435,
      0,
-     0.8382
+     0.8382,
+     0
+    ]
+   },
+   "sheet": {
+    "coef": [
+     -0.4826,
+     0,
+     0.6376,
+     0.1541
     ]
    },
    "simulation": {
     "coef": [
      -0.6685,
      0.7303,
+     0,
      0
     ]
    },
@@ -47,7 +57,8 @@
     "coef": [
      -0.2549,
      0.3482,
-     0.5111
+     0.5111,
+     0
     ]
    }
   },
@@ -89,6 +100,61 @@
      "n": 8,
      "predicted": 0.2105,
      "observed": 0.5
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 0,
+     "predicted": 0,
+     "observed": 0
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 0,
+     "predicted": 0,
+     "observed": 0
+    }
+   ]
+  },
+  "sheet": {
+   "brier": 0.024,
+   "logLoss": 0.1018,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 32499,
+     "predicted": 0.0044,
+     "observed": 0.0057
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 8883,
+     "predicted": 0.0326,
+     "observed": 0.057
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 5153,
+     "predicted": 0.0705,
+     "observed": 0.067
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 1699,
+     "predicted": 0.1218,
+     "observed": 0.1136
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 6,
+     "predicted": 0.2068,
+     "observed": 0.3333
     },
     {
      "from": 0.35,
@@ -218,6 +284,7 @@
   },
   "topFive": {
    "meta": 0.1656,
+   "sheet": 0.1631,
    "simulation": 0.164,
    "stacked": 0.1891
   }
@@ -230,13 +297,23 @@
     "coef": [
      -0.7987,
      0,
-     0.6842
+     0.6842,
+     0
+    ]
+   },
+   "sheet": {
+    "coef": [
+     -0.7985,
+     0,
+     0.5054,
+     0.1252
     ]
    },
    "simulation": {
     "coef": [
      -0.3815,
      0.7258,
+     0,
      0
     ]
    },
@@ -244,7 +321,8 @@
     "coef": [
      -0.525,
      0.3441,
-     0.3834
+     0.3834,
+     0
     ]
    }
   },
@@ -300,6 +378,61 @@
      "n": 4,
      "predicted": 0.5116,
      "observed": 0.5
+    }
+   ]
+  },
+  "sheet": {
+   "brier": 0.0519,
+   "logLoss": 0.1877,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 24174,
+     "predicted": 0.0054,
+     "observed": 0.005
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 7592,
+     "predicted": 0.0339,
+     "observed": 0.0474
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 7469,
+     "predicted": 0.072,
+     "observed": 0.1189
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 6817,
+     "predicted": 0.1449,
+     "observed": 0.1526
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 2038,
+     "predicted": 0.2431,
+     "observed": 0.1977
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 135,
+     "predicted": 0.389,
+     "observed": 0.3778
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 15,
+     "predicted": 0.6222,
+     "observed": 0.1333
     }
    ]
   },
@@ -415,6 +548,7 @@
   },
   "topFive": {
    "meta": 0.1379,
+   "sheet": 0.1354,
    "simulation": 0.1204,
    "stacked": 0.1323
   }
@@ -473,6 +607,61 @@
      "n": 0,
      "predicted": 0,
      "observed": 0
+    }
+   ]
+  },
+  "sheet": {
+   "brier": 0.0787,
+   "logLoss": 0.2663,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 1995,
+     "predicted": 0.0056,
+     "observed": 0.0065
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 640,
+     "predicted": 0.0347,
+     "observed": 0.0547
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 812,
+     "predicted": 0.073,
+     "observed": 0.1613
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 866,
+     "predicted": 0.1495,
+     "observed": 0.1986
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 350,
+     "predicted": 0.2415,
+     "observed": 0.2371
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 14,
+     "predicted": 0.3798,
+     "observed": 0.3571
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 3,
+     "predicted": 0.6285,
+     "observed": 0.3333
     }
    ]
   },
