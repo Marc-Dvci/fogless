@@ -13,7 +13,7 @@ from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 import numpy as np
 from numpy.typing import NDArray
@@ -109,7 +109,7 @@ class Memory:
 
 
 class Lookup(Protocol):
-    def get(self, key: Any, today: int) -> float: ...
+    def get(self, key: Any, today: int, /) -> float: ...
 
 
 class MemoryLike(Protocol):
@@ -357,7 +357,7 @@ def negative_log_likelihood(weights: NDArray[Any], rows: Sequence[Decision], l2:
     grad = np.zeros_like(weights)
     for row in rows:
         scores = row.x @ weights
-        norm = logsumexp(scores)
+        norm = cast(np.float64, cast(Any, logsumexp(scores)))
         probs = np.exp(scores - norm)
         total += norm - scores[row.chosen]
         grad += probs @ row.x - row.x[row.chosen]

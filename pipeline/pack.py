@@ -14,7 +14,7 @@ import math
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -175,7 +175,9 @@ def scout_team(team: str, games: list[dict[str, Any]], comfort_pool: dict[str, C
             comfort[min(number, 5)][1] += 1
         m = macro[side]
         m["games"] += 1
-        jungler = next((p for p, r in game["roles"].items() if r == "jungle" and game["team_of"].get(p) == team), None)
+        jungler = next(
+            (p for p, r in cast(dict[str, str], game["roles"]).items() if r == "jungle" and game["team_of"].get(p) == team), None
+        )
         if jungler:
             opening = jungle_opening(game, jungler, side)
             if opening:
@@ -188,8 +190,8 @@ def scout_team(team: str, games: list[dict[str, Any]], comfort_pool: dict[str, C
                 by["top"] += opening["start_side"] == "top"
                 by["wins"] += won
             at = snapshot_at(game, 195).get(jungler)
-            if at and at[0] is not None:
-                m["jungle315"][cell(at[0], at[1])] += 1
+            if at and (at_x := at[0]) is not None:
+                m["jungle315"][cell(at_x, cast(int, at[1]))] += 1
         scuttle = first_scuttle(game, team)
         if scuttle:
             m["scuttle"][scuttle] += 1
@@ -318,7 +320,7 @@ def team_strength(games: list[dict[str, Any]], k: float = 24.0) -> dict[str, Any
     rating: dict[str, float] = defaultdict(lambda: 1500.0)
     gaps, outcomes = [], []
     for game in games:
-        sides = {side: team for team, side in game["sides"].items()}
+        sides = {side: team for team, side in cast(dict[str, str], game["sides"]).items()}
         blue, red = sides.get("blue"), sides.get("red")
         if not blue or not red or game["winner"] not in (blue, red):
             continue
@@ -335,7 +337,7 @@ def team_strength(games: list[dict[str, Any]], k: float = 24.0) -> dict[str, Any
         z = params[0] + params[1] * x
         p = 1 / (1 + np.exp(-z))
         eps = 1e-9
-        value = -np.mean(y * np.log(p + eps) + (1 - y) * np.log(1 - p + eps))
+        value = -cast(np.float64, np.mean(y * np.log(p + eps) + (1 - cast(Any, y)) * np.log(1 - p + eps)))
         grad = np.array([np.mean(p - y), np.mean((p - y) * x)])
         return float(value), grad
 
@@ -387,7 +389,7 @@ def main() -> None:
     for g in games:
         starts.setdefault(g["series_id"], g["date"])
     before = [g for g in games if starts[g["series_id"]] < args.as_of]
-    catalog = sorted({a["champion"] for g in games for a in g["draft"]})
+    catalog = sorted({cast(str, a["champion"]) for g in games for a in g["draft"]})
     priors = role_priors(before)
     rows, memory = decisions(before, catalog, priors)
     weights = {}

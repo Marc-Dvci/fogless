@@ -18,15 +18,13 @@ from typing import Any
 import zstandard
 
 try:
-    import orjson
-
-    def loads(line: str | bytes) -> Any:
-        return orjson.loads(line)
+    from orjson import loads as _loads
 except ImportError:  # pragma: no cover - the standard parser is a slower equivalent
-    import json
+    from json import loads as _loads  # type: ignore[assignment]
 
-    def loads(line: str | bytes) -> Any:
-        return json.loads(line)
+
+def loads(line: str | bytes) -> Any:
+    return _loads(line)
 
 
 SNAPSHOT_STEP = 5

@@ -19,7 +19,7 @@ if __package__ in (None, ""):
 import numpy as np
 from scipy.special import logsumexp
 
-from pipeline.forecast import BAN_FEATURES, PICK_FEATURES, features
+from pipeline.forecast import BAN_FEATURES, PICK_FEATURES, MemoryLike, features
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,11 +28,11 @@ class _Lookup:
     def __init__(self, read: Any) -> None:
         self.read = read
 
-    def get(self, key: tuple[Any, ...], _today: int) -> float:
+    def get(self, key: Any, _today: int) -> float:
         return float(self.read(key) or 0.0)
 
 
-class PackMemory:
+class PackMemory(MemoryLike):
     """The pack's decayed counts behind the same `get` interface the training memory uses."""
 
     def __init__(self, pack: dict[str, Any]) -> None:
@@ -68,11 +68,31 @@ class PackMemory:
                 return memory["pairs"]["one"].get(key[1], 0.0)
             return memory["pairs"][key[0]].get(f"{key[1]}|{key[2]}", 0.0)
 
-        self.league = _Lookup(league)
-        self.region = _Lookup(region)
-        self.team = _Lookup(team)
-        self.player = _Lookup(player)
-        self.pairs = _Lookup(pairs)
+        self._league = _Lookup(league)
+        self._region = _Lookup(region)
+        self._team = _Lookup(team)
+        self._player = _Lookup(player)
+        self._pairs = _Lookup(pairs)
+
+    @property
+    def league(self) -> _Lookup:
+        return self._league
+
+    @property
+    def region(self) -> _Lookup:
+        return self._region
+
+    @property
+    def team(self) -> _Lookup:
+        return self._team
+
+    @property
+    def player(self) -> _Lookup:
+        return self._player
+
+    @property
+    def pairs(self) -> _Lookup:
+        return self._pairs
 
 
 def showcase_decisions(pack: dict[str, Any]) -> list[dict[str, Any]]:

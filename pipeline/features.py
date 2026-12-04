@@ -8,7 +8,7 @@ early-game facts are the ones an analyst notes while scrubbing the first fifteen
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any
+from typing import Any, cast
 
 from pipeline.rift import half, lane_of, nearest_camp, own_half, zone
 
@@ -16,9 +16,9 @@ ROLES = ("top", "jungle", "mid", "bot", "support")
 Game = dict[str, Any]
 
 
-def snapshot_at(game: Game, t: int) -> dict[str, list[int]]:
+def snapshot_at(game: Game, t: int) -> dict[str, list[int | None]]:
     """Positions and net worth of every player at the last snapshot at or before t seconds."""
-    best: dict[str, list[int]] = {}
+    best: dict[str, list[int | None]] = {}
     for snap in game["snapshots"]:
         if snap["t"] > t:
             break
@@ -47,7 +47,7 @@ def infer_roles(game: Game, start: int = 120, end: int = 480) -> dict[str, str]:
             for pid, (x, y, _nw) in snap["p"].items():
                 if x is not None:
                     samples.setdefault(pid, Counter())[lane_of(zone(x, y))] += 1
-    worth = {pid: values[2] for pid, values in snapshot_at(game, 600).items()}
+    worth = {pid: cast(int, values[2]) for pid, values in snapshot_at(game, 600).items()}
     roles: dict[str, str] = {}
     for players in team_players(game).values():
         left = [pid for pid in players if pid in samples]
@@ -84,14 +84,15 @@ def jungle_opening(game: Game, jungler: str, side: str) -> dict[str, Any] | None
         return None
     camp, distance = nearest_camp(first["x"], first["y"])
     snap = snapshot_at(game, 195).get(jungler)
-    end_zone = zone(snap[0], snap[1]) if snap and snap[0] is not None else None
+    snap_x = snap[0] if snap else None
+    end_zone = zone(snap_x, cast(int, snap[1])) if snap and snap_x is not None else None
     early = [row for row in levels[:3]]
     return {
         "start_side": half(first["x"], first["y"]),
         "start_camp": camp.split(":", 1)[1] if distance < 1_400 else None,
         "invade": not own_half(side, first["x"], first["y"]),
         "end_zone": end_zone,
-        "end_side": half(snap[0], snap[1]) if snap and snap[0] is not None else None,
+        "end_side": half(snap_x, cast(int, snap[1])) if snap and snap_x is not None else None,
         "path": [[row["t"], row["x"], row["y"]] for row in early],
     }
 
@@ -139,8 +140,8 @@ def gold_lead(game: Game, team: str, t: int) -> int | None:
     if not snap or game.get("duration", 0) and game["duration"] < t:
         return None
     teams = team_players(game)
-    ours = sum(snap[pid][2] for pid in teams.get(team, []) if pid in snap)
-    theirs = sum(snap[pid][2] for other, pids in teams.items() if other != team for pid in pids if pid in snap)
+    ours = sum(cast(int, snap[pid][2]) for pid in teams.get(team, []) if pid in snap)
+    theirs = sum(cast(int, snap[pid][2]) for other, pids in teams.items() if other != team for pid in pids if pid in snap)
     return ours - theirs
 
 

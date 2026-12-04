@@ -10,6 +10,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import cast
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -39,7 +40,7 @@ def main() -> None:
         starts.setdefault(g["series_id"], g["date"])
     train = {s for s, d in starts.items() if d < args.train_before}
     test = {s for s, d in starts.items() if d >= args.test_from}
-    catalog = sorted({a["champion"] for g in games for a in g["draft"]})
+    catalog = sorted({cast(str, a["champion"]) for g in games for a in g["draft"]})
     priors = role_priors(g for g in games if g["series_id"] in train)
     rows, _ = decisions(games, catalog, priors)
     report: dict = {
