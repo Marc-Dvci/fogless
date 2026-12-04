@@ -92,15 +92,16 @@ describe('advice from the simulation', () => {
   })
 
   it.each([
-    [true, 'pick', [14, 16], 'take', 'Take it'],
-    [true, 'ban', [1, 3], 'ban or take', 'Ban or take'],
-    [false, 'ban', [1, 3], 'ban', 'Ban it'],
-    [false, 'pick', [14, 16], 'ban', 'Ban it at slot 14'],
-    [false, 'pick', [], 'expect', 'Expect it'],
-    [true, null, [], 'expect', 'Expect it'],
-  ] as const)('offers one option: takeable %s, next %s, bans left %j gives %s', (takeable, next, bans, kind, label) => {
+    [true, 'pick', [14, 16], [7, 10], 'take', 'Take it'],
+    [true, 'ban', [1, 3], [7, 10], 'ban or take', 'Ban now or take at slot 7'],
+    [true, 'ban', [14, 16], [], 'ban', 'Ban it'],
+    [false, 'ban', [1, 3], [7, 10], 'ban', 'Ban it'],
+    [false, 'pick', [14, 16], [7], 'ban', 'Ban it at slot 14'],
+    [false, 'pick', [], [18], 'expect', 'Expect it'],
+    [true, null, [], [], 'expect', 'Expect it'],
+  ] as const)('offers one option: takeable %s, next %s, bans %j, picks %j gives %s', (takeable, next, bans, picks, kind, label) => {
     const want = { takeable } as Want
-    expect(optionFor(want, next, bans)).toEqual({ kind, label })
+    expect(optionFor(want, next, { bans, picks })).toEqual({ kind, label })
   })
 
   it('has no next action, pick or ban left once the game has a winner', () => {
@@ -174,5 +175,22 @@ describe('explanations across the whole showcase series', () => {
     ['ban on their player', /^takes .+'s pick$/],
   ])('uses the %s phrase somewhere in the series', (_name, pattern) => {
     expect([...phrases].some(p => pattern.test(p))).toBe(true)
+  })
+})
+
+describe('the showcase series, replayed with the shipped pack', () => {
+  it('puts 13, 11, 10, 12 and 9 of each game\'s 20 real actions in the forecast\'s top five: 55 of 100', () => {
+    const hits = pack.showcase!.games.map(g => {
+      let state = fromShowcase(pack, g.number, 0)
+      let n = 0
+      for (const [, , champion] of g.draft) {
+        const rank = rankOf(pack, decision(state)!, champion)
+        if (rank && rank.rank <= 5) n++
+        state = act(state, champion)
+      }
+      return n
+    })
+    expect(hits).toEqual([13, 11, 10, 12, 9])
+    expect(hits.reduce((a, b) => a + b, 0)).toBe(55)
   })
 })

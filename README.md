@@ -1,7 +1,7 @@
 # Fogless
 
 [![CI](https://github.com/Marc-Dvci/fogless/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-Dvci/fogless/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-210%20passing-2ea043)
+![Tests](https://img.shields.io/badge/tests-213%20passing-2ea043)
 ![Forecast](https://img.shields.io/badge/next%20pick%20in%20top%205-43%25%20vs%2022%25%20meta-4cc3ff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
@@ -51,8 +51,8 @@ and what can we take from them now so they never get it?
 rule (side and pick order are separate choices). At every slot:
 
 - **Forecast**: the six most likely picks or bans for whoever acts, each with its reasons in a coach's words ("in 34% of recent drafts · Quad's pool · pairs with Jhin").
-- **What they want**: the opponent's likely picks from 400 simulated finishes of the series, each with two calibrated chances (later in this game, and before the series ends), the player behind it, and one option. **Ban it** when a ban is your next action, since a ban lasts one game. **Take it** when one of your players plays it and your next action is a pick, since a pick is a ban that lasts the series. Taking it shows what it costs you: the chance you would have played it yourself in a later game.
-- **Fearless ledger**: every player's season pool on both teams, with what earlier games burned and how many proven champions are still available in this game.
+- **What they want**: the opponent's likely picks from 400 simulated finishes of the series, each with two calibrated chances (later in this game, and before the series ends), the player behind it, and one option. **Ban it** when a ban is your next action, since a ban lasts one game. **Take it** when one of your players plays it and your next action is a pick, since a pick is a ban that lasts the series. Taking it shows what it costs you: the chance you would have played it yourself in a later game. At a ban, a champion one of your players can take reads **Ban now or take at slot 7**: a ban for this game, or a pick for the series.
+- **Fearless ledger**: each player's six most-played champions this season on both teams, with what earlier games burned, and how many of the player's proven champions (two or more games) are still available in this game.
 - **On the map**: what the opponent did in the first fifteen minutes on this side, and with the jungler they just locked.
 
 Each real action shows where it sat in the forecast when it was made. In Game 4 of the showcase, 12 of the 20 real actions were in the top five when they were made.
@@ -98,16 +98,16 @@ Details: [Methodology](docs/METHODOLOGY.md) · [Data and licence handling](docs/
 
 | Claim | Result | Reproduce |
 |---|---|---|
-| The forecast beats league meta on series it never saw | Picks: the real pick in the top 5 for 43.3% of 1,620 decisions, against 21.6% for league meta. Bans: 51.5% against 39.9%. Browser code, 55 series from May to October 2026, each with a pack built before it started | `npm run check:simulation` |
+| The forecast beats league meta on series it never saw | Picks: the real pick in the top 5 for 43.3% of 1,620 decisions (95% interval 40.8% to 45.5%, resampling series), against 21.6% for league meta. Bans: 51.5% against 39.9%. Browser code, 55 series from May to October 2026, each with a pack built before it started | `npm run check:simulation` with the GRID clone ([Data](docs/DATA.md)) |
 | It holds in Games 3 to 5 | Picks: 44.6% against 24.2% (520 decisions). Bans: 51.5% against 37.5% | same |
 | The Python fit generalises | Fitted on 673 series, scored on 58 later ones: picks top 5 46.2% against 24.8%; the temperature that minimises held-out log loss is 1.0 | `python pipeline/evaluate.py` |
-| The chances in "What they want" are calibrated | Fitted on 40 series, checked on 15 later ones: chances shown between 5% and 10% came true 7.2% of the time (predicted 7.3%); between 20% and 35% before the series ends, 24.1% (predicted 24.9%). The top five hold 18.9% of the opponent's real remaining picks in that game, against 16.6% for league meta | `npm run check:simulation` |
+| "What they want" ranks the rest of the game better than league meta | Fitted on 40 series, checked on 15 later ones: the top five hold 18.9% of the opponent's real remaining picks in that game, against 16.6% for league meta (gap +0.3 to +4.4 points, 95% interval over series), with the lowest log loss of four models. Chances shown between 5% and 10% came true 7.2% of the time. Before the series ends the chances match league meta | `npm run check:simulation` with the GRID clone |
 | Python and the browser are one model | Same ranking and probabilities to 9 decimal places on all 100 showcase decisions | `npm test` ([parity test](tests/unit/parity.test.ts)) |
 | The showcase was never in training | Pack built from series before 23 May 2026; the real action was in the top 5 for 55 of the series' 100 decisions | `python pipeline/parity.py` |
 | The Brief prints on one page | The A4 PDF of the Game 4 brief has exactly one page | `npm run test:browser` |
 | Roles from positions are consistent | 93.4% of 17,350 player-games match the player's usual role | [Data](docs/DATA.md) |
 
-Tests: 49 pipeline (pytest), 152 unit (vitest, including 100 parity cases), 9 browser (Playwright
+Tests: 49 pipeline (pytest), 155 unit (vitest, including 100 parity cases), 9 browser (Playwright
 with axe on every view, a one-page print check and an offline reload). Decision-core coverage:
 98.7% of lines and 83.5% of branches in `src/core`; 90% (lines and branches) of the Python pipeline.
 

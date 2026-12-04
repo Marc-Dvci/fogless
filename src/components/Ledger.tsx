@@ -5,7 +5,7 @@ import { Portrait } from './Portrait'
 
 type Props = { pack: Pack; series: SeriesState; us: string; gone: ReadonlyMap<string, Unavailable> }
 
-/** Each player's season pool with what the series has burned and banned. */
+/** Each player's most-played champions with what the series has burned and banned. */
 export function Ledger({ pack, series, us, gone }: Props) {
   const teams = [us, series.teams[0] === us ? series.teams[1] : series.teams[0]]
   return (
@@ -13,7 +13,7 @@ export function Ledger({ pack, series, us, gone }: Props) {
       <header>
         <p className="eyebrow">Fearless ledger</p>
         <h2 id="ledger-title">What each player has left</h2>
-        <p className="hint">Season pools from GRID games. Struck champions were played earlier in this series; dimmed ones are banned or picked in this game. Proven means 2 or more games this season.</p>
+        <p className="hint">Each player's six most-played champions this season, from GRID games. Struck champions were played earlier in this series; dimmed ones are banned or picked in this game. Proven means 2 or more games this season.</p>
       </header>
       <div className="ledger-teams">
         {teams.map(team => (

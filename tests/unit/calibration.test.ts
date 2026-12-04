@@ -74,3 +74,15 @@ describe('league meta prior', () => {
     expect(habit('Not A Champion', 5)).toBe(0)
   })
 })
+
+describe('the shipped calibration', () => {
+  it('is the fit the held-out check reports, fitted on the series before the check set', async () => {
+    const { default: shipped } = await import('../../src/data/calibration.json')
+    const { default: check } = await import('../../docs/simulation-check.json')
+    expect(shipped.thisGame.coef).toEqual(check.thisGame.coef.stacked.coef)
+    expect(shipped.restOfSeries.coef).toEqual(check.restOfSeries.coef.stacked.coef)
+    expect(shipped.laterGames.coef).toEqual(check.laterGames.coef.stacked.coef)
+    expect(shipped.fittedOn).toEqual(check.fit)
+    expect(shipped.fittedOn.before <= check.check.from).toBe(true)
+  })
+})

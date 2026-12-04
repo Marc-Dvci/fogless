@@ -18,7 +18,7 @@ test('opens Game 4 at Cloud9 Kia’s first ban with a forecast and simulated tar
   await expect(page.locator('.context-strip')).toContainText('30 champions burned by earlier games')
   await simulated(page)
   await expect(page.locator('.wants li')).toHaveCount(6)
-  await expect(page.locator('.wants li').first()).toContainText(/Ban it|Ban or take/)
+  await expect(page.locator('.wants li').first()).toContainText(/Ban it|Ban now or take at slot 7/)
   await expect(page.locator('.advice .footnote')).toContainText('win the series')
   await expect(page.locator('.ledger-row')).toHaveCount(10)
   await noSeriousAxeViolations(page)

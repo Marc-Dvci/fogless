@@ -60,23 +60,26 @@ app ships, the real action was in the top five for 55 of its 100 draft actions
 
 ## 3. The series simulation
 
-`src/core/simulate.ts` plays the rest of the series 400 times from the current slot. The forecast
-drafts for both teams. Each game's winner is drawn from team strength and side: Elo ratings over
+`src/core/simulate.ts` plays the rest of the series 400 times from the current slot. The forecast,
+with each team's own habits and each player's pool, drafts for both teams. Each game's winner is drawn from team strength and side: Elo ratings over
 every GRID game before the pack date, and a logistic model of blue-side wins on the rating gap
 fitted on the pre-game ratings (`team_strength` in `pipeline/pack.py`). The next game's side and
 draft order are drawn from what losers chose in 247 game changes of 2026 (red side 78%, first pick 58%).
 
 From the finishes it reads, for each team and champion, the share in which the team picks it later
 in this game and the share in which it picks it in this game or a later one. Each share is combined
-with league meta and the team's own habit, and calibrated (below).
+with league meta and calibrated (below).
 
 **What they want** lists the opponent's champions with both calibrated chances and one option:
 
 - **Ban it** when a ban is our next action. The list is sorted by the chance in this game, because a ban lasts one game.
+- **Ban now or take at slot n** when a ban is our next action and one of our players can take the
+  champion at our next pick, slot n: a ban removes it for this game, a pick removes it for the series.
 - **Take it** when our next action is a pick and one of our players has played the champion at least
   twice this season in a role we still need. The list is sorted by the chance before the series
   ends, because a pick is burned for both teams. The row also shows what taking it costs: the
-  calibrated chance that we would have picked it ourselves in a later game.
+  calibrated chance that we would have picked it ourselves in a later game (its own calibration,
+  checked below).
 - **Ban it at slot n** when the next ban of ours comes after a pick, and **Expect it** when we have no ban left in this game.
 
 ### Calibration on held-out series
@@ -104,23 +107,28 @@ Four logistic models are fitted on the 40 series that started before 1 July 2026
 | Simulation | the simulated share |
 | Fogless | the simulated share and league meta. This is what the app shows (`src/core/calibration.ts`, coefficients in `src/data/calibration.json`) |
 
-| Check set, 48,240 team-champion pairs | Log loss: league meta | Scouting sheet | Simulation | Fogless |
-|---|---:|---:|---:|---:|
-| Picks later in this game | 0.0989 | 0.1018 | 0.1029 | 0.0980 |
-| Picks before the series ends | 0.1814 | 0.1877 | 0.1881 | 0.1816 |
+| Check set, 15 series | Pairs | Log loss: league meta | Scouting sheet | Simulation | Fogless |
+|---|---:|---:|---:|---:|---:|
+| Their picks later in this game | 48,240 | 0.0989 | 0.1018 | 0.1029 | 0.0980 |
+| Their picks before the series ends | 48,240 | 0.1814 | 0.1877 | 0.1881 | 0.1816 |
+| A team's picks in a later game: what taking a champion costs us | 40,080 | 0.1424 | 0.1467 | 0.1430 | 0.1413 |
 
-| Top five of a slot: share of the team's real picks they hold | League meta | Scouting sheet | Simulation | Fogless |
-|---|---:|---:|---:|---:|
-| Picks later in this game | 16.6% | 16.3% | 16.4% | 18.9% |
-| Picks before the series ends | 13.8% | 13.5% | 12.0% | 13.2% |
+| Top five of a slot: share of the team's real picks they hold | League meta | Scouting sheet | Simulation | Fogless | Fogless minus meta, 95% interval |
+|---|---:|---:|---:|---:|---:|
+| Picks later in this game | 16.6% | 16.3% | 16.4% | 18.9% | +0.3 to +4.4 points |
+| Picks before the series ends | 13.8% | 13.5% | 12.0% | 13.2% | −1.9 to +0.6 points |
+| Picks in a later game | 11.7% | 11.4% | 11.9% | 11.7% | −2.4 to +2.4 points |
 
-For the rest of the current game, the chances Fogless shows have the lowest log loss of the four, and
-their top five holds 18.9% of the team's real picks against 16.6% for league meta. Before the series
-ends, they match league meta. A sheet that adds each team's own habit, as fitted on May and June,
-scores worse than league meta alone on the series from July on, which is why the app leaves the team
-habit to the forecast that drafts inside the simulation.
+The intervals resample the 15 check series with replacement 2,000 times, because picks inside one series
+are not independent. For the rest of the current game, the chances Fogless shows have the lowest log loss of
+the four, and their top five holds 18.9% of the team's real picks against
+16.6% for league meta, a gap of +0.3 to +4.4 points. Before the series ends, and in later
+games, they match league meta. A sheet that adds each team's own habit, as fitted on May and June, scores
+worse than league meta alone on the series from July on, which is why the app leaves the team habit to the
+forecast that drafts inside the simulation. The chance that we would play a champion in a later game has
+its own calibration (`laterGames` in `src/data/calibration.json`).
 
-The chances Fogless shows match what happened on the check set:
+The chances Fogless shows, against what happened on the check set:
 
 | Chance shown | Range | Pairs | Predicted | Observed |
 |---|---|---:|---:|---:|
@@ -134,15 +142,22 @@ The chances Fogless shows match what happened on the check set:
 | before the series ends | 10.0% to 20.0% | 8,875 | 14.6% | 13.1% |
 | before the series ends | 20.0% to 35.0% | 3,715 | 24.9% | 24.1% |
 | before the series ends | 35.0% to 50.0% | 251 | 37.8% | 35.5% |
+| in a later game | 0.0% to 2.0% | 20,668 | 0.6% | 0.5% |
+| in a later game | 2.0% to 5.0% | 6,295 | 3.4% | 3.2% |
+| in a later game | 5.0% to 10.0% | 6,219 | 7.3% | 5.6% |
+| in a later game | 10.0% to 20.0% | 5,779 | 13.8% | 12.5% |
+| in a later game | 20.0% to 35.0% | 1,115 | 23.9% | 22.3% |
 
 The same file scores every single draft action of all 55 series with the browser code and the monthly packs:
 
-| 1,620 decisions each | Fogless top 1 | Top 3 | Top 5 | League meta top 5 |
-|---|---:|---:|---:|---:|
-| Picks | 14.4% | 31.1% | 43.3% | 21.6% |
-| Bans | 18.5% | 39.6% | 51.5% | 39.9% |
-| Picks, Games 3 to 5 (520) | 13.5% | 31.5% | 44.6% | 24.2% |
-| Bans, Games 3 to 5 (520) | 20.0% | 40.0% | 51.5% | 37.5% |
+| 1,620 decisions each | Fogless top 1 | Top 3 | Top 5 (95% interval) | League meta top 5 | Gap in points, 95% interval |
+|---|---:|---:|---:|---:|---:|
+| Picks | 14.4% | 31.1% | 43.3% (40.8% to 45.5%) | 21.6% | +19.1 to +24.1 |
+| Bans | 18.5% | 39.6% | 51.5% (48.7% to 54.2%) | 39.9% | +9.2 to +13.9 |
+| Picks, Games 3 to 5 (520) | 13.5% | 31.5% | 44.6% (40.2% to 48.8%) | 24.2% | +17.0 to +23.8 |
+| Bans, Games 3 to 5 (520) | 20.0% | 40.0% | 51.5% (47.4% to 56.3%) | 37.5% | +10.8 to +17.6 |
+
+Intervals resample the 55 series (38 for Games 3 to 5) 2,000 times.
 
 ## 4. The scouting report
 

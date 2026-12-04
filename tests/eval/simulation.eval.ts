@@ -15,15 +15,15 @@ import { calibrate, features, fitLogistic, leagueMeta, leagueRate, teamHabit, ty
 import { modelOf } from '../../src/core/forecast'
 import type { Pack } from '../../src/core/pack'
 import { act, decision, type SeriesState } from '../../src/core/series'
-import { simulate } from '../../src/core/simulate'
+import { rng, simulate } from '../../src/core/simulate'
 
 type Held = {
   seriesId: string; date: string; bestOf: 3 | 5; teams: [string, string]
   games: { blue: string; first: string; winner: string; draft: [string, 'pick' | 'ban', string][] }[]
 }
 /** One team, champion and checkpoint: simulated share, league meta prior and whether it happened. */
-type Row = { sim: number; meta: number; team: number; hit: number; game: number; slot: number; fit: boolean; group: number }
-type Rows = { thisGame: Row[]; rest: Row[] }
+type Row = { sim: number; meta: number; team: number; hit: number; game: number; slot: number; fit: boolean; group: number; series: number }
+type Rows = { thisGame: Row[]; rest: Row[]; later: Row[] }
 
 const HELD = '.cache/eval/heldout.json'
 const FIT_BEFORE = '2026-07-01'
@@ -79,7 +79,48 @@ function compare(rows: Row[], fitRows: Row[]) {
       meta: captured(rows, fitted.meta), sheet: captured(rows, fitted.sheet),
       simulation: captured(rows, fitted.simulation), stacked: captured(rows, fitted.stacked),
     },
+    topFiveInterval: interval(perSeries(rows, fitted.stacked), perSeries(rows, fitted.meta)),
   }
+}
+
+/** Per series: real picks found in the top five of each team and checkpoint, and real picks in all. */
+function perSeries(rows: Row[], calibration: Calibration) {
+  const groups = new Map<number, Row[]>()
+  for (const r of rows) (groups.get(r.group) ?? groups.set(r.group, []).get(r.group)!).push(r)
+  const out = new Map<number, { found: number; total: number }>()
+  for (const g of groups.values()) {
+    const top = [...g].sort((a, b) => calibrate(b, calibration) - calibrate(a, calibration)).slice(0, 5)
+    const t = out.get(g[0].series) ?? { found: 0, total: 0 }
+    t.found += top.reduce((n, r) => n + r.hit, 0)
+    t.total += g.reduce((n, r) => n + r.hit, 0)
+    out.set(g[0].series, t)
+  }
+  return out
+}
+
+const BOOT = 2000
+/**
+ * 95% interval of a share and of its gap to a baseline, from resampling whole series with replacement:
+ * decisions inside one series are not independent, so the series is the unit.
+ */
+function interval(model: Map<number, { found: number; total: number }>, base: Map<number, { found: number; total: number }>) {
+  const keys = [...model.keys()]
+  const random = rng(2026)
+  const shares: number[] = []
+  const gaps: number[] = []
+  for (let b = 0; b < BOOT; b++) {
+    let fm = 0, fb = 0, t = 0
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[Math.floor(random() * keys.length)]
+      fm += model.get(k)!.found
+      fb += base.get(k)?.found ?? 0
+      t += model.get(k)!.total
+    }
+    shares.push(fm / Math.max(t, 1))
+    gaps.push((fm - fb) / Math.max(t, 1))
+  }
+  const q = (xs: number[], p: number) => [...xs].sort((a, b) => a - b)[Math.floor(p * (xs.length - 1))]
+  return { series: keys.length, share: [q(shares, 0.025), q(shares, 0.975)], gap: [q(gaps, 0.025), q(gaps, 0.975)] }
 }
 
 /** Share of the real picks (hits) found in the five rows ranked highest within each team and checkpoint. */
@@ -99,8 +140,9 @@ function captured(rows: Row[], calibration: Calibration) {
 function collect(held: Held[], ranks: Rank[], found: Found): Rows {
   const thisGame: Row[] = []
   const rest: Row[] = []
+  const laterRows: Row[] = []
   let group = 0
-  for (const s of held) {
+  for (const [series, s] of held.entries()) {
     const pack = packFor(s.date)
     const model = modelOf(pack)
     const fit = s.date < FIT_BEFORE
@@ -147,11 +189,17 @@ function collect(held: Held[], ranks: Rank[], found: Found): Rows {
             }
             for (const c of legal) {
               const a = outlook.thisGame[team][c] ?? 0
-              thisGame.push({ sim: a, meta: meta(c, picksLeft.length), team: habit(c, picksLeft.length), hit: picksLeft.includes(c) ? 1 : 0, game: g + 1, slot, fit, group })
+              thisGame.push({ sim: a, meta: meta(c, picksLeft.length), team: habit(c, picksLeft.length), hit: picksLeft.includes(c) ? 1 : 0, game: g + 1, slot, fit, group, series })
               rest.push({
                 sim: Math.min(1, a + (outlook.laterGames[team][c] ?? 0)), meta: meta(c, picksLeft.length + laterPicks), team: habit(c, picksLeft.length + laterPicks),
-                hit: picksLeft.includes(c) || later.has(c) ? 1 : 0, game: g + 1, slot, fit, group,
+                hit: picksLeft.includes(c) || later.has(c) ? 1 : 0, game: g + 1, slot, fit, group, series,
               })
+              if (laterPicks) {
+                laterRows.push({
+                  sim: outlook.laterGames[team][c] ?? 0, meta: meta(c, laterPicks), team: habit(c, laterPicks),
+                  hit: later.has(c) ? 1 : 0, game: g + 1, slot, fit, group, series,
+                })
+              }
             }
           }
         }
@@ -161,16 +209,16 @@ function collect(held: Held[], ranks: Rank[], found: Found): Rows {
         const k = candidates.indexOf(model.index.get(champion) ?? -1)
         const score = (i: number) => pack.memory.league[kind]?.[pack.champions[i]] ?? 0
         if (k >= 0) {
-          ranks.push({ kind, game: g + 1, p: p[k], rank: 1 + p.filter(x => x > p[k]).length, league: 1 + candidates.filter(i => score(i) > score(candidates[k])).length })
+          ranks.push({ kind, game: g + 1, series, p: p[k], rank: 1 + p.filter(x => x > p[k]).length, league: 1 + candidates.filter(i => score(i) > score(candidates[k])).length })
         }
         state = act(state, champion)
       }
     }
   }
-  return { thisGame, rest }
+  return { thisGame, rest, later: laterRows }
 }
 
-type Rank = { kind: 'pick' | 'ban'; rank: number; league: number; p: number; game: number }
+type Rank = { kind: 'pick' | 'ban'; rank: number; league: number; p: number; game: number; series: number }
 type Found = Record<'thisGame' | 'restOfSeries' | 'nextPick', { model: number; league: number; picks: number }>
 
 it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast and the simulation', () => {
@@ -178,8 +226,19 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
   const ranks: Rank[] = []
   const found: Found = { thisGame: { model: 0, league: 0, picks: 0 }, restOfSeries: { model: 0, league: 0, picks: 0 }, nextPick: { model: 0, league: 0, picks: 0 } }
   const rows = collect(held, ranks, found)
+  const hitsBySeries = (subset: Rank[], key: 'rank' | 'league') => {
+    const out = new Map<number, { found: number; total: number }>()
+    for (const r of subset) {
+      const t = out.get(r.series) ?? { found: 0, total: 0 }
+      t.found += r[key] <= 5 ? 1 : 0
+      t.total += 1
+      out.set(r.series, t)
+    }
+    return out
+  }
   const topk = (subset: Rank[]) => ({
     decisions: subset.length,
+    top5Interval: interval(hitsBySeries(subset, 'rank'), hitsBySeries(subset, 'league')),
     logLoss: subset.reduce((s, r) => s - Math.log(Math.max(r.p, 1e-12)), 0) / subset.length,
     model: Object.fromEntries([1, 3, 5].map(k => [`top${k}`, subset.filter(r => r.rank <= k).length / subset.length])),
     league: Object.fromEntries([1, 3, 5].map(k => [`top${k}`, subset.filter(r => r.league <= k).length / subset.length])),
@@ -188,6 +247,7 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
   const checkSeries = held.filter(s => s.date >= FIT_BEFORE)
   const thisGame = compare(rows.thisGame.filter(r => !r.fit), rows.thisGame.filter(r => r.fit))
   const restOfSeries = compare(rows.rest.filter(r => !r.fit), rows.rest.filter(r => r.fit))
+  const laterGames = compare(rows.later.filter(r => !r.fit), rows.later.filter(r => r.fit))
   const fromGame1 = rows.rest.filter(r => !r.fit && r.game === 1 && r.slot === 0)
   const report = {
     packs: packs.map(p => p.asOf), rollouts: ROLLOUTS, slots: SLOTS,
@@ -195,6 +255,7 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
     check: { from: FIT_BEFORE, series: checkSeries.length, games: checkSeries.reduce((s, h) => s + h.games.length, 0) },
     thisGame,
     restOfSeries,
+    laterGames,
     restOfSeriesFromGame1: {
       pairs: fromGame1.length,
       meta: summary(fromGame1, restOfSeries.coef.meta),
@@ -219,7 +280,8 @@ it.skipIf(!packs.length || !existsSync(HELD))('held-out check of the forecast an
     fittedOn: report.fit,
     thisGame: thisGame.coef.stacked,
     restOfSeries: restOfSeries.coef.stacked,
+    laterGames: laterGames.coef.stacked,
   }, round, 1) + '\n')
   const brief = (c: ReturnType<typeof compare>) => ({ ll: { meta: c.meta.logLoss, sheet: c.sheet.logLoss, simulation: c.simulation.logLoss, stacked: c.stacked.logLoss }, top: c.topFive, coef: c.coef.stacked.coef })
-  console.log(JSON.stringify({ top: report.topFiveShare, thisGame: brief(thisGame), rest: brief(restOfSeries), fit: report.fit, check: report.check }))
+  console.log(JSON.stringify({ top: report.topFiveShare, thisGame: brief(thisGame), rest: brief(restOfSeries), later: brief(laterGames), fit: report.fit, check: report.check }))
 })

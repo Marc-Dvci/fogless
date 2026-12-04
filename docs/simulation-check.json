@@ -287,6 +287,17 @@
    "sheet": 0.1631,
    "simulation": 0.164,
    "stacked": 0.1891
+  },
+  "topFiveInterval": {
+   "series": 15,
+   "share": [
+    0.1554,
+    0.2242
+   ],
+   "gap": [
+    0.0027,
+    0.0441
+   ]
   }
  },
  "restOfSeries": {
@@ -551,6 +562,292 @@
    "sheet": 0.1354,
    "simulation": 0.1204,
    "stacked": 0.1323
+  },
+  "topFiveInterval": {
+   "series": 15,
+   "share": [
+    0.1052,
+    0.1617
+   ],
+   "gap": [
+    -0.0187,
+    0.0064
+   ]
+  }
+ },
+ "laterGames": {
+  "pairs": 40080,
+  "hits": 1633,
+  "coef": {
+   "meta": {
+    "coef": [
+     -1.0487,
+     0,
+     0.666,
+     0
+    ]
+   },
+   "sheet": {
+    "coef": [
+     -1.0556,
+     0,
+     0.496,
+     0.1221
+    ]
+   },
+   "simulation": {
+    "coef": [
+     -0.3066,
+     0.7894,
+     0,
+     0
+    ]
+   },
+   "stacked": {
+    "coef": [
+     -0.4504,
+     0.5598,
+     0.2165,
+     0
+    ]
+   }
+  },
+  "meta": {
+   "brier": 0.0365,
+   "logLoss": 0.1424,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 19994,
+     "predicted": 0.0047,
+     "observed": 0.0046
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 5804,
+     "predicted": 0.0331,
+     "observed": 0.0295
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 7826,
+     "predicted": 0.0744,
+     "observed": 0.0599
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 5670,
+     "predicted": 0.1327,
+     "observed": 0.127
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 776,
+     "predicted": 0.2432,
+     "observed": 0.2294
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 10,
+     "predicted": 0.3746,
+     "observed": 0.4
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 0,
+     "predicted": 0,
+     "observed": 0
+    }
+   ]
+  },
+  "sheet": {
+   "brier": 0.0374,
+   "logLoss": 0.1467,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 21442,
+     "predicted": 0.0052,
+     "observed": 0.0042
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 7597,
+     "predicted": 0.0341,
+     "observed": 0.0565
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 6561,
+     "predicted": 0.0724,
+     "observed": 0.0866
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 4082,
+     "predicted": 0.1316,
+     "observed": 0.1134
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 388,
+     "predicted": 0.2392,
+     "observed": 0.2139
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 7,
+     "predicted": 0.3686,
+     "observed": 0.1429
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 3,
+     "predicted": 0.5476,
+     "observed": 0
+    }
+   ]
+  },
+  "simulation": {
+   "brier": 0.0366,
+   "logLoss": 0.143,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 19658,
+     "predicted": 0.0086,
+     "observed": 0.0062
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 7755,
+     "predicted": 0.033,
+     "observed": 0.0272
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 5762,
+     "predicted": 0.0722,
+     "observed": 0.0583
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 5813,
+     "predicted": 0.1397,
+     "observed": 0.1245
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 1088,
+     "predicted": 0.2361,
+     "observed": 0.2206
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 4,
+     "predicted": 0.3934,
+     "observed": 0
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 0,
+     "predicted": 0,
+     "observed": 0
+    }
+   ]
+  },
+  "stacked": {
+   "brier": 0.0364,
+   "logLoss": 0.1413,
+   "bins": [
+    {
+     "from": 0,
+     "to": 0.02,
+     "n": 20668,
+     "predicted": 0.0064,
+     "observed": 0.0054
+    },
+    {
+     "from": 0.02,
+     "to": 0.05,
+     "n": 6295,
+     "predicted": 0.0335,
+     "observed": 0.0316
+    },
+    {
+     "from": 0.05,
+     "to": 0.1,
+     "n": 6219,
+     "predicted": 0.0729,
+     "observed": 0.0563
+    },
+    {
+     "from": 0.1,
+     "to": 0.2,
+     "n": 5779,
+     "predicted": 0.1383,
+     "observed": 0.1251
+    },
+    {
+     "from": 0.2,
+     "to": 0.35,
+     "n": 1115,
+     "predicted": 0.2392,
+     "observed": 0.2233
+    },
+    {
+     "from": 0.35,
+     "to": 0.5,
+     "n": 4,
+     "predicted": 0.3804,
+     "observed": 0
+    },
+    {
+     "from": 0.5,
+     "to": 1,
+     "n": 0,
+     "predicted": 0,
+     "observed": 0
+    }
+   ]
+  },
+  "topFive": {
+   "meta": 0.117,
+   "sheet": 0.1139,
+   "simulation": 0.1194,
+   "stacked": 0.117
+  },
+  "topFiveInterval": {
+   "series": 15,
+   "share": [
+    0.0732,
+    0.1635
+   ],
+   "gap": [
+    -0.0239,
+    0.0242
+   ]
   }
  },
  "restOfSeriesFromGame1": {
@@ -797,6 +1094,17 @@
  "decisions": {
   "pick": {
    "decisions": 1620,
+   "top5Interval": {
+    "series": 55,
+    "share": [
+     0.4084,
+     0.4554
+    ],
+    "gap": [
+     0.1912,
+     0.2413
+    ]
+   },
    "logLoss": 3.3581,
    "model": {
     "top1": 0.1444,
@@ -811,6 +1119,17 @@
   },
   "ban": {
    "decisions": 1620,
+   "top5Interval": {
+    "series": 55,
+    "share": [
+     0.4869,
+     0.5416
+    ],
+    "gap": [
+     0.0924,
+     0.1394
+    ]
+   },
    "logLoss": 3.2334,
    "model": {
     "top1": 0.1852,
@@ -825,6 +1144,17 @@
   },
   "pickG3plus": {
    "decisions": 520,
+   "top5Interval": {
+    "series": 38,
+    "share": [
+     0.4019,
+     0.4878
+    ],
+    "gap": [
+     0.1704,
+     0.2385
+    ]
+   },
    "logLoss": 3.4762,
    "model": {
     "top1": 0.1346,
@@ -839,6 +1169,17 @@
   },
   "banG3plus": {
    "decisions": 520,
+   "top5Interval": {
+    "series": 38,
+    "share": [
+     0.4745,
+     0.5628
+    ],
+    "gap": [
+     0.108,
+     0.1765
+    ]
+   },
    "logLoss": 3.3105,
    "model": {
     "top1": 0.2,

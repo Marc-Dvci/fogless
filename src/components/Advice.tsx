@@ -1,5 +1,5 @@
 import calibration from '../data/calibration.json'
-import { optionFor, wanted, type Want } from '../core/advice'
+import { optionFor, wanted, type Slots, type Want } from '../core/advice'
 import type { Pack } from '../core/pack'
 import { percent, ROLE_LABEL } from '../core/scout'
 import { otherTeam, type SeriesState } from '../core/series'
@@ -29,7 +29,7 @@ export function Advice({ pack, series, us, outlook, pending }: Props) {
         </p>
       </header>
       {result
-        ? <ol className="wants">{result.rows.map(w => <WantRow key={w.champion} want={w} next={next ?? null} bansLeft={result.bansLeft} />)}</ol>
+        ? <ol className="wants">{result.rows.map(w => <WantRow key={w.champion} want={w} next={next ?? null} slots={result.slots} />)}</ol>
         : <p className="empty">Simulating the rest of the series…</p>}
       {outlook && (
         <p className="footnote">
@@ -43,10 +43,10 @@ export function Advice({ pack, series, us, outlook, pending }: Props) {
   )
 }
 
-function WantRow({ want, next, bansLeft }: { want: Want; next: 'pick' | 'ban' | null; bansLeft: readonly number[] }) {
+function WantRow({ want, next, slots }: { want: Want; next: 'pick' | 'ban' | null; slots: Slots }) {
   const theirs = want.theirs
   const ours = want.ours
-  const option = optionFor(want, next, bansLeft)
+  const option = optionFor(want, next, slots)
   return (
     <li className={option.kind === 'take' ? 'is-take' : ''}>
       <Portrait champion={want.champion} size={36} eager decorative />
