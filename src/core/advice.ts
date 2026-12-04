@@ -133,7 +133,7 @@ export type Slots = { bans: readonly number[]; picks: readonly number[] }
 /**
  * The option a row offers. Take it when we pick next and one of our players can play it. At a ban,
  * a champion one of our players can take is a choice between two moments: ban it now, for this game,
- * or take it at our next pick, for the series. Otherwise ban it at our next ban, or expect it when no
+ * or take it at our next pick, for the series. Otherwise, ban it at our next ban, or expect it when no
  * ban of ours is left in this game.
  */
 export function optionFor(want: Want, next: Kind | null, slots: Slots): Option {

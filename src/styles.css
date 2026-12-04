@@ -181,12 +181,6 @@ b { font-weight: 650; }
 .advice h2 { font-size: 20px; margin-top: 4px; letter-spacing: -0.01em; }
 .advice section { margin-top: 20px; }
 .advice h3 { font-size: 15px; }
-.advice.is-pending .targets { opacity: 0.45; transition: opacity 0.2s; }
-.targets { margin-top: 10px; display: grid; gap: 6px; }
-.targets li { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); }
-.target-name { display: block; font-weight: 620; }
-.target-proof { display: block; font-size: 12.5px; color: var(--text-2); }
-.target-p { font-family: var(--mono); font-size: 15px; color: var(--them); }
 
 /* Header tools */
 .match-tools { display: inline-flex; gap: 18px; align-items: center; margin-left: 18px; }
