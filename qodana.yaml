@@ -9,11 +9,7 @@ bootstrap: pip install -r requirements-dev.txt
 exclude:
   - name: All
     paths:
-      - .devcontainer
       - .github
-      - .idea
-      - .junie
-      - .run
       - docs
       - node_modules
       - dist

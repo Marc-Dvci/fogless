@@ -12,7 +12,7 @@ jobs:
   qodana:
     name: JetBrains Qodana for Python
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: JetBrains/qodana-action@v2026.3.2
