@@ -1,4 +1,4 @@
-// Builds public/og.png (1200 x 630) from the production build: the name, one line, and the real
+// Builds public/og.png (1200 x 630; OG_SIZE=1280x640 OG_OUT=<path> for another size) from the production build: the name, one line, and the real
 // "What FlyQuest wants" panel at Cloud9 Kia's first pick of Game 4. Needs `npm run preview` on port 4173.
 import { chromium } from '@playwright/test'
 import { readFileSync } from 'node:fs'
@@ -13,10 +13,11 @@ await page.waitForFunction(() => [...document.images].every(i => i.complete && i
 const panel = (await page.locator('.advice').screenshot({ clip: undefined })).toString('base64')
 const logo = readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8')
 
-const card = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
+const [W, H] = (process.env.OG_SIZE ?? '1200x630').split('x').map(Number)
+const card = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })
 await card.setContent(`<!doctype html><html><head><style>
   @font-face { font-family: Geist; src: url(data:font/woff2;base64,${readFileSync(new URL('../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', import.meta.url)).toString('base64')}); font-weight: 100 900; }
-  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
   body { font-family: Geist, sans-serif; color: #f2f5fa; background:
     radial-gradient(900px 600px at 88% 10%, rgba(76,195,255,.22), transparent 70%),
     radial-gradient(700px 500px at 0% 100%, rgba(255,176,59,.12), transparent 70%),
@@ -42,5 +43,5 @@ await card.setContent(`<!doctype html><html><head><style>
   <div class="panel"><img src="data:image/png;base64,${panel}"></div>
   <div class="fade"></div>
 </body></html>`)
-await card.screenshot({ path: fileURLToPath(new URL('../public/og.png', import.meta.url)) })
+await card.screenshot({ path: process.env.OG_OUT ?? fileURLToPath(new URL('../public/og.png', import.meta.url)) })
 await browser.close()
