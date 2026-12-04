@@ -1,0 +1,144 @@
+# Building Fogless with JetBrains tools
+
+Fogless is a Fearless draft tool for League of Legends coaching staffs. This page records how I used
+PyCharm, Junie, Air and Qodana on it: what each one did, what it cost, and how I checked each result before
+it went into the repository.
+
+| Session | Tool | Time | Cost | Result |
+|---|---|---|---|---|
+| Property-based tests of the Fearless rules | Junie CLI | 2.7 min | USD 0.09 | 7 properties, 0 counterexamples |
+| Review of the decision core | Junie CLI | 16.0 min | USD 0.64 | 13 findings, each reproduced on the shipped data |
+| Fixes with regression tests | Junie CLI | 5.8 min | USD 0.16 | 8 fixes, 9 new tests, no forecast probability changed |
+| Strict types for the Python pipeline | Junie in Air, inside PyCharm | 5.1 min | USD 0.17 | mypy errors 55 to 0; pack and parity fixture byte-identical |
+
+## The setup
+
+- **PyCharm 2026.3** holds the project: the module in [`.idea/`](.idea), nine shared run configurations in
+  [`.run/`](.run) and the [`Fogless` inspection profile](.idea/inspectionProfiles/Fogless.xml), which Qodana
+  also runs in CI.
+- **Junie** 26.11.4, signed in with my JetBrains account on JetBrains AI Ultimate.
+- **[`.junie/AGENTS.md`](.junie/AGENTS.md)** gives Junie the project's rules before every task. The Fearless
+  rule in `src/core/series.ts` is the single source of truth. The TypeScript forecast must match the Python
+  one to nine decimals. Generated data is never edited by hand. Every published number comes from a run.
+
+Every session below started by reading those rules, and none of them touched the forecast, the data pack or
+a published figure.
+
+## Session 1: property-based tests of the Fearless rules
+
+The existing tests checked the rules on hand-built drafts. I asked Junie for properties instead: play a random
+legal best-of-3 or best-of-5 series from an empty state, choosing any champion still available at every slot,
+and check the rules after every action.
+
+Junie read the rules module and the existing tests, pinned fast-check 4.11.0, and wrote
+[`tests/unit/fearless.property.test.ts`](tests/unit/fearless.property.test.ts):
+
+| Property | Runs |
+|---|---|
+| No champion is picked twice in a series or used twice in a game | 100 series |
+| Every earlier pick is burned with its game number, and earlier bans are free again | 100 series |
+| Every game has 20 actions in tournament order, with five picks and five bans per team | 100 series |
+| The series ends exactly at a winning majority | 100 series |
+| Undo returns exactly the previous state | 100 series |
+| Every unavailable champion is refused at every slot | 100 series |
+| Each shipped calibration stays inside (0, 1) and rises with the simulated share | 1,000 cases |
+
+It found no counterexample. To make sure the properties catch a broken rule, I broke `series.ts` three ways:
+Game 1 picks never burned, a series that runs past its majority, and an undo that drops the wrong action.
+Each one turned a property red.
+
+## Session 2: a review of the decision core
+
+I asked Junie to review six core modules and the three views that call them, looking for Fearless rule errors,
+probabilities outside [0, 1], randomness outside the seeded generator, and edge cases a coach can reach. It
+was to edit nothing and list only findings it had confirmed. Junie traced the code paths, ran 24 temporary
+vitest checks against the shipped data, deleted them, and reported 13 findings.
+
+I reproduced the main ones on the shipped pack:
+
+- A new practice series between the two showcase teams, the default in "New series", was treated as the
+  recorded series: the event header, the "Play the real ban" button and the recorded games appeared.
+- In four team-roles (Team Heretics, Disguised, Shifters and LYON), the advice and the Fearless ledger
+  credited a former player rather than the current roster.
+- In Game 5, 12 of 88 rows gave this game a higher chance than the rest of the series, which in the last game
+  is the same event.
+- Picks that could no longer happen, because the opponent had no pick left or no game was left, showed a
+  small chance instead of zero.
+- For two teams with no Games 3 to 5 in the data, the Scout view compared Game 1 against 0 of 0 games.
+- Ban explanations named the banning team's player for a feature computed from the opponent's pool.
+
+## Session 3: the fixes
+
+I gave Junie eight findings to fix, with one regression test each, and named the files it must not touch: the
+forecast, the simulation, the calibration, the data pack and the parity fixture. It changed five source files
+and added nine tests. Five findings stay as they are, for reasons Junie's summary states: the delayed-ban
+wording, two baseline priors that only the published evaluation uses, and a reach table the interface never
+reads.
+
+Before committing, I recorded the forecast at all 100 showcase slots and the advice for both teams at each
+slot, 300 states, before and after the change. No forecast probability changed in 600 rows. The advice changed
+only where the fixes say: the impossible chances at the last pick of Games 1 to 4, and the Game 5 rows.
+Decision-core coverage rose from 98.7% to 99.2% of lines and from 83.5% to 88.2% of branches, and the 171 unit
+tests and 9 browser tests pass.
+
+## Session 4: Junie in Air, inside PyCharm
+
+For the Python side I worked from PyCharm itself. Air, bundled with PyCharm 2026.3, lists every Junie session
+on the project, the three above included, and runs new ones next to the code. I asked Junie to make the
+pipeline pass mypy, strict on the five core modules, with annotations and renames only, and to add the check
+to CI.
+
+Junie handed the five strict modules to a subagent and fixed the rest itself: typed counters and
+dictionaries in the pack builder, a loop variable renamed where one name held two types, NumPy arrays typed as
+`NDArray`, and the memory protocol's fields made read-only properties. mypy went from 55 errors to none, and
+the [CI pipeline job](.github/workflows/ci.yml) now runs it. I read the changes in Air's Review Code view, then
+rebuilt the data pack and the parity fixture from the GRID games: both are byte-identical to the committed
+files.
+
+## PyCharm's inspector and Qodana
+
+PyCharm's command-line inspector ran the `Fogless` profile over the Python pipeline. It found names shadowed
+inside the role inference, an unused parameter in the parity adapter and a memory interface shared by two
+classes without a declared type; the interface is now the `MemoryLike` protocol in
+[`pipeline/forecast.py`](pipeline/forecast.py). Run over the TypeScript app, it found six style rules that no
+component used, and I removed them.
+
+[Qodana](.github/workflows/qodana.yml) runs JetBrains Qodana for Python with the same profile on every push.
+
+## What I keep from this
+
+- The rules file comes first. Every session opened by reading it, and no session edited a file it marks as
+  generated.
+- Reviewing and fixing work best as separate sessions. A read-only review gave me findings to confirm on the
+  data before any code changed, and the fix session then had a precise list and a list of files to leave alone.
+- I check an agent's work with the product's own evidence: a mutation that must turn a test red, and a
+  before-and-after record of every showcase state. Junie's summaries matched both each time.
+
+<details>
+<summary>The prompts, as sent</summary>
+
+**Session 1.** Add property-based tests for the Fearless series rules in the TypeScript decision core, using
+fast-check. Build an arbitrary that plays a whole best-of-3 or best-of-5 series from an empty state: at every
+slot it picks any champion that is still legal from a pool of 200 names, records a random winner after each
+full draft, and opens the next game with a random blue side and first drafter, until the series is over. Check,
+with a fixed seed: no repeated champion; every earlier pick burned with its game number and earlier bans not;
+20 actions per game in order with five picks and five bans per team; the series ends exactly at a winning
+majority; undo returns the previous state; every unavailable champion is refused. Add one property for the
+three shipped calibrations: strictly between 0 and 1 and non-decreasing in the simulated share. If a property
+fails, do not weaken it: report the counterexample and fix the code only if it is a real bug.
+
+**Session 2.** Review the TypeScript decision core for correctness bugs. Do not edit any file except the
+report. Look for Fearless rule errors, probability errors, determinism, and edge cases a coach can reach from
+the interface. For each finding give the file and line, the exact input that triggers it, what happens, what
+should happen and a severity. Confirm each one by reading the code path end to end or with a temporary vitest
+check, and list only confirmed findings.
+
+**Session 3.** Fix the confirmed findings from your review: (1) a series is the recorded showcase only when it
+was built from the recording; (2) prefer the rostered player for a role in the advice and the ledger; (3) a
+chance is exactly 0 when the event cannot happen; (4) the series chance is at least this game's chance;
+(5) in a flexible draft, fill missing roles with the most likely open ones; (6) no Games 3 to 5 shift without
+Games 3 to 5; (7) ban explanations name the opponent's player; (8) the double space in "banned earlier this
+series". One regression test each. Do not change the forecast, the simulation, the calibration, the data or the
+parity fixture.
+
+</details>

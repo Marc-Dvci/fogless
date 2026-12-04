@@ -1,7 +1,7 @@
 # Fogless
 
 [![CI](https://github.com/Marc-Dvci/fogless/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-Dvci/fogless/actions/workflows/ci.yml)
-![Tests](https://img.shields.io/badge/tests-213%20passing-2ea043)
+![Tests](https://img.shields.io/badge/tests-229%20passing-2ea043)
 ![Forecast](https://img.shields.io/badge/next%20pick%20in%20top%205-43%25%20vs%2022%25%20meta-4cc3ff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
@@ -25,7 +25,7 @@ I peaked Grandmaster in solo queue and Challenger in flex. In a Fearless series 
 
 | Criterion | Where to look |
 |---|---|
-| Technological implementation | [GRID feed reader](pipeline/grid.py), [forecast model](pipeline/forecast.py) and its [browser twin](src/core/forecast.ts) held to nine decimals by the [parity test](tests/unit/parity.test.ts), [series simulation](src/core/simulate.ts) in a [Web Worker](src/core/outlook.worker.ts), [calibration against league meta](src/core/calibration.ts), [JetBrains tools](#jetbrains-tools) |
+| Technological implementation | [GRID feed reader](pipeline/grid.py), [forecast model](pipeline/forecast.py) and its [browser twin](src/core/forecast.ts) held to nine decimals by the [parity test](tests/unit/parity.test.ts), [series simulation](src/core/simulate.ts) in a [Web Worker](src/core/outlook.worker.ts), [calibration against league meta](src/core/calibration.ts), [JetBrains tools](#jetbrains-tools): PyCharm, Junie, Air and Qodana, with [prompts, costs and checks](AI_SHOWCASE.md) |
 | Design | Three views on one series state: Series board, Scout report, one-page Brief ([browser tests](tests/browser/fogless.spec.ts) with axe on every view) |
 | Potential impact | The brief's two questions answered on screen, [what repeats](src/components/ScoutView.tsx) and [what changes in Games 3 to 5](src/core/scout.ts), and [one ban-or-take option per champion](src/core/advice.ts) from 400 simulated finishes of the series |
 | Quality of the idea | Fearless turns each pick into a series-long ban. Fogless prices it: what the opponent will want before the series ends, which of those your players can take first, and what taking it costs you later |
@@ -90,9 +90,16 @@ Details: [Methodology](docs/METHODOLOGY.md) · [Data and licence handling](docs/
 
 ## JetBrains tools
 
+PyCharm carries the project's run configurations and inspection profile, Junie wrote and fixed code in the
+decision core, Air ran Junie inside PyCharm to type the Python pipeline, and Qodana inspects every push.
+The full account, with prompts, costs and how each result was checked, is in [AI_SHOWCASE.md](AI_SHOWCASE.md).
+
 | Tool | What it did |
 |---|---|
-| PyCharm 2026.3 | Shared run configurations in [`.run/`](.run) for every pipeline stage (extract the GRID feeds, build the pack, evaluate on held-out series, write the parity fixture, pytest) and for the npm scripts (unit tests, browser tests, simulation check, dev server). PyCharm's command-line inspector ran the committed [`Fogless` inspection profile](.idea/inspectionProfiles/Fogless.xml) over `pipeline/`. It found names shadowed inside the role inference, an unused parameter in the parity adapter and a memory interface shared by two classes without a declared type. All were fixed; the shared interface is now the `MemoryLike` protocol in [`pipeline/forecast.py`](pipeline/forecast.py). |
+| PyCharm 2026.3 | The module setup in [`.idea/`](.idea) and nine shared run configurations in [`.run/`](.run), one per pipeline stage (extract the GRID feeds, build the pack, evaluate on held-out series, write the parity fixture, pytest) and per npm script (unit tests, browser tests, simulation check, dev server). PyCharm's command-line inspector ran the committed [`Fogless` profile](.idea/inspectionProfiles/Fogless.xml) over `pipeline/`: it found names shadowed inside the role inference, an unused parameter in the parity adapter and a memory interface shared by two classes without a declared type, now the `MemoryLike` protocol in [`pipeline/forecast.py`](pipeline/forecast.py). Over `src/` it found six style rules no component used, which are gone. |
+| Junie | Three sessions on the TypeScript decision core, each guided by [`.junie/AGENTS.md`](.junie/AGENTS.md). It wrote the [property-based tests](tests/unit/fearless.property.test.ts) that play random legal best-of-3 and best-of-5 series and check every Fearless rule after every action. It reviewed the core and reported 13 findings, each reproduced on the shipped data. It then fixed eight of them with nine regression tests: a practice series between the showcase teams was treated as the recorded one, four team-roles credited a former player, impossible picks showed a small chance, and in Game 5 the series chance could fall below this game's. No forecast probability changed. |
+| Air in PyCharm | A fourth Junie session, run from Air inside PyCharm, made the Python pipeline pass mypy (55 errors to none, strict on the five core modules) with annotations and renames only, and added the check to [CI](.github/workflows/ci.yml). Rebuilding the data pack and the parity fixture from the GRID games gave byte-identical files. Air's Agent Sessions panel keeps all four sessions with the project. |
+| Qodana | [`qodana.yml`](.github/workflows/qodana.yml) runs JetBrains Qodana for Python on every push with the same inspection profile as PyCharm ([`qodana.yaml`](qodana.yaml)). |
 
 ## Evidence
 
@@ -107,9 +114,11 @@ Details: [Methodology](docs/METHODOLOGY.md) · [Data and licence handling](docs/
 | The Brief prints on one page | The A4 PDF of the Game 4 brief has exactly one page | `npm run test:browser` |
 | Roles from positions are consistent | 93.4% of 17,350 player-games match the player's usual role | [Data](docs/DATA.md) |
 
-Tests: 49 pipeline (pytest), 155 unit (vitest, including 100 parity cases), 9 browser (Playwright
-with axe on every view, a one-page print check and an offline reload). Decision-core coverage:
-98.7% of lines and 83.5% of branches in `src/core`; 90% (lines and branches) of the Python pipeline.
+Tests: 49 pipeline (pytest), 171 unit (vitest, including 100 parity cases and 7 property-based tests
+of the Fearless rules), 9 browser (Playwright with axe on every view, a one-page print check and an
+offline reload; CI runs them against the production build and again against the Docker image).
+Decision-core coverage: 99.2% of lines and 88.2% of branches in `src/core`; 90% (lines and branches)
+of the Python pipeline.
 
 The draft data, positions and results are GRID's official records of real LCK, LEC, LCS and LTA games.
 
