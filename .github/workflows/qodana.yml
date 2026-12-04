@@ -1,0 +1,24 @@
+name: Qodana
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qodana:
+    name: JetBrains Qodana for Python
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: JetBrains/qodana-action@v2026.3
+        with:
+          pr-mode: false
+          use-caches: false
+          post-pr-comment: false
+          use-annotations: false
+          upload-result: true

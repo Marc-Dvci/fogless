@@ -17,9 +17,18 @@ test('opens Game 4 at Cloud9 Kia’s first ban with a forecast and simulated tar
   await expect(page.getByLabel('Forecast').getByRole('listitem')).toHaveCount(6)
   await expect(page.locator('.context-strip')).toContainText('30 champions burned by earlier games')
   await simulated(page)
-  await expect(page.locator('#ban-title + .hint + .targets li')).toHaveCount(5)
+  await expect(page.locator('.wants li')).toHaveCount(6)
+  await expect(page.locator('.wants li').first()).toContainText(/Ban it|Ban or take/)
+  await expect(page.locator('.advice .footnote')).toContainText('win the series')
   await expect(page.locator('.ledger-row')).toHaveCount(10)
   await noSeriousAxeViolations(page)
+})
+
+test('at a pick, what they want is sorted by the series and offers the take', async ({ page }) => {
+  await page.goto('/?game=4&slot=9')
+  await simulated(page)
+  await expect(page.locator('.advice .eyebrow')).toContainText('next you pick')
+  await expect(page.locator('.wants li.is-take').first()).toContainText('Take it')
 })
 
 test('a burned champion cannot be chosen and says which game used it', async ({ page }) => {
@@ -72,10 +81,13 @@ test('the scout report answers what repeats and what changes in Games 3 to 5', a
 test('the brief prints one page without the app chrome', async ({ page }) => {
   await page.goto('/?view=brief&game=4&slot=0')
   await expect(page.getByRole('heading', { name: /Cloud9 Kia 2–1 FlyQuest/ })).toBeVisible()
-  await expect(page.locator('.brief ol').first().locator('li')).toHaveCount(5, { timeout: 15_000 })
+  await expect(page.locator('.brief-wants tbody tr')).toHaveCount(8, { timeout: 15_000 })
+  await expect(page.getByRole('heading', { name: 'What FlyQuest wants · your next action is a ban' })).toBeVisible()
+  await noSeriousAxeViolations(page)
   await page.emulateMedia({ media: 'print' })
   await expect(page.locator('.topbar')).toBeHidden()
-  await noSeriousAxeViolations(page)
+  const pdf = (await page.pdf({ format: 'A4', printBackground: true })).toString('latin1')
+  expect(pdf.match(/\/Type\s*\/Page[^s]/g)).toHaveLength(1)
 })
 
 test('the production build reopens offline', async ({ page, context }) => {

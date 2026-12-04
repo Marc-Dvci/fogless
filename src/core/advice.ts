@@ -1,5 +1,5 @@
 import calibration from '../data/calibration.json'
-import { applyCalibration } from './calibration'
+import { calibrate, leagueMeta, teamHabit } from './calibration'
 import { openRoles } from './forecast'
 import { ROLES, type Kind, type Pack, type Role } from './pack'
 import type { Outlook } from './simulate'
@@ -53,10 +53,42 @@ export function ourNext(series: SeriesState, us: string): Kind | null {
   return null
 }
 
+/** Ban slots we still have in the current game, as 1-based slot numbers. */
+export function ourBansLeft(series: SeriesState, us: string): number[] {
+  const game = current(series)
+  const out: number[] = []
+  for (let i = game.actions.length; i < 20; i++) {
+    const turn = turnOf(series, game, i)
+    if (turn?.team === us && turn.kind === 'ban') out.push(i + 1)
+  }
+  return out
+}
+
+/** Picks a team still makes in the current game. */
+export function picksLeft(series: SeriesState, team: string) {
+  const game = current(series)
+  if (game.winner) return 0
+  let n = 0
+  for (let i = game.actions.length; i < 20; i++) {
+    const turn = turnOf(series, game, i)
+    if (turn?.team === team && turn.kind === 'pick') n++
+  }
+  return n
+}
+
+/** Most games the series can still play after the current one. */
+export const laterGamesMax = (series: SeriesState) => Math.max(0, series.bestOf - series.games.length)
+
 /** Every champion the opponent may still pick, with the evidence and what each option costs us. */
 export function wants(pack: Pack, series: SeriesState, outlook: Outlook, us: string): Want[] {
   const them = otherTeam(series, us)
   const gone = unavailable(series)
+  const legal = pack.champions.filter(c => !gone.has(c))
+  const meta = leagueMeta(pack, legal)
+  const habitThem = teamHabit(pack, them, legal)
+  const habitUs = teamHabit(pack, us, legal)
+  const theirNow = picksLeft(series, them)
+  const laterPicks = 5 * laterGamesMax(series)
   const theirRoles = rolesLeft(pack, series, them)
   const ourRoles = rolesLeft(pack, series, us)
   const champions = new Set([...Object.keys(outlook.thisGame[them] ?? {}), ...Object.keys(outlook.laterGames[them] ?? {})])
@@ -68,9 +100,15 @@ export function wants(pack: Pack, series: SeriesState, outlook: Outlook, us: str
     const ours = proof(pack, us, champion, ourRoles.length ? ourRoles : ROLES)
     out.push({
       champion,
-      thisGame: applyCalibration(now, calibration.thisGame),
-      restOfSeries: applyCalibration(Math.min(1, now + later), calibration.restOfSeries),
-      ourLater: applyCalibration(outlook.laterGames[us]?.[champion] ?? 0, calibration.restOfSeries),
+      thisGame: calibrate({ sim: now, meta: meta(champion, theirNow), team: habitThem(champion, theirNow) }, calibration.thisGame),
+      restOfSeries: calibrate(
+        { sim: Math.min(1, now + later), meta: meta(champion, theirNow + laterPicks), team: habitThem(champion, theirNow + laterPicks) },
+        calibration.restOfSeries,
+      ),
+      ourLater: calibrate(
+        { sim: outlook.laterGames[us]?.[champion] ?? 0, meta: meta(champion, laterPicks), team: habitUs(champion, laterPicks) },
+        calibration.restOfSeries,
+      ),
       theirs: proof(pack, them, champion, theirRoles.length ? theirRoles : ROLES),
       ours,
       takeable: !!ours && ours.games >= 2 && ourRoles.includes(ours.role),
@@ -87,7 +125,20 @@ export function wanted(pack: Pack, series: SeriesState, outlook: Outlook, us: st
   const next = ourNext(series, us)
   const all = wants(pack, series, outlook, us)
   const key = (w: Want) => (next === 'pick' ? w.restOfSeries : w.thisGame)
-  return { next, rows: all.sort((a, b) => key(b) - key(a)).slice(0, limit) }
+  return { next, bansLeft: ourBansLeft(series, us), rows: all.sort((a, b) => key(b) - key(a)).slice(0, limit) }
+}
+
+export type Option = { kind: 'take' | 'ban or take' | 'ban' | 'expect'; label: string }
+
+/**
+ * The one option a row offers: take it when we pick next and one of our players can play it, ban it
+ * when a ban of ours is still to come in this game, or expect it when we have no ban left.
+ */
+export function optionFor(want: Want, next: Kind | null, bansLeft: readonly number[]): Option {
+  if (want.takeable && next === 'pick') return { kind: 'take', label: 'Take it' }
+  if (want.takeable && next === 'ban') return { kind: 'ban or take', label: 'Ban or take' }
+  if (bansLeft.length) return { kind: 'ban', label: next === 'ban' ? 'Ban it' : `Ban it at slot ${bansLeft[0]}` }
+  return { kind: 'expect', label: 'Expect it' }
 }
 
 /** Champions the opponent is most likely to pick in this game: what a ban removes. */

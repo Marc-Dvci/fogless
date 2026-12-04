@@ -1,13 +1,13 @@
-import { banTargets, takeTargets } from '../core/advice'
+import { optionFor, wanted } from '../core/advice'
 import type { Pack } from '../core/pack'
-import { percent, poolsInSeries, repeatedBans, ROLE_LABEL } from '../core/scout'
+import { fearlessShift, percent, poolsInSeries, repeatedBans, ROLE_LABEL } from '../core/scout'
 import { burned, current, otherTeam, unavailable, wins, type SeriesState } from '../core/series'
 import type { Outlook } from '../core/simulate'
 import { Portrait } from './Portrait'
 
 type Props = { pack: Pack; series: SeriesState; us: string; outlook: Outlook | null }
 
-/** One printable page for the next game: what is gone, what to ban, what to take, who runs thin. */
+/** One printable page for the next game: what is gone, what they want with one option each, who runs thin. */
 export function BriefView({ pack, series, us, outlook }: Props) {
   const them = otherTeam(series, us)
   const name = (team: string) => pack.memory.teams[team]?.name ?? team
@@ -19,6 +19,9 @@ export function BriefView({ pack, series, us, outlook }: Props) {
   const side = game.blue === them ? 'blue' : 'red'
   const macro = scout?.macro[side]
   const thin = poolsInSeries(pack, them, gone).sort((a, b) => a.left - b.left).slice(0, 3)
+  const want = outlook ? wanted(pack, series, outlook, us, 8) : null
+  const later = scout ? fearlessShift(scout, 12).late.filter(r => !gone.has(r.champion)).slice(0, 5) : []
+  const games = (n: number) => `${n} ${n === 1 ? 'game' : 'games'}`
   return (
     <article className="brief" aria-label="Brief">
       <div className="brief-actions">
@@ -33,34 +36,59 @@ export function BriefView({ pack, series, us, outlook }: Props) {
         <h2>Burned</h2>
         <p className="brief-burned">{lockouts.map(([c, g]) => <span key={c}><Portrait champion={c} size={20} state="burned" decorative />{c} <small>G{g}</small></span>)}</p>
       </section>
+      <section>
+        <h2>What {name(them)} wants{want?.next ? ` · your next action is a ${want.next}` : ''}</h2>
+        {want ? (
+          <table className="brief-wants">
+            <thead>
+              <tr><th scope="col">Champion</th><th scope="col">Their player</th><th scope="col">This game</th><th scope="col">Series</th><th scope="col">Option</th></tr>
+            </thead>
+            <tbody>
+              {want.rows.map(w => {
+                const option = optionFor(w, want.next, want.bansLeft)
+                return (
+                  <tr key={w.champion}>
+                    <th scope="row">{w.champion}</th>
+                    <td>{w.theirs ? `${w.theirs.player}, ${games(w.theirs.games)}` : 'not in their pools'}</td>
+                    <td>{percent(w.thisGame)}</td>
+                    <td>{percent(w.restOfSeries)}</td>
+                    <td><b>{option.label}</b>{(option.kind === 'take' || option.kind === 'ban or take') && w.ours ? ` · ${w.ours.player}, ${games(w.ours.games)} · you would play it later in ${percent(w.ourLater)}` : ''}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        ) : <p>Simulating…</p>}
+      </section>
       <div className="brief-columns">
-        <section>
-          <h2>Ban what they want this game</h2>
-          {outlook ? (
-            <ol>{banTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.thisGame)}{t.theirs ? ` · ${t.theirs.player} ${t.theirs.games === 1 ? '1 game' : `${t.theirs.games} games`}` : ''}</li>)}</ol>
-          ) : <p>Simulating…</p>}
-        </section>
-        <section>
-          <h2>Take it before they can</h2>
-          {outlook ? (
-            <ol>{takeTargets(pack, series, outlook, us).map(t => <li key={t.champion}><b>{t.champion}</b> {percent(t.restOfSeries)} before the series ends{t.ours ? ` · ${t.ours.player} ${t.ours.games === 1 ? '1 game' : `${t.ours.games} games`} · you would play it later in ${percent(t.ourLater)}` : ''}</li>)}</ol>
-          ) : <p>Simulating…</p>}
-        </section>
         <section>
           <h2>Their repeated bans</h2>
           {scout && <ol>{repeatedBans(scout, 5).map(b => <li key={b.champion}><b>{b.champion}</b> {b.n} of {b.games}</li>)}</ol>}
         </section>
+        {scout && (
+          <section>
+            <h2>What they turn to in Games 3 to 5</h2>
+            {later.length
+              ? <ol>{later.map(r => <li key={r.champion}><b>{r.champion}</b> {r.g3.hits} of {r.g3.total} in G3+, {r.g1.hits} of {r.g1.total} in G1</li>)}</ol>
+              : <p>No late-series pick of theirs is still available.</p>}
+          </section>
+        )}
         <section>
           <h2>Who runs thin</h2>
           <ol>{thin.map(row => <li key={row.role}><b>{row.name}</b> ({ROLE_LABEL[row.role]}) {row.left} of {row.proven} proven available</li>)}</ol>
         </section>
+        {macro && (
+          <section>
+            <h2>On {side} side, first 15 minutes</h2>
+            <ol>
+              <li>Jungler starts top side <b>{macro.startSide.top ?? 0}</b>, bot side <b>{macro.startSide.bot ?? 0}</b> of {macro.games}</li>
+              <li>First scuttle top <b>{macro.scuttle.top ?? 0}</b>, bot <b>{macro.scuttle.bot ?? 0}</b></li>
+              <li>First epic monster theirs in <b>{macro.firstObjectiveOurs}</b> of {macro.games}</li>
+              <li>First blood theirs in <b>{macro.firstBlood}</b> of {macro.games}</li>
+            </ol>
+          </section>
+        )}
       </div>
-      {macro && (
-        <section>
-          <h2>{name(them)} on {side} side, first fifteen minutes ({macro.games} games)</h2>
-          <p>Jungler started top side {macro.startSide.top ?? 0}, bot side {macro.startSide.bot ?? 0}. First scuttle top {macro.scuttle.top ?? 0}, bot {macro.scuttle.bot ?? 0}. First epic monster theirs in {macro.firstObjectiveOurs} of {macro.games}. First blood in {macro.firstBlood} of {macro.games}.</p>
-        </section>
-      )}
       <footer>Fogless · GRID official match data · forecast and scouting from the {pack.source.games.toLocaleString('en-US')} games played before {pack.asOf}</footer>
     </article>
   )

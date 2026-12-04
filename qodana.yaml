@@ -1,0 +1,19 @@
+# Qodana runs the same inspection profile as PyCharm (.idea/inspectionProfiles/Fogless.xml) on every push.
+version: "1.0"
+linter: jetbrains/qodana-python-community:2026.3
+profile:
+  path: .idea/inspectionProfiles/Fogless.xml
+bootstrap: pip install -r requirements-dev.txt
+exclude:
+  - name: All
+    paths:
+      - node_modules
+      - dist
+      - public
+      - src
+      - scripts
+      - tests/browser
+      - tests/eval
+      - tests/fixtures
+      - tests/unit
+failThreshold: 0

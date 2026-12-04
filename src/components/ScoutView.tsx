@@ -21,6 +21,7 @@ export function ScoutView({ pack, team, us, onTeam }: Props) {
   const shift = fearlessShift(scout)
   const curve = comfortCurve(scout.comfortByGame)
   const league = comfortCurve(pack.league.comfortByGame)
+  const five = comfortCurve(pack.league.comfortByGameFive)
   const macro = scout.macro[side]
   const regions = [...new Set(teams.map(([, s]) => s.region))]
   return (
@@ -84,7 +85,11 @@ export function ScoutView({ pack, team, us, onTeam }: Props) {
         <div className="scout-columns three">
           <figure className="curve">
             <ComfortChart team={curve} league={league} />
-            <figcaption>Share of picks from the player's five most-played champions, by game number. {scout.name} in colour, every 2025–26 GRID series in grey.</figcaption>
+            <figcaption>
+              Share of picks from the player's five most-played champions, by game number: {scout.name} in colour, every 2025–26 GRID
+              series in grey. In the {pack.league.fiveGameSeries} series that went to Game 5, the same players went
+              from {percent(five[0].rate)} in Game 1 to {percent(five[4].rate)} in Game 5.
+            </figcaption>
           </figure>
           <div>
             <h3>Game 1 favourites</h3>

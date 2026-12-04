@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import packJson from '../../public/data/pack.json'
 import calibration from '../../src/data/calibration.json'
-import { banTargets, proof, rolesLeft, takeTargets } from '../../src/core/advice'
-import { applyCalibration } from '../../src/core/calibration'
+import { banTargets, laterGamesMax, optionFor, ourBansLeft, ourNext, picksLeft, proof, rolesLeft, takeTargets, wanted, type Want } from '../../src/core/advice'
+import { calibrate, leagueMeta, teamHabit } from '../../src/core/calibration'
 import { explain, rankOf } from '../../src/core/explain'
 import { forecast, openRoles } from '../../src/core/forecast'
 import type { Pack } from '../../src/core/pack'
-import { decision, fromShowcase, unavailable } from '../../src/core/series'
+import { act, decision, fromShowcase, record, unavailable } from '../../src/core/series'
 import { NEXT_GAME_SETUPS, rng, simulate } from '../../src/core/simulate'
 
 const pack = packJson as unknown as Pack
@@ -55,15 +55,68 @@ describe('advice from the simulation', () => {
     const bans = banTargets(pack, start, outlook, us)
     expect(bans).toHaveLength(5)
     for (let i = 1; i < bans.length; i++) expect(bans[i - 1].thisGame).toBeGreaterThanOrEqual(bans[i].thisGame)
-    expect(bans[0].thisGame).toBeCloseTo(applyCalibration(outlook.thisGame[them][bans[0].champion], calibration.thisGame), 12)
+    const legal = pack.champions.filter(c => !unavailable(start).has(c))
+    const c = bans[0].champion
+    const n = picksLeft(start, them)
+    const inputs = { sim: outlook.thisGame[them][c] ?? 0, meta: leagueMeta(pack, legal)(c, n), team: teamHabit(pack, them, legal)(c, n) }
+    expect(bans[0].thisGame).toBeCloseTo(calibrate(inputs, calibration.thisGame), 12)
   })
 
   it('offers only champions one of our players has played at least twice', () => {
     for (const t of takeTargets(pack, start, outlook, us)) {
       expect(t.ours!.games).toBeGreaterThanOrEqual(2)
       const raw = Math.min(1, (outlook.thisGame[them][t.champion] ?? 0) + (outlook.laterGames[them][t.champion] ?? 0))
-      expect(t.restOfSeries).toBeCloseTo(applyCalibration(raw, calibration.restOfSeries), 12)
+      const legal = pack.champions.filter(c => !unavailable(start).has(c))
+      const picks = picksLeft(start, them) + 5 * laterGamesMax(start)
+      const inputs = { sim: raw, meta: leagueMeta(pack, legal)(t.champion, picks), team: teamHabit(pack, them, legal)(t.champion, picks) }
+      expect(t.restOfSeries).toBeCloseTo(calibrate(inputs, calibration.restOfSeries), 12)
     }
+  })
+
+  it('counts five picks each at the first ban of Game 4 of 5, and one game after it at most', () => {
+    expect(picksLeft(start, us)).toBe(5)
+    expect(picksLeft(start, them)).toBe(5)
+    expect(laterGamesMax(start)).toBe(1)
+    expect(ourNext(start, us)).toBe('ban')
+    expect(ourBansLeft(start, us)).toEqual([1, 3, 5, 14, 16])
+  })
+
+  it('sorts what they want by this game at a ban and by the series at a pick', () => {
+    const atBan = wanted(pack, start, outlook, us)
+    expect(atBan.next).toBe('ban')
+    for (let i = 1; i < atBan.rows.length; i++) expect(atBan.rows[i - 1].thisGame).toBeGreaterThanOrEqual(atBan.rows[i].thisGame)
+    const atPick = fromShowcase(pack, 4, 9)
+    const result = wanted(pack, atPick, simulate(pack, atPick, 120, 5), us)
+    expect(result.next).toBe('pick')
+    for (let i = 1; i < result.rows.length; i++) expect(result.rows[i - 1].restOfSeries).toBeGreaterThanOrEqual(result.rows[i].restOfSeries)
+  })
+
+  it.each([
+    [true, 'pick', [14, 16], 'take', 'Take it'],
+    [true, 'ban', [1, 3], 'ban or take', 'Ban or take'],
+    [false, 'ban', [1, 3], 'ban', 'Ban it'],
+    [false, 'pick', [14, 16], 'ban', 'Ban it at slot 14'],
+    [false, 'pick', [], 'expect', 'Expect it'],
+    [true, null, [], 'expect', 'Expect it'],
+  ] as const)('offers one option: takeable %s, next %s, bans left %j gives %s', (takeable, next, bans, kind, label) => {
+    const want = { takeable } as Want
+    expect(optionFor(want, next, bans)).toEqual({ kind, label })
+  })
+
+  it('has no next action, pick or ban left once the game has a winner', () => {
+    let done = fromShowcase(pack, 4, 0)
+    const real = pack.showcase!.games.find(g => g.number === 4)!.draft
+    for (const [, , champion] of real) done = act(done, champion)
+    done = record(done, us)
+    expect(ourNext(done, us)).toBeNull()
+    expect(picksLeft(done, them)).toBe(0)
+    expect(ourBansLeft(done, us)).toEqual([])
+  })
+
+  it('never lists a champion that is banned, picked or burned', () => {
+    const atPick = fromShowcase(pack, 4, 9)
+    const gone = unavailable(atPick)
+    for (const w of wanted(pack, atPick, simulate(pack, atPick, 120, 5), us, 40).rows) expect(gone.has(w.champion)).toBe(false)
   })
 
   it('finds the player behind a champion and the roles a team still needs', () => {

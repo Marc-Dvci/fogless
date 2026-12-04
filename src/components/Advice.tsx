@@ -1,4 +1,5 @@
-import { wanted, type Want } from '../core/advice'
+import calibration from '../data/calibration.json'
+import { optionFor, wanted, type Want } from '../core/advice'
 import type { Pack } from '../core/pack'
 import { percent, ROLE_LABEL } from '../core/scout'
 import { otherTeam, type SeriesState } from '../core/series'
@@ -28,12 +29,12 @@ export function Advice({ pack, series, us, outlook, pending }: Props) {
         </p>
       </header>
       {result
-        ? <ol className="wants">{result.rows.map(w => <WantRow key={w.champion} want={w} next={next ?? null} />)}</ol>
+        ? <ol className="wants">{result.rows.map(w => <WantRow key={w.champion} want={w} next={next ?? null} bansLeft={result.bansLeft} />)}</ol>
         : <p className="empty">Simulating the rest of the series…</p>}
       {outlook && (
         <p className="footnote">
           {outlook.rollouts} finishes of the series simulated from this slot, with the forecast drafting for both teams and
-          game winners drawn from team strength and side. Chances are calibrated on 40 series from May and June 2026.
+          game winners drawn from team strength and side. Chances are calibrated on {calibration.fittedOn.series} series played from May to June 2026.
           {' '}{name(us)} win the series in {percent(outlook.seriesWins[us] ?? 0)} of finishes
           {series.bestOf === 5 && number < 5 ? `; Game 5 is reached in ${percent(outlook.reach[5] ?? 0)}` : ''}.
         </p>
@@ -42,20 +43,21 @@ export function Advice({ pack, series, us, outlook, pending }: Props) {
   )
 }
 
-function WantRow({ want, next }: { want: Want; next: 'pick' | 'ban' | null }) {
+function WantRow({ want, next, bansLeft }: { want: Want; next: 'pick' | 'ban' | null; bansLeft: readonly number[] }) {
   const theirs = want.theirs
   const ours = want.ours
-  const take = want.takeable && next === 'pick'
+  const option = optionFor(want, next, bansLeft)
   return (
-    <li className={take ? 'is-take' : ''}>
+    <li className={option.kind === 'take' ? 'is-take' : ''}>
       <Portrait champion={want.champion} size={36} eager decorative />
       <span className="want-main">
         <span className="want-name">{want.champion}</span>
-        <span className="want-proof">{theirs ? `${theirs.player} · ${ROLE_LABEL[theirs.role]} · ${games(theirs.games)}, ${theirs.wins}–${theirs.games - theirs.wins}` : 'not played by them this season'}</span>
+        <span className="want-proof">{theirs ? `${theirs.player} · ${ROLE_LABEL[theirs.role]} · ${games(theirs.games)}, ${theirs.wins}–${theirs.games - theirs.wins}` : 'not in their pools this season'}</span>
         <span className="want-option">
-          {want.takeable && ours
-            ? <><b>{next === 'pick' ? 'Take it' : 'Ban or take'}</b> · {ours.player} {games(ours.games)}, {ours.wins}–{ours.games - ours.wins} · you would play it later in {percent(want.ourLater)}</>
-            : <><b>Ban it</b>{ours ? ` · ${ours.player} ${games(ours.games)}` : ''}</>}
+          <b>{option.label}</b>
+          {option.kind === 'take' || option.kind === 'ban or take'
+            ? <> · {ours!.player} {games(ours!.games)}, {ours!.wins}–{ours!.games - ours!.wins} · you would play it later in {percent(want.ourLater)}</>
+            : option.kind === 'expect' ? ' · no ban left for you this game' : ours ? ` · ${ours.player} ${games(ours.games)}` : ''}
         </span>
       </span>
       <span className="want-p">
