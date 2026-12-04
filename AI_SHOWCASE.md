@@ -7,8 +7,8 @@ it went into the repository.
 | Session | Tool | Time | Cost | Result |
 |---|---|---|---|---|
 | Property-based tests of the Fearless rules | Junie CLI | 2.7 min | USD 0.09 | 7 properties, 0 counterexamples |
-| Review of the decision core | Junie CLI | 16.0 min | USD 0.64 | 13 findings, each reproduced on the shipped data |
-| Fixes with regression tests | Junie CLI | 5.8 min | USD 0.16 | 8 fixes, 9 new tests, no forecast probability changed |
+| Review of the decision core | Junie CLI | 16.0 min | USD 0.64 | 13 findings, each confirmed on the code or the shipped data |
+| Fixes with regression tests | Junie CLI | 5.8 min | USD 0.16 | 9 findings fixed in 8 changes, 9 new tests, no forecast probability changed |
 | Strict types for the Python pipeline | Junie in Air, inside PyCharm | 5.1 min | USD 0.17 | mypy errors 55 to 0; pack and parity fixture byte-identical |
 | Qodana's findings in the pipeline | Junie CLI | 30.0 min | USD 0.59 | 14 findings fixed; Qodana's own linter reports none |
 | **Five sessions** | | **59.6 min** | **USD 1.65** | |
@@ -43,6 +43,8 @@ Junie read the rules module and the existing tests, pinned fast-check 4.11.0, an
 | The series ends exactly at a winning majority | 100 series |
 | Undo returns exactly the previous state | 100 series |
 | Every unavailable champion is refused at every slot | 100 series |
+
+The six series properties share one seed, so each checks the same 100 generated series.
 | Each shipped calibration stays inside (0, 1) and rises with the simulated share | 1,000 cases |
 
 It found no counterexample. To make sure the properties catch a broken rule, I broke `series.ts` three ways:
@@ -71,9 +73,10 @@ I reproduced the main ones on the shipped pack:
 
 ## Session 3: the fixes
 
-I gave Junie eight findings to fix, with one regression test each, and named the files it must not touch: the
+I gave Junie eight changes to make, covering nine findings (the former-player finding appeared in both the
+advice and the ledger), with a regression test for each, and named the files it must not touch: the
 forecast, the simulation, the calibration, the data pack and the parity fixture. It changed five source files
-and added nine tests. Five findings stay as they are, for reasons Junie's summary states: the delayed-ban
+and added nine tests. Four findings stay as they are, for reasons Junie's summary states: the delayed-ban
 wording, two baseline priors that only the published evaluation uses, and a reach table the interface never
 reads.
 

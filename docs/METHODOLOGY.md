@@ -54,7 +54,7 @@ decision of the 58 series that started on or after 1 May 2026 ([evaluation.json]
 The per-decision probabilities are calibrated: on the held-out picks, the temperature that
 minimises log loss is 1.0, and the mean top-1 probability (15.4%) sits close to the top-1 hit rate (17.2%).
 
-The showcase series (Cloud9 Kia vs FlyQuest, 23 May 2026) is never in training. With the pack the
+The showcase series (Cloud9 Kia vs FlyQuest, 23 May 2026) is never in the forecast's training. With the pack the
 app ships, the real action was in the top five for 55 of its 100 draft actions
 (`tests/fixtures/parity.json`).
 
@@ -98,7 +98,8 @@ champions still legal:
 - **team habit**: in proportion to the team's own recency-weighted picks.
 
 Four logistic models are fitted on the 40 series that started before 1 July 2026 and scored on the
-15 series that started after (44 games):
+15 series that started after (44 games). The 40 include the showcase series: its forecast and simulation
+never saw it, and the three calibration coefficients per horizon were fitted on a window that contains it.
 
 | Model | Inputs |
 |---|---|

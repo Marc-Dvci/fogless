@@ -11,8 +11,11 @@ Fogless reads the official GRID match data published for the Sky's The Limit 202
 | Finished games parsed | 1,736, from 15 Jan 2025 to 13 Oct 2026 |
 | Games with all 20 draft actions in tournament order | 1,697 |
 | Games by league | LCK 554 · LEC 547 · LCS 212 · LTA South 194 · LTA North 189 · LTA Cross-Conference 40 |
-| 2026 games | 452 |
+| 2026 games | 452: LEC 240 and LCS 212 (the feeds hold LCK and LTA for 2025) |
 | Rostered player-games given a role | 17,350 of 17,365 (a few rosters list a substitute) |
+
+The draft model learns from every league in the feeds. The Scout report and New series cover the 20 teams
+with at least six 2026 games before the pack date, all of them LCS and LEC teams.
 
 `pipeline/grid.py` streams each `.jsonl.zst` feed once. For every game it keeps:
 

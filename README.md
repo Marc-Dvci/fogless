@@ -1,6 +1,9 @@
 # Fogless
 
 [![CI](https://github.com/Marc-Dvci/fogless/actions/workflows/ci.yml/badge.svg)](https://github.com/Marc-Dvci/fogless/actions/workflows/ci.yml)
+[![Qodana](https://github.com/Marc-Dvci/fogless/actions/workflows/qodana.yml/badge.svg)](https://github.com/Marc-Dvci/fogless/actions/workflows/qodana.yml)
+[![CodeQL](https://github.com/Marc-Dvci/fogless/actions/workflows/codeql.yml/badge.svg)](https://github.com/Marc-Dvci/fogless/actions/workflows/codeql.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-marc--dvci.github.io%2Ffogless-4cc3ff)](https://marc-dvci.github.io/fogless/)
 ![Tests](https://img.shields.io/badge/tests-229%20passing-2ea043)
 ![Forecast](https://img.shields.io/badge/next%20pick%20in%20top%205-43%25%20vs%2022%25%20meta-4cc3ff)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
@@ -84,7 +87,7 @@ first fifteen minutes on this side.
    series 400 times in a Web Worker (`src/core/simulate.ts`), with game winners drawn from team
    strength and side. `src/core/calibration.ts` combines each simulated share with league meta in
    a logistic model fitted on held-out series, and `src/core/advice.ts` turns the result into one
-   option per champion. Everything runs client-side, and after the first load the app works offline.
+   option per champion. Everything runs client-side, and after the first load the app and its data work offline.
 
 Details: [Methodology](docs/METHODOLOGY.md) · [Data and licence handling](docs/DATA.md)
 
@@ -97,7 +100,7 @@ The full account, with prompts, costs and how each result was checked, is in [AI
 | Tool | What it did |
 |---|---|
 | PyCharm 2026.3 | The module setup in [`.idea/`](.idea) and nine shared run configurations in [`.run/`](.run), one per pipeline stage (extract the GRID feeds, build the pack, evaluate on held-out series, write the parity fixture, pytest) and per npm script (unit tests, browser tests, simulation check, dev server). PyCharm's command-line inspector ran the committed [`Fogless` profile](.idea/inspectionProfiles/Fogless.xml) over `pipeline/`: it found names shadowed inside the role inference, an unused parameter in the parity adapter and a memory interface shared by two classes without a declared type, now the `MemoryLike` protocol in [`pipeline/forecast.py`](pipeline/forecast.py). Over `src/` it found six style rules no component used, which are gone. |
-| Junie | Sessions on the TypeScript decision core, each guided by [`.junie/AGENTS.md`](.junie/AGENTS.md). It wrote the [property-based tests](tests/unit/fearless.property.test.ts) that play random legal best-of-3 and best-of-5 series and check every Fearless rule after every action. It reviewed the core and reported 13 findings, each reproduced on the shipped data. It then fixed eight of them with nine regression tests: a practice series between the showcase teams was treated as the recorded one, four team-roles credited a former player, impossible picks showed a small chance, and in Game 5 the series chance could fall below this game's. No forecast probability changed. A later session fixed the 14 findings Qodana reported in the pipeline code and confirmed zero with Qodana's own linter. |
+| Junie | Sessions on the TypeScript decision core, each guided by [`.junie/AGENTS.md`](.junie/AGENTS.md). It wrote the [property-based tests](tests/unit/fearless.property.test.ts) that play random legal best-of-3 and best-of-5 series and check every Fearless rule after every action. It reviewed the core and reported 13 findings, each confirmed on the code path or with a temporary test on the shipped data. It then fixed nine of them in eight changes, with nine regression tests: a practice series between the showcase teams was treated as the recorded one, four team-roles credited a former player, impossible picks showed a small chance, and in Game 5 the series chance could fall below this game's. No forecast probability changed. A later session fixed the 14 findings Qodana reported in the pipeline code and confirmed zero with Qodana's own linter. |
 | Air in PyCharm | A fourth Junie session, run from Air inside PyCharm, made the Python pipeline pass mypy (55 errors to none, strict on the five core modules) with annotations and renames only, and added the check to [CI](.github/workflows/ci.yml). Rebuilding the data pack and the parity fixture from the GRID games gave byte-identical files. Air's Agent Sessions panel keeps every Junie session with the project. |
 | Qodana | [`qodana.yml`](.github/workflows/qodana.yml) runs JetBrains Qodana for Python on the pipeline on every push, with the same inspection profile as PyCharm and a fail threshold of zero ([`qodana.yaml`](qodana.yaml)). |
 
@@ -110,7 +113,7 @@ The full account, with prompts, costs and how each result was checked, is in [AI
 | The Python fit generalises | Fitted on 673 series, scored on 58 later ones: picks top 5 46.2% against 24.8%; the temperature that minimises held-out log loss is 1.0 | `python pipeline/evaluate.py` |
 | "What they want" ranks the rest of the game better than league meta | Fitted on 40 series, checked on 15 later ones: the top five hold 18.9% of the opponent's real remaining picks in that game, against 16.6% for league meta (gap +0.3 to +4.4 points, 95% interval over series), with the lowest log loss of four models. Chances shown between 5% and 10% came true 7.2% of the time. Before the series ends the chances match league meta | `npm run check:simulation` with the GRID clone |
 | Python and the browser are one model | Same ranking and probabilities to 9 decimal places on all 100 showcase decisions | `npm test` ([parity test](tests/unit/parity.test.ts)) |
-| The showcase was never in training | Pack built from series before 23 May 2026; the real action was in the top 5 for 55 of the series' 100 decisions | `python pipeline/parity.py` |
+| The showcase was never in the forecast's training | Pack built from series before 23 May 2026; the real action was in the top 5 for 55 of the series' 100 decisions | `python pipeline/parity.py` |
 | The Brief prints on one page | The A4 PDF of the Game 4 brief has exactly one page | `npm run test:browser` |
 | Roles from positions are consistent | 93.4% of 17,350 player-games match the player's usual role | [Data](docs/DATA.md) |
 
