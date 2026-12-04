@@ -71,7 +71,7 @@ jobs:
       - name: Start the image and call it
         run: |
           docker run --rm -d --name fogless -p 8080:8080 fogless
-          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ | grep -q 'Fogless'
+          curl --retry 15 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8080/ | grep -q 'Fogless'
           curl -fsS http://127.0.0.1:8080/data/pack.json | head -c 200 | grep -q '"asOf"'
           test "$(docker exec fogless id -u)" != "0"
       - uses: actions/setup-node@v4
