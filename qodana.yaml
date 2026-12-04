@@ -1,4 +1,6 @@
-# Qodana runs the same inspection profile as PyCharm (.idea/inspectionProfiles/Fogless.xml) on every push.
+# Qodana inspects the Python pipeline on every push, with the inspection profile PyCharm uses
+# (.idea/inspectionProfiles/Fogless.xml). The app has its own checks (tsc, vitest, Playwright) and the
+# pipeline's tests run under pytest in CI, so Qodana's scope is pipeline/.
 version: "1.0"
 linter: jetbrains/qodana-python-community:2026.3
 profile:
@@ -7,13 +9,31 @@ bootstrap: pip install -r requirements-dev.txt
 exclude:
   - name: All
     paths:
+      - .devcontainer
+      - .github
+      - .idea
+      - .junie
+      - .run
+      - docs
       - node_modules
       - dist
       - public
-      - src
       - scripts
-      - tests/browser
-      - tests/eval
-      - tests/fixtures
-      - tests/unit
+      - src
+      - tests
+      - AI_SHOWCASE.md
+      - README.md
+      - LICENSE
+      - compose.yaml
+      - Dockerfile
+      - index.html
+      - package.json
+      - package-lock.json
+  # Versions are pinned on purpose: CI, Docker and the evaluation reproduce with these exact versions.
+  - name: DependenciesInspection
+  # The project type-checks with mypy (CI), which needs no stub packages for scipy.
+  - name: PyStubPackagesAdvertiser
+  # Prose style checks: the docs use British spelling.
+  - name: GrazieInspection
+  - name: GrazieStyle
 failThreshold: 0
