@@ -63,12 +63,25 @@ jobs:
   container:
     name: Container
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t fogless .
-      - run: |
+      - name: Start the image and call it
+        run: |
           docker run --rm -d --name fogless -p 8080:8080 fogless
-          trap 'docker stop fogless >/dev/null' EXIT
           curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/ | grep -q 'Fogless'
           curl -fsS http://127.0.0.1:8080/data/pack.json | head -c 200 | grep -q '"asOf"'
+          test "$(docker exec fogless id -u)" != "0"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Browser suite against the container
+        run: npm run test:browser
+        env:
+          BASE_URL: http://127.0.0.1:8080
+      - if: always()
+        run: docker stop fogless || true
