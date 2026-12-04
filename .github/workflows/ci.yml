@@ -23,6 +23,7 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check pipeline tests/python
       - run: ruff format --check pipeline tests/python
+      - run: mypy pipeline
       - run: pytest --cov --cov-branch --cov-report=term --cov-report=markdown:coverage-python.md --cov-fail-under=85
       - name: Summary
         if: always()

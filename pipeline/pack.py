@@ -99,15 +99,15 @@ def cell(x: float, y: float) -> int:
 
 def scout_team(team: str, games: list[dict[str, Any]], comfort_pool: dict[str, Counter[str]]) -> dict[str, Any]:
     """Descriptive season scouting for one team: draft habits, pools and the first fifteen minutes."""
-    record = {"games": 0, "wins": 0, "blue": [0, 0], "red": [0, 0]}
-    bans = defaultdict(lambda: {"n": 0, "phase1": 0, "first": 0, "g1": 0, "g3": 0})
-    picks = defaultdict(lambda: {"n": 0, "wins": 0, "g1": 0, "g3": 0, "first": 0, "role": Counter()})
-    numbers = Counter()
+    record: dict[str, Any] = {"games": 0, "wins": 0, "blue": [0, 0], "red": [0, 0]}
+    bans: dict[str, dict[str, int]] = defaultdict(lambda: {"n": 0, "phase1": 0, "first": 0, "g1": 0, "g3": 0})
+    picks: dict[str, dict[str, Any]] = defaultdict(lambda: {"n": 0, "wins": 0, "g1": 0, "g3": 0, "first": 0, "role": Counter()})
+    numbers: Counter[str] = Counter()
     first_pick_opps = 0
     first_ban_opps = 0
     players: dict[str, dict[str, Any]] = {}
-    comfort = defaultdict(lambda: [0, 0])
-    macro = {
+    comfort: dict[int, list[int]] = defaultdict(lambda: [0, 0])
+    macro: dict[str, dict[str, Any]] = {
         side: {
             "games": 0,
             "startSide": Counter(),
@@ -154,12 +154,12 @@ def scout_team(team: str, games: list[dict[str, Any]], comfort_pool: dict[str, C
             if bucket != "g2":
                 entry[bucket] += 1
         for index, action in enumerate(our_picks):
-            entry = picks[action["champion"]]
-            entry["n"] += 1
-            entry["wins"] += won
-            entry["first"] += index == 0 and drafting_first and game["standard"]
+            pick_entry = picks[action["champion"]]
+            pick_entry["n"] += 1
+            pick_entry["wins"] += won
+            pick_entry["first"] += index == 0 and drafting_first and game["standard"]
             if bucket != "g2":
-                entry[bucket] += 1
+                pick_entry[bucket] += 1
         for player, role in game["roles"].items():
             if game["team_of"].get(player) != team:
                 continue
@@ -281,8 +281,8 @@ def league_shift(games: list[dict[str, Any]]) -> dict[str, Any]:
     by_series: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for game in games:
         by_series[game["series_id"]].append(game)
-    comfort = defaultdict(lambda: [0, 0])
-    full = defaultdict(lambda: [0, 0])
+    comfort: dict[int, list[int]] = defaultdict(lambda: [0, 0])
+    full: dict[int, list[int]] = defaultdict(lambda: [0, 0])
     for series_id in sorted(by_series, key=lambda s: by_series[s][0]["date"]):
         series = sorted(by_series[series_id], key=lambda g: g["number"])
         frozen = {p: c.copy() for p, c in history.items()}
@@ -391,9 +391,9 @@ def main() -> None:
     priors = role_priors(before)
     rows, memory = decisions(before, catalog, priors)
     weights = {}
-    for kind, names in (("pick", PICK_FEATURES), ("ban", BAN_FEATURES)):
-        fitted = fit([r for r in rows if r.kind == kind], len(names))
-        weights[kind] = dict(zip(names, [r4(w) for w in fitted], strict=True))
+    for kind, feature_names in (("pick", PICK_FEATURES), ("ban", BAN_FEATURES)):
+        fitted = fit([r for r in rows if r.kind == kind], len(feature_names))
+        weights[kind] = dict(zip(feature_names, [r4(w) for w in fitted], strict=True))
     today = day(args.as_of)
     names: dict[str, str] = {}
     player_names: dict[str, str] = {}

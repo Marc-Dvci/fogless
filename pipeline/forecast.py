@@ -16,6 +16,7 @@ from datetime import date
 from typing import Any, Protocol
 
 import numpy as np
+from numpy.typing import NDArray
 from scipy.optimize import minimize
 from scipy.special import logsumexp
 
@@ -114,11 +115,17 @@ class Lookup(Protocol):
 class MemoryLike(Protocol):
     """What the features read: the training memory and the shipped pack both provide it."""
 
-    league: Lookup
-    team: Lookup
-    player: Lookup
-    region: Lookup
-    pairs: Lookup
+    @property
+    def league(self) -> Lookup: ...
+    @property
+    def team(self) -> Lookup: ...
+    @property
+    def player(self) -> Lookup: ...
+    @property
+    def region(self) -> Lookup: ...
+    @property
+    def pairs(self) -> Lookup: ...
+
     roster: dict[str, dict[str, str]]
     region_of: dict[str, str]
 
@@ -156,7 +163,7 @@ def features(
     series_bans: dict[str, int],
     memory: MemoryLike,
     priors: dict[str, dict[str, float]],
-) -> np.ndarray:
+) -> NDArray[Any]:
     """Feature matrix (candidates x features) for one draft decision."""
     phase = "1" if index < 12 else "2"
     league_games = max(memory.league.get(("games",), today), 1.0)
@@ -247,7 +254,7 @@ class Decision:
     number: int
     index: int
     team: str
-    x: np.ndarray
+    x: NDArray[Any]
     chosen: int
     candidates: list[str]
 
@@ -345,7 +352,7 @@ def attach_series_bans(games: Sequence[dict[str, Any]]) -> None:
                     seen[action["team"]][action["champion"]] += 1
 
 
-def negative_log_likelihood(weights: np.ndarray, rows: Sequence[Decision], l2: float) -> tuple[float, np.ndarray]:
+def negative_log_likelihood(weights: NDArray[Any], rows: Sequence[Decision], l2: float) -> tuple[float, NDArray[Any]]:
     total = 0.0
     grad = np.zeros_like(weights)
     for row in rows:
@@ -358,14 +365,14 @@ def negative_log_likelihood(weights: np.ndarray, rows: Sequence[Decision], l2: f
     return total / n + l2 * float(weights @ weights), grad / n + 2 * l2 * weights
 
 
-def fit(rows: Sequence[Decision], width: int, l2: float = 1e-3) -> np.ndarray:
+def fit(rows: Sequence[Decision], width: int, l2: float = 1e-3) -> NDArray[Any]:
     start = np.zeros(width)
     start[0] = 1.0
     result = minimize(negative_log_likelihood, start, args=(rows, l2), jac=True, method="L-BFGS-B")
     return np.asarray(result.x)
 
 
-def score(rows: Sequence[Decision], weights: np.ndarray | None) -> dict[str, float]:
+def score(rows: Sequence[Decision], weights: NDArray[Any] | None) -> dict[str, float]:
     """Log loss and top-k hit rates; `None` weights mean league presence only."""
     if not rows:
         return {"decisions": 0}
