@@ -19,7 +19,7 @@ I peaked Grandmaster in solo queue and Challenger in flex. In a Fearless series 
 | Built with | PyCharm, Python, NumPy, SciPy, React, TypeScript, Vite, Web Workers |
 | Headline | On 55 series it never saw, the opponent's real pick was in Fogless's top five 43% of the time, against 22% for league meta |
 
-[Run it](#run-it) · [How it works](#how-it-works) · [Evidence](#evidence) · [Methodology](docs/METHODOLOGY.md) · [Data](docs/DATA.md)
+[See it work](#see-it-work) · [Run it](#run-it) · [How it works](#how-it-works) · [Evidence](#evidence) · [Methodology](docs/METHODOLOGY.md) · [Data](docs/DATA.md)
 
 ## For judges
 
@@ -30,6 +30,10 @@ I peaked Grandmaster in solo queue and Challenger in flex. In a Fearless series 
 | Potential impact | The brief's two questions answered on screen, [what repeats](src/components/ScoutView.tsx) and [what changes in Games 3 to 5](src/core/scout.ts), and [one ban-or-take option per champion](src/core/advice.ts) from 400 simulated finishes of the series |
 | Quality of the idea | Fearless turns each pick into a series-long ban. Fogless prices it: what the opponent will want before the series ends, which of those your players can take first, and what taking it costs you later |
 | Presentation | Open the live demo and press **Play the real ban**: each real action shows where it sat in the forecast when it was made |
+
+## See it work
+
+![Pressing Play the real ban: FlyQuest's real ban, Varus, lands in slot 4 as the forecast's number one, then the next two real bans bring Cloud9 Kia's first pick and the Take it options](docs/real-ban.gif)
 
 ## The problem
 

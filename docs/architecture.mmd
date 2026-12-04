@@ -10,6 +10,8 @@ flowchart TB
   subgraph app["Static web app, no server"]
     pack --> core["src/core/forecast.ts<br/>same features as Python, parity-tested"]
     core --> worker["Web Worker<br/>400 simulated finishes of the series"]
+    worker --> cal["src/core/calibration.ts<br/>simulated share + league meta,<br/>fitted on held-out series"]
+    cal --> advice["src/core/advice.ts<br/>one option per champion"]
     core --> views["Series board · Scout report · Brief"]
-    worker --> views
+    advice --> views
   end
