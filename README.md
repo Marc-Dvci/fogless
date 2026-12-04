@@ -13,7 +13,7 @@ I peaked Grandmaster in solo queue and Challenger in flex. In a Fearless series 
 
 | | |
 |---|---|
-| Live demo | {{LIVE_URL}} (opens on Game 4 of Cloud9 Kia vs FlyQuest, LCS Split 2 playoffs, 23 May 2026) |
+| Live demo | [marc-dvci.github.io/fogless](https://marc-dvci.github.io/fogless/) (opens on Game 4 of Cloud9 Kia vs FlyQuest, LCS Split 2 playoffs, 23 May 2026) |
 | Category | Cloud9 x JetBrains Sky's The Limit 2026, Category 2: Macro Scouting & Draft Management |
 | Data | GRID official match data: 746 series, 1,736 games, LCK, LEC, LCS and LTA, January 2025 to October 2026 |
 | Built with | PyCharm, Python, NumPy, SciPy, React, TypeScript, Vite, Web Workers |
