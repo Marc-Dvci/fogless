@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: JetBrains/qodana-action@v2026.3
+      - uses: JetBrains/qodana-action@v2026.3.2
         with:
           pr-mode: false
           use-caches: false
