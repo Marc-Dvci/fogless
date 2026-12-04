@@ -34,6 +34,7 @@ export function repeatedPicks(scout: TeamScout, limit = 8) {
 export function fearlessShift(scout: TeamScout, limit = 6) {
   const g1 = scout.numbers.g1 ?? 0
   const g3 = scout.numbers.g3 ?? 0
+  if (!g3) return { g1Games: g1, g3Games: g3, early: [], late: [] }
   const rows = Object.entries(scout.picks).map(([champion, t]) => ({
     champion, role: t.role, g1: share(t.g1, g1), g3: share(t.g3, g3),
   }))
@@ -51,18 +52,24 @@ export type PoolEntry = { champion: string; games: number; wins: number; status:
 export function poolsInSeries(pack: Pack, team: string, gone: ReadonlyMap<string, Unavailable>, limit = 6) {
   const scout = pack.scout[team]
   if (!scout) return []
-  const byRole = new Map<Role, { id: string; name: string; games: number; pool: PoolEntry[]; left: number; proven: number }>()
+  const byRole = new Map<Role, [string, TeamScout['players'][string]]>()
   for (const [id, row] of Object.entries(scout.players)) {
     const existing = byRole.get(row.role)
-    if (existing && existing.games >= row.games) continue
+    if (existing && existing[1].games >= row.games) continue
+    byRole.set(row.role, [id, row])
+  }
+  return ROLES.flatMap(role => {
+    const rosterId = pack.memory.rosters[team]?.[role]
+    const selected = rosterId && scout.players[rosterId] ? [rosterId, scout.players[rosterId]] as const : byRole.get(role)
+    if (!selected) return []
+    const [id, row] = selected
     const pool = row.pool.map(([champion, games, wins]) => ({ champion, games, wins, status: gone.get(champion) ?? null }))
     const provenPool = pool.filter(p => p.games >= 2)
-    byRole.set(row.role, {
-      id, name: pack.memory.players[id]?.name ?? id, games: row.games, pool: pool.slice(0, limit),
+    return [{
+      role, id, name: pack.memory.players[id]?.name ?? id, games: row.games, pool: pool.slice(0, limit),
       proven: provenPool.length, left: provenPool.filter(p => !p.status).length,
-    })
-  }
-  return ROLES.filter(role => byRole.has(role)).map(role => ({ role, ...byRole.get(role)! }))
+    }]
+  })
 }
 
 /** Lane names a coach uses. */

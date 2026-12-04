@@ -60,8 +60,9 @@ function phrase(pack: Pack, state: DecisionState, champion: string, feature: str
       return `${name(state.team)} habit`
     case 'own_pool':
     case 'late_pool': {
-      const p = playerWith(pack, state.team, champion)
-      return p ? `${p.name}'s pool` : null
+      const ban = feature === 'late_pool' && state.kind === 'ban'
+      const p = playerWith(pack, ban ? state.enemy : state.team, champion)
+      return p ? ban ? `keeps it from ${p.name}` : `${p.name}'s pool` : null
     }
     case 'enemy_pool': {
       const p = playerWith(pack, state.enemy, champion)
@@ -77,7 +78,7 @@ function phrase(pack: Pack, state: DecisionState, champion: string, feature: str
     case 'flex':
       return 'flex pick'
     case 'reban':
-      return `banned ${value > 1 ? `${value}×` : ''} earlier this series`
+      return `banned${value > 1 ? ` ${value}×` : ''} earlier this series`
     case 'synergy': {
       const partner = bestPartner(pack, 'with', champion, state.ownPicks)
       return partner ? `pairs with ${partner}` : null

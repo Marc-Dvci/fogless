@@ -27,10 +27,13 @@ export function proof(pack: Pack, team: string, champion: string, roles: readonl
   if (!scout) return null
   let best: Proof | null = null
   for (const [player, row] of Object.entries(scout.players)) {
-    if (!roles.includes(row.role)) continue
-    const hit = row.pool.find(([c]) => c === champion)
-    if (hit && (!best || hit[1] > best.games)) {
-      best = { player: pack.memory.players[player]?.name ?? player, role: row.role, games: hit[1], wins: hit[2] }
+    for (const role of roles) {
+      const rostered = pack.memory.rosters[team]?.[role]
+      if (rostered && scout.players[rostered] ? player !== rostered : row.role !== role) continue
+      const hit = row.pool.find(([c]) => c === champion)
+      if (hit && (!best || hit[1] > best.games)) {
+        best = { player: pack.memory.players[player]?.name ?? player, role, games: hit[1], wins: hit[2] }
+      }
     }
   }
   return best
@@ -39,7 +42,15 @@ export function proof(pack: Pack, team: string, champion: string, roles: readonl
 /** Roles a team still has to fill in the current game, most likely first. */
 export function rolesLeft(pack: Pack, series: SeriesState, team: string): Role[] {
   const open = openRoles(picksOf(current(series), team), pack.priors)
-  return ROLES.filter((_, i) => open[i] > 0.5)
+  const roles = ROLES.filter((_, i) => open[i] > 0.5)
+  const needed = picksLeft(series, team)
+  if (roles.length < needed) {
+    const remaining = ROLES.map((role, i) => ({ role, probability: open[i] }))
+      .filter(({ role }) => !roles.includes(role))
+      .sort((a, b) => b.probability - a.probability)
+    roles.push(...remaining.slice(0, needed - roles.length).map(({ role }) => role))
+  }
+  return roles
 }
 
 /** Our next action in the current game: a ban, a pick, or nothing left. */
@@ -100,14 +111,15 @@ export function wants(pack: Pack, series: SeriesState, outlook: Outlook, us: str
   const out: Want[] = []
   for (const champion of champions) {
     if (gone.has(champion)) continue
-    const now = outlook.thisGame[them]?.[champion] ?? 0
+    const now = theirNow ? outlook.thisGame[them]?.[champion] ?? 0 : 0
     const later = outlook.laterGames[them]?.[champion] ?? 0
     const ours = proof(pack, us, champion, ourRoles.length ? ourRoles : ROLES)
+    const thisGame = theirNow ? calibrate({ sim: now, meta: meta(champion, theirNow) }, calibration.thisGame) : 0
     out.push({
       champion,
-      thisGame: calibrate({ sim: now, meta: meta(champion, theirNow) }, calibration.thisGame),
-      restOfSeries: calibrate({ sim: Math.min(1, now + later), meta: meta(champion, theirNow + laterPicks) }, calibration.restOfSeries),
-      ourLater: calibrate({ sim: outlook.laterGames[us]?.[champion] ?? 0, meta: meta(champion, laterPicks) }, calibration.laterGames),
+      thisGame,
+      restOfSeries: laterPicks ? Math.max(thisGame, calibrate({ sim: Math.min(1, now + later), meta: meta(champion, theirNow + laterPicks) }, calibration.restOfSeries)) : thisGame,
+      ourLater: laterPicks ? calibrate({ sim: outlook.laterGames[us]?.[champion] ?? 0, meta: meta(champion, laterPicks) }, calibration.laterGames) : 0,
       theirs: proof(pack, them, champion, theirRoles.length ? theirRoles : ROLES),
       ours,
       takeable: !!ours && ours.games >= 2 && ourRoles.includes(ours.role),

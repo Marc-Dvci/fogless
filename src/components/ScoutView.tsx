@@ -91,15 +91,17 @@ export function ScoutView({ pack, team, us, onTeam }: Props) {
               from {percent(five[0].rate)} in Game 1 to {percent(five[4].rate)} in Game 5.
             </figcaption>
           </figure>
-          <div>
-            <h3>Game 1 favourites</h3>
-            <ShiftList rows={shift.early} first />
-            <p className="hint">{shift.g1Games} Game 1s and {shift.g3Games} games 3 to 5 this season.</p>
-          </div>
-          <div>
-            <h3>What they turn to later</h3>
-            <ShiftList rows={shift.late} />
-          </div>
+          {shift.g3Games ? <>
+            <div>
+              <h3>Game 1 favourites</h3>
+              <ShiftList rows={shift.early} first />
+              <p className="hint">{shift.g1Games} Game 1s and {shift.g3Games} games 3 to 5 this season.</p>
+            </div>
+            <div>
+              <h3>What they turn to later</h3>
+              <ShiftList rows={shift.late} />
+            </div>
+          </> : <p className="empty">No Games 3 to 5 in the data yet.</p>}
         </div>
       </section>
 

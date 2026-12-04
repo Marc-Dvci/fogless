@@ -11,7 +11,7 @@ export const ORDER: readonly (readonly [Kind, 'F' | 'S'])[] = [
 
 export type Action = { team: string; kind: Kind; champion: string }
 export type GameState = { blue: string; first: string; actions: Action[]; winner: string | null }
-export type SeriesState = { bestOf: 3 | 5; teams: readonly [string, string]; games: GameState[] }
+export type SeriesState = { bestOf: 3 | 5; teams: readonly [string, string]; games: GameState[]; replay?: true }
 
 export const otherTeam = (series: SeriesState, team: string) => series.teams[0] === team ? series.teams[1] : series.teams[0]
 export const current = (series: SeriesState) => series.games[series.games.length - 1]
@@ -132,13 +132,13 @@ export function fromShowcase(pack: Pack, gameNumber: number, actions: number): S
       winner: isCurrent ? null : g.winner,
     })
   }
-  return { bestOf: show.bestOf, teams, games }
+  return { bestOf: show.bestOf, teams, games, replay: true }
 }
 
-/** Whether a series is the recorded showcase between the same two teams. */
+/** Whether a series is a replay of the recorded showcase between the same two teams. */
 export function isShowcase(pack: Pack, series: SeriesState) {
   const teams = pack.showcase?.teams ?? []
-  return teams.length === 2 && series.teams.every(t => teams.includes(t))
+  return series.replay === true && teams.length === 2 && series.teams.every(t => teams.includes(t))
 }
 
 export function showcaseGame(pack: Pack, number: number): ShowcaseGame | undefined {

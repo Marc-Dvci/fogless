@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import packJson from '../../public/data/pack.json'
 import type { Pack } from '../../src/core/pack'
 import {
-  act, burned, current, decision, fromShowcase, isOver, nextTurn, open, ORDER, otherTeam, record, seriesBans, undo,
+  act, burned, current, decision, fromShowcase, isOver, isShowcase, nextTurn, open, ORDER, otherTeam, record, seriesBans, undo,
   unavailable, wins, type SeriesState,
 } from '../../src/core/series'
 
@@ -85,5 +85,34 @@ describe('hard Fearless series rules', () => {
     expect(otherTeam(series, series.teams[0])).toBe(series.teams[1])
     const mid = fromShowcase(pack, 4, 7)
     expect(current(mid).actions).toHaveLength(7)
+  })
+
+  it('distinguishes showcase replays from new series with the same teams across transitions', () => {
+    const replay = fromShowcase(pack, 1, 0)
+    const [a, b] = replay.teams
+    const practice: SeriesState = { bestOf: replay.bestOf, teams: [a, b], games: [{ blue: a, first: b, actions: [], winner: null }] }
+    expect(isShowcase(pack, practice)).toBe(false)
+    expect(isShowcase(pack, { ...practice, teams: [b, a] })).toBe(false)
+    expect(practice).not.toHaveProperty('replay')
+
+    expect(replay).toHaveProperty('replay', true)
+    expect(isShowcase(pack, replay)).toBe(true)
+    expect(isShowcase(pack, { ...replay, teams: [b, a] })).toBe(true)
+    expect(isShowcase(pack, { ...replay, teams: [a, 'other'] })).toBe(false)
+    expect(isShowcase({ ...pack, showcase: null }, replay)).toBe(false)
+
+    const acted = act(replay, champions[0])
+    const drafted = draftAll(replay, 0)
+    const recorded = record(drafted, a)
+    const opened = open(recorded, b, a)
+    for (const state of [acted, undo(acted), drafted, recorded, undo(recorded), opened, undo(opened)]) {
+      expect(state).toHaveProperty('replay', true)
+      expect(isShowcase(pack, state)).toBe(true)
+    }
+    const practiceRecorded = record(draftAll(practice, 0), a)
+    for (const state of [act(practice, champions[0]), undo(practice), practiceRecorded, open(practiceRecorded, b, a)]) {
+      expect(state).not.toHaveProperty('replay')
+      expect(isShowcase(pack, state)).toBe(false)
+    }
   })
 })
